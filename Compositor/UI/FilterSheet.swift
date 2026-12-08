@@ -403,7 +403,7 @@ struct FilterSheet: View {
             ColorSwatch(color: Color(.sRGB, red: color.red, green: color.green, blue: color.blue))
         }
         .buttonStyle(.plain)
-        .help(help)
+        .help(help.localizedUI)
     }
 
     /// Lens Effects: which effect, then its own settings.
@@ -587,7 +587,7 @@ struct FilterSheet: View {
         let step = pow(10, Double(decimals))
         let reset = { update { $0 = Self.resetting(key, in: $0) } }
         return HStack(spacing: 10) {
-            Text(title).fixedSize()
+            Text(title.localizedUI).fixedSize()
                 .background(GeometryReader { Color.clear.preference(key: LabelWidthKey.self, value: $0.size.width) })
                 .frame(width: labelWidth, alignment: .leading)
                 .onTapGesture(count: 2) { if track != nil { reset() } }
@@ -648,9 +648,9 @@ struct GradientMapControls: View {
                 ColorSwatch(color: color(value))
             }
             .buttonStyle(.plain)
-            .help("Choose the \(title.lowercased()) color")
-            .accessibilityLabel("\(title) color")
-            Text(title)
+            .help("Choose the \(title.localizedUI.lowercased()) color")
+            .accessibilityLabel("\(title.localizedUI) color")
+            Text(title.localizedUI)
         }
     }
 }

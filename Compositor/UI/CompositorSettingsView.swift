@@ -80,6 +80,7 @@ struct SettingsWindowMarker: NSViewRepresentable {
 private struct GeneralSettings: View {
     @AppStorage(CompositorAppearance.defaultsKey) private var appearance = CompositorAppearance.dark
     @AppStorage(MCPAccess.defaultsKey) private var access = MCPAccess.undecided
+    @State private var language = AppLanguage.current
     private let mcpDescription = String(localized: "Lets AI apps view and edit your open projects.")
 
     var body: some View {
@@ -94,6 +95,28 @@ private struct GeneralSettings: View {
                             appearance = option
                             option.apply()
                         }), options: CompositorAppearance.allCases) { Text(LocalizedStringKey($0.rawValue)) }
+                        .fixedSize()
+                    }
+                }
+                SettingsCard {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("Language").font(SettingsText.title)
+                            if language != AppLanguage.launched {
+                                Text("Takes effect the next time Compositor opens.").font(SettingsText.note).foregroundStyle(.secondary)
+                            }
+                        }
+                        Spacer()
+                        Picker("Language", selection: Binding(get: { language }, set: { option in
+                            language = option
+                            option.apply()
+                        })) {
+                            ForEach(AppLanguage.allCases, id: \.self) { option in
+                                // Each language is named in itself, so it can be found whichever one the app is in.
+                                Text(verbatim: option == .system ? String(localized: "System") : option.nativeName).tag(option)
+                            }
+                        }
+                        .labelsHidden()
                         .fixedSize()
                     }
                 }
@@ -129,6 +152,36 @@ private struct GeneralSettings: View {
             }
             .padding(24)
         }
+    }
+}
+
+/// The language Compositor's menus and panels use. System follows the order in System Settings › Language & Region;
+/// the others are kept for this app alone, as its Language setting in System Settings › General would.
+enum AppLanguage: String, CaseIterable {
+    case system, spanish = "es", english = "en"
+
+    private static let defaultsKey = "AppleLanguages"
+    /// The choice the running app started with, since a new one only applies after a relaunch.
+    static let launched = current
+
+    static var current: AppLanguage {
+        guard let domain = Bundle.main.bundleIdentifier,
+              let saved = UserDefaults.standard.persistentDomain(forName: domain)?[defaultsKey] as? [String],
+              let first = saved.first else { return .system }
+        return allCases.first { $0 != .system && first.hasPrefix($0.rawValue) } ?? .system
+    }
+
+    var nativeName: String {
+        switch self {
+        case .system: "System"
+        case .spanish: "Español"
+        case .english: "English"
+        }
+    }
+
+    func apply() {
+        if self == .system { UserDefaults.standard.removeObject(forKey: Self.defaultsKey) }
+        else { UserDefaults.standard.set([rawValue], forKey: Self.defaultsKey) }
     }
 }
 

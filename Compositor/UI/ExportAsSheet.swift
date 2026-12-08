@@ -264,7 +264,7 @@ struct ExportAsSheet: View {
                 if format == .channelPack {
                     ForEach(Array(ChannelPack.Channel.allCases.enumerated()), id: \.offset) { index, channel in
                         GridRow {
-                            Text(channel.rawValue)
+                            Text(channel.rawValue.localizedUI)
                             channelPicker(index, channel: channel)
                         }
                     }

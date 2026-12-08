@@ -2,19 +2,6 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 @main
-private enum CompositorLaunch {
-    @MainActor static func main() {
-        let defaults = UserDefaults.standard
-        if let domain = Bundle.main.bundleIdentifier,
-           defaults.persistentDomain(forName: domain)?["AppleLanguages"] == nil,
-           ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil,
-           !ProcessInfo.processInfo.arguments.contains("-ApplePersistenceIgnoreState") {
-            defaults.set(["es"], forKey: "AppleLanguages")
-        }
-        CompositorApp.main()
-    }
-}
-
 struct CompositorApp: App {
     @NSApplicationDelegateAdaptor(CompositorApplicationDelegate.self) private var applicationDelegate
     @AppStorage("navigator.visible") private var showsNavigator = false
@@ -483,14 +470,14 @@ struct CompositorApp: App {
             }
             .commands { CompositorHelpCommands() }
 
-        Window("Bienvenida a Compositor", id: "welcome") {
+        Window("Welcome to Compositor", id: "welcome") {
             WelcomeTour()
         }
         .windowResizability(.contentSize)
         .defaultPosition(.center)
         .restorationBehavior(.disabled)
 
-        Window("Ayuda de Compositor", id: "compositorHelp") {
+        Window("Compositor Help", id: "compositorHelp") {
             CompositorHelpView()
         }
         .defaultSize(width: 720, height: 580)
@@ -701,175 +688,5 @@ private struct CompositionVariantsPanel: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-}
-
-
-private struct CompositorHelpCommands: Commands {
-    @Environment(\.openWindow) private var openWindow
-
-    var body: some Commands {
-        CommandGroup(replacing: .help) {
-            Button("Ayuda de Compositor") { openWindow(id: "compositorHelp") }
-                .keyboardShortcut("?", modifiers: .command)
-            Button("Volver a ver la bienvenida…") { openWindow(id: "welcome") }
-        }
-    }
-}
-
-private struct CompositorHelpView: View {
-    private struct Guide: Identifiable {
-        let title: String
-        let symbol: String
-        let instructions: String
-        var id: String { title }
-    }
-
-    private let guides = [
-        Guide(title: "Crear un lienzo para imprimir", symbol: "doc.badge.plus",
-              instructions: "En Nuevo lienzo, abre Tamaños preestablecidos y elige A3, A4, A5 u otro formato. Usa las flechas entre Anchura y Altura para cambiar la orientación. Comprueba la resolución y el fondo antes de pulsar Crear lienzo."),
-        Guide(title: "Abrir imágenes, PDF y Photoshop", symbol: "folder",
-              instructions: "Usa Abrir imagen para empezar con una foto. Para un PDF, PSD o PSB, elige Abrir archivo. Cada página del PDF se convierte en una capa de imagen. En Photoshop se importan las capas compatibles. Guarda el resultado como proyecto para seguir editándolo."),
-        Guide(title: "Guardar proyectos y exportar imágenes", symbol: "square.and.arrow.up",
-              instructions: "Guardar conserva las capas en un proyecto .dv. Si abres un .comp antiguo, Guardar actualiza ese proyecto. Usa Guardar como para crear una copia .dv. Para compartir una imagen, elige Exportar como en Archivo y selecciona el formato de salida."),
-        Guide(title: "Organizar capas y máscaras", symbol: "square.3.layers.3d",
-              instructions: "Selecciona la capa que quieres editar. Pulsa el ojo para ocultarla y arrastra la fila para cambiar el orden. Para ocultar solo una parte, añade una máscara, selecciona su miniatura y pinta en negro. Pinta en blanco para recuperar la zona."),
-        Guide(title: "Seleccionar y mover", symbol: "rectangle.dashed",
-              instructions: "Arrastra con el marco de selección o dibuja un contorno con el lazo. Mantén Mayúsculas para añadir zonas u Opción para restarlas. Usa Transformar para mover el contenido y los tiradores para cambiar su tamaño."),
-        Guide(title: "Borrado inteligente", symbol: "eraser",
-              instructions: "Pinta sobre el objeto y suelta para revisar el área marcada. Si la detección abarca demasiado, pulsa Esc y repite con Opción para limitarte al trazo. Elige una zona de muestra con Opción y clic, genera la vista previa y compara con el original antes de aplicar."),
-        Guide(title: "Tampón de clonar", symbol: "paintbrush",
-              instructions: "Selecciona una capa con píxeles. Mantén Opción y haz clic en la zona que quieras copiar. Suelta Opción y pinta en el destino. Vuelve a tomar muestras cerca del retoque para seguir los cambios de luz y textura."),
-        Guide(title: "Zoom y paneles", symbol: "magnifyingglass",
-              instructions: "Pulsa el porcentaje de la barra superior para ajustar el zoom o encajar el lienzo. Mantén la barra espaciadora y arrastra para desplazarte. Los botones a ambos lados del zoom muestran u ocultan las herramientas y las capas."),
-        Guide(title: "Historial y atajos de teclado", symbol: "keyboard",
-              instructions: "Abre Edición → Mostrar historial para revisar los pasos del documento. En Compositor → Ajustes → Atajos, pulsa una combinación, teclea la nueva y guarda. La lista inferior muestra las combinaciones actuales.")
-    ]
-    @State private var query = ""
-
-    private func matches(_ text: String) -> Bool {
-        query.split(whereSeparator: { $0.isWhitespace }).allSatisfy {
-            text.range(of: String($0), options: [.caseInsensitive, .diacriticInsensitive]) != nil
-        }
-    }
-
-    var body: some View {
-        let topics = guides.filter { matches($0.title + " " + $0.instructions) }
-        let shortcuts = ShortcutDefinition.all.filter {
-            matches($0.localizedTitle + " " + ShortcutSettings.shared.chord($0).label)
-        }
-        List {
-            if !topics.isEmpty {
-                Section("Guías de uso") {
-                    ForEach(topics) { guide in
-                        VStack(alignment: .leading, spacing: 7) {
-                            Label(guide.title, systemImage: guide.symbol).font(.headline)
-                                .foregroundStyle(.indigo)
-                            Text(guide.instructions).lineSpacing(3).textSelection(.enabled)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .padding(.vertical, 8)
-                    }
-                }
-            }
-            if !shortcuts.isEmpty {
-                Section("Atajos de teclado") {
-                    ForEach(shortcuts) { shortcut in
-                        HStack {
-                            Text(shortcut.localizedTitle)
-                            Spacer()
-                            Text(ShortcutSettings.shared.chord(shortcut).label)
-                                .font(.body.monospaced()).foregroundStyle(.secondary)
-                        }
-                    }
-                }
-            }
-        }
-        .listStyle(.inset)
-        .overlay {
-            if topics.isEmpty && shortcuts.isEmpty {
-                ContentUnavailableView("Sin resultados", systemImage: "magnifyingglass",
-                                       description: Text("Prueba con «capas», «borrado» o «PDF»."))
-            }
-        }
-        .searchable(text: $query, placement: .toolbar, prompt: "Buscar guías y atajos")
-        .frame(minWidth: 480, minHeight: 360)
-    }
-}
-
-
-private struct FirstLaunchWelcome: ViewModifier {
-    @Environment(\.openWindow) private var openWindow
-    @AppStorage("welcome.seen") private var seen = false
-
-    func body(content: Content) -> some View {
-        content.task {
-            guard !seen, ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil,
-                  !ProcessInfo.processInfo.arguments.contains("-ApplePersistenceIgnoreState") else { return }
-            openWindow(id: "welcome")
-        }
-    }
-}
-
-private struct WelcomeTour: View {
-    private struct Step {
-        let title: String
-        let symbol: String
-        let detail: String
-        let tip: String
-    }
-
-    private let steps = [
-        Step(title: "Te damos la bienvenida a Compositor", symbol: "photo.on.rectangle.angled",
-             detail: "Crea un diseño desde cero, combina fotos o retoca una imagen. Para empezar, elige Abrir imagen o selecciona un tamaño en Nuevo lienzo.",
-             tip: "Para imprimir, elige un formato de papel como A4 y comprueba la orientación en la vista previa."),
-        Step(title: "Encuentra tus herramientas", symbol: "sidebar.left",
-             detail: "Elige una herramienta a la izquierda. Sus opciones aparecen encima del lienzo. Pulsa el porcentaje de zoom para encajar la imagen en la ventana.",
-             tip: "Mantén pulsada la barra espaciadora y arrastra para recorrer la imagen ampliada."),
-        Step(title: "Trabaja por capas", symbol: "square.3.layers.3d",
-             detail: "En el panel derecho, pulsa + para añadir una capa y dibuja en ella. Pulsa el ojo para comparar el resultado con la foto original. Arrastra una capa para cambiar su posición en la pila.",
-             tip: "Prueba a bajar la opacidad de la capa superior para mezclar dos imágenes."),
-        Step(title: "Retoca con el borrado inteligente", symbol: "eraser",
-             detail: "Pinta sobre lo que quieras eliminar y suelta para revisar el área marcada. Genera una vista previa, compárala con el original y pulsa Aplicar cuando te guste.",
-             tip: "Si se marca demasiado, pulsa Esc y repite el trazo con Opción para limitar el borrado a la zona pintada."),
-        Step(title: "Guarda y comparte", symbol: "square.and.arrow.up",
-             detail: "Usa Archivo → Guardar para conservar las capas en un proyecto .dv. Para compartir una copia como PNG o JPEG, elige Archivo → Exportar como.",
-             tip: "En Ayuda de Compositor encontrarás guías y tus atajos de teclado. También puedes volver a abrir esta bienvenida desde Ayuda.")
-    ]
-    @AppStorage("welcome.seen") private var seen = false
-    @Environment(\.dismiss) private var dismiss
-    @State private var index = 0
-
-    var body: some View {
-        let step = steps[index]
-        VStack(spacing: 20) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 22)
-                    .fill(LinearGradient(colors: [.indigo, .teal], startPoint: .topLeading, endPoint: .bottomTrailing))
-                Image(systemName: step.symbol).font(.system(size: 50, weight: .medium))
-                    .foregroundStyle(.white).accessibilityHidden(true)
-            }
-            .frame(height: 124)
-            Text(step.title).font(.system(size: 23, weight: .bold, design: .rounded))
-                .accessibilityAddTraits(.isHeader)
-            Text(step.detail).lineSpacing(4).multilineTextAlignment(.center)
-                .frame(minHeight: 65).padding(.horizontal, 12)
-            Label(step.tip, systemImage: "lightbulb")
-                .font(.callout).frame(maxWidth: .infinity, minHeight: 42, alignment: .leading)
-                .padding(12).background(Color.indigo.opacity(0.10), in: .rect(cornerRadius: 12))
-            HStack {
-                Button("Omitir") { dismiss() }.keyboardShortcut(.cancelAction)
-                Spacer()
-                Text(verbatim: "\(index + 1) de \(steps.count)").monospacedDigit().foregroundStyle(.secondary)
-                Spacer()
-                Button("Atrás") { index -= 1 }.disabled(index == 0)
-                Button(index == steps.count - 1 ? "Empezar" : "Siguiente") {
-                    if index == steps.count - 1 { dismiss() } else { index += 1 }
-                }
-                .keyboardShortcut(.defaultAction).buttonStyle(.borderedProminent)
-            }
-        }
-        .padding(24).frame(width: 540)
-        .onAppear { seen = true; index = 0 }
     }
 }

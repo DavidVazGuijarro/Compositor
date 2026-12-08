@@ -152,7 +152,7 @@ struct ColorPickerSheet: View {
         let channelValue = Binding(get: { state.channelValue(channel) }, set: { state.setChannel(channel, to: $0) })
         let draft = Binding(get: { state.channelDraft(channel) }, set: { state.editChannel(channel, draft: $0) })
         return GridRow {
-            Text(label).frame(width: 12, alignment: .leading)
+            Text(label.localizedUI).frame(width: 12, alignment: .leading)
                 .scrubbable(sensitivity: 1, value: channelValue, range: 0...255)
             TextField(label, text: draft)
                 .frame(width: 52)
@@ -232,7 +232,7 @@ struct DialogColorSwatch: View {
             ColorSwatch(color: color.swiftUI)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(title)
+        .accessibilityLabel(title.localizedUI)
         .onChange(of: session.colorPicker?.color) { _, _ in
             if session.colorPicker?.target == .dialog(title: title) { session.previewDialogColor() }
         }

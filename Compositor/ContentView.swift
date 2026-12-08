@@ -255,14 +255,14 @@ struct ContentView: View {
                         Button { showsTools.toggle() } label: {
                             Image(systemName: "sidebar.left")
                         }
-                        .help("Mostrar u ocultar herramientas")
-                        .accessibilityLabel("Mostrar u ocultar herramientas")
+                        .help("Show or hide tools")
+                        .accessibilityLabel("Show or hide tools")
                         CanvasZoomControl(session: session)
                         Button { showsLayers.toggle() } label: {
                             Image(systemName: "sidebar.right")
                         }
-                        .help("Mostrar u ocultar capas")
-                        .accessibilityLabel("Mostrar u ocultar capas")
+                        .help("Show or hide layers")
+                        .accessibilityLabel("Show or hide layers")
                     }
                     .buttonStyle(.plain)
                 }

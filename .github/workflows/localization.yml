@@ -1,0 +1,21 @@
+name: Localization
+
+# The Spanish translation: every string in the catalog translated, and no text shown without an entry.
+# Its own workflow, on Linux, so it takes seconds and stays out of the way of the upstream Verify workflow.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Check the translation
+        run: python3 scripts/check-localization.py
