@@ -1,6 +1,226 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Add layer mask (Option-click for a black mask)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir máscara de capa (Opción y clic para crear una máscara negra)"
+          }
+        }
+      }
+    },
+    "Add layer mask revealing the selection (Option-click to hide it)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir una máscara que muestre la selección (Opción y clic para ocultarla)"
+          }
+        }
+      }
+    },
+    "Stop viewing the mask": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dejar de ver la máscara"
+          }
+        }
+      }
+    },
+    "Show the image again (or Option-click the mask thumbnail)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a mostrar la imagen (también con Opción y clic en la miniatura de la máscara)"
+          }
+        }
+      }
+    },
+    "Layer Mask": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máscara de capa"
+          }
+        }
+      }
+    },
+    "Hide the gamut warning": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar el aviso de gama"
+          }
+        }
+      }
+    },
+    "Stop marking colors the profile can't print": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dejar de marcar los colores que el perfil no puede imprimir"
+          }
+        }
+      }
+    },
+    "Stop proofing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivar la prueba de color"
+          }
+        }
+      }
+    },
+    "Show the document's own colors again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a mostrar los colores del documento"
+          }
+        }
+      }
+    },
+    "CMYK Proof": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba de color CMYK"
+          }
+        }
+      }
+    },
+    "Allow MCP control?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Permitir el control mediante MCP?"
+          }
+        }
+      }
+    },
+    "Local MCP clients can view and edit open projects, import media, and save or export your work. You can change this in Settings → General.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los clientes MCP locales pueden ver y editar proyectos abiertos, importar archivos y guardar o exportar tu trabajo. Puedes cambiar este permiso en Ajustes → General."
+          }
+        }
+      }
+    },
+    "Don’t Allow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No permitir"
+          }
+        }
+      }
+    },
+    "Allow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir"
+          }
+        }
+      }
+    },
+    "“%@” was changed on disk.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ha modificado «%@» en el disco."
+          }
+        }
+      }
+    },
+    "Another app changed this project. You can revert to the version on disk, losing your unsaved changes, or keep what you have.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otra aplicación ha modificado el proyecto. Si recuperas la versión del disco, perderás los cambios sin guardar. También puedes conservar tu versión."
+          }
+        }
+      }
+    },
+    "Revert": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar versión del disco"
+          }
+        }
+      }
+    },
+    "Keep Mine": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservar mi versión"
+          }
+        }
+      }
+    },
+    "Select layer; Cmd-click to select its pixels (Cmd-Shift adds, Cmd-Option subtracts)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona la capa. Pulsa ⌘ y haz clic para seleccionar sus píxeles (⇧⌘ añade y ⌥⌘ resta)."
+          }
+        }
+      }
+    },
+    "Select layer mask; Option-click to view it alone; Shift-click to enable/disable; Cmd-click to select its black areas (Cmd-Shift adds, Cmd-Option subtracts)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona la máscara. Haz clic con Opción para verla sola, con Mayúsculas para activarla o desactivarla y con ⌘ para seleccionar sus zonas negras (⇧⌘ añade y ⌥⌘ resta)."
+          }
+        }
+      }
+    },
+    "Clipping mask based on %@. Option-click the bottom of its row to release.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máscara de recorte basada en «%@». Pulsa Opción y haz clic en la parte inferior de la fila para soltarla."
+          }
+        }
+      }
+    },
+    "Select %@. Double-click to edit or Option-drag to copy.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona «%@». Haz doble clic para editar o arrastra con Opción para copiar."
+          }
+        }
+      }
+    },
     "This layer supplies a live mask": {
       "localizations": {
         "es": {

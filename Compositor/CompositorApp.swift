@@ -38,6 +38,7 @@ struct CompositorApp: App {
         Window("Compositor", id: "editor") {
             ProjectWorkspaceView(applicationDelegate: applicationDelegate).roundedControls()
                 .onAppear { applicationDelegate.workspace.startRecovery() }
+                .modifier(FirstLaunchWelcome())
         }
             .defaultSize(width: 1180, height: 780)
             // Files opened from Finder or dropped on the Dock icon go to the app delegate, which imports them into
@@ -482,6 +483,13 @@ struct CompositorApp: App {
             }
             .commands { CompositorHelpCommands() }
 
+        Window("Bienvenida a Compositor", id: "welcome") {
+            WelcomeTour()
+        }
+        .windowResizability(.contentSize)
+        .defaultPosition(.center)
+        .restorationBehavior(.disabled)
+
         Window("Ayuda de Compositor", id: "compositorHelp") {
             CompositorHelpView()
         }
@@ -704,6 +712,7 @@ private struct CompositorHelpCommands: Commands {
         CommandGroup(replacing: .help) {
             Button("Ayuda de Compositor") { openWindow(id: "compositorHelp") }
                 .keyboardShortcut("?", modifiers: .command)
+            Button("Volver a ver la bienvenida…") { openWindow(id: "welcome") }
         }
     }
 }
@@ -785,5 +794,82 @@ private struct CompositorHelpView: View {
         }
         .searchable(text: $query, placement: .toolbar, prompt: "Buscar guías y atajos")
         .frame(minWidth: 480, minHeight: 360)
+    }
+}
+
+
+private struct FirstLaunchWelcome: ViewModifier {
+    @Environment(\.openWindow) private var openWindow
+    @AppStorage("welcome.seen") private var seen = false
+
+    func body(content: Content) -> some View {
+        content.task {
+            guard !seen, ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil,
+                  !ProcessInfo.processInfo.arguments.contains("-ApplePersistenceIgnoreState") else { return }
+            openWindow(id: "welcome")
+        }
+    }
+}
+
+private struct WelcomeTour: View {
+    private struct Step {
+        let title: String
+        let symbol: String
+        let detail: String
+        let tip: String
+    }
+
+    private let steps = [
+        Step(title: "Te damos la bienvenida a Compositor", symbol: "photo.on.rectangle.angled",
+             detail: "Crea un diseño desde cero, combina fotos o retoca una imagen. Para empezar, elige Abrir imagen o selecciona un tamaño en Nuevo lienzo.",
+             tip: "Para imprimir, elige un formato de papel como A4 y comprueba la orientación en la vista previa."),
+        Step(title: "Encuentra tus herramientas", symbol: "sidebar.left",
+             detail: "Elige una herramienta a la izquierda. Sus opciones aparecen encima del lienzo. Pulsa el porcentaje de zoom para encajar la imagen en la ventana.",
+             tip: "Mantén pulsada la barra espaciadora y arrastra para recorrer la imagen ampliada."),
+        Step(title: "Trabaja por capas", symbol: "square.3.layers.3d",
+             detail: "En el panel derecho, pulsa + para añadir una capa y dibuja en ella. Pulsa el ojo para comparar el resultado con la foto original. Arrastra una capa para cambiar su posición en la pila.",
+             tip: "Prueba a bajar la opacidad de la capa superior para mezclar dos imágenes."),
+        Step(title: "Retoca con el borrado inteligente", symbol: "eraser",
+             detail: "Pinta sobre lo que quieras eliminar y suelta para revisar el área marcada. Genera una vista previa, compárala con el original y pulsa Aplicar cuando te guste.",
+             tip: "Si se marca demasiado, pulsa Esc y repite el trazo con Opción para limitar el borrado a la zona pintada."),
+        Step(title: "Guarda y comparte", symbol: "square.and.arrow.up",
+             detail: "Usa Archivo → Guardar para conservar las capas en un proyecto .dv. Para compartir una copia como PNG o JPEG, elige Archivo → Exportar como.",
+             tip: "En Ayuda de Compositor encontrarás guías y tus atajos de teclado. También puedes volver a abrir esta bienvenida desde Ayuda.")
+    ]
+    @AppStorage("welcome.seen") private var seen = false
+    @Environment(\.dismiss) private var dismiss
+    @State private var index = 0
+
+    var body: some View {
+        let step = steps[index]
+        VStack(spacing: 20) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 22)
+                    .fill(LinearGradient(colors: [.indigo, .teal], startPoint: .topLeading, endPoint: .bottomTrailing))
+                Image(systemName: step.symbol).font(.system(size: 50, weight: .medium))
+                    .foregroundStyle(.white).accessibilityHidden(true)
+            }
+            .frame(height: 124)
+            Text(step.title).font(.system(size: 23, weight: .bold, design: .rounded))
+                .accessibilityAddTraits(.isHeader)
+            Text(step.detail).lineSpacing(4).multilineTextAlignment(.center)
+                .frame(minHeight: 65).padding(.horizontal, 12)
+            Label(step.tip, systemImage: "lightbulb")
+                .font(.callout).frame(maxWidth: .infinity, minHeight: 42, alignment: .leading)
+                .padding(12).background(Color.indigo.opacity(0.10), in: .rect(cornerRadius: 12))
+            HStack {
+                Button("Omitir") { dismiss() }.keyboardShortcut(.cancelAction)
+                Spacer()
+                Text(verbatim: "\(index + 1) de \(steps.count)").monospacedDigit().foregroundStyle(.secondary)
+                Spacer()
+                Button("Atrás") { index -= 1 }.disabled(index == 0)
+                Button(index == steps.count - 1 ? "Empezar" : "Siguiente") {
+                    if index == steps.count - 1 { dismiss() } else { index += 1 }
+                }
+                .keyboardShortcut(.defaultAction).buttonStyle(.borderedProminent)
+            }
+        }
+        .padding(24).frame(width: 540)
+        .onAppear { seen = true; index = 0 }
     }
 }
