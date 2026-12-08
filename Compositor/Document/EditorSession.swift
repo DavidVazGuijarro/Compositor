@@ -891,6 +891,18 @@ final class EditorSession {
         restore(snapshot)
     }
 
+    var canSelectHistoryRevision: Bool {
+        canUseHistory && document != nil && filterEdit == nil && hueSaturation == nil && gradientEdit == nil
+            && pixelMove == nil && adjustmentEditingID == nil
+    }
+
+    func restoreHistoryRevision(_ revision: UUID) {
+        guard canSelectHistoryRevision else { return }
+        cancelShapeColorPreview()
+        guard let snapshot = history.restoreRevision(revision) else { return }
+        restore(snapshot)
+    }
+
     private func restore(_ snapshot: DocumentHistory.Snapshot) {
         cancelCrop()
         cancelGradient()

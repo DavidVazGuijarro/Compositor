@@ -37,6 +37,26 @@ final class DocumentHistory {
     var redoName: String { future.last?.name ?? "" }
     var isModified: Bool { revision != savedRevision }
     var undoCount: Int { past.count }
+
+    var steps: [(id: UUID, name: String)] {
+        let entries = past + Array(future.reversed())
+        let root = entries.first?.before.revision ?? revision
+        return [(root, String(localized: "Oldest Available State"))] + entries.map { ($0.after.revision, $0.name) }
+    }
+
+    func restoreRevision(_ target: UUID) -> Snapshot? {
+        guard depth == 0, target != revision, let index = steps.firstIndex(where: { $0.id == target }) else { return nil }
+        var snapshot: Snapshot?
+        let distance = index - past.count
+        if distance < 0 {
+            for _ in 0..<(-distance) { snapshot = undo() ?? snapshot }
+        } else {
+            for _ in 0..<distance { snapshot = redo() ?? snapshot }
+        }
+        return snapshot
+    }
+
+    func markUnsaved() { savedRevision = nil }
     func markSaved() { savedRevision = revision }
     /// The document as it stands, for a save that captures it now and finishes later.
     var currentRevision: UUID { revision }

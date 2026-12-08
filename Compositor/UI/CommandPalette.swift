@@ -301,7 +301,16 @@ final class CommandPaletteModel {
 
     init(entries: [CommandPaletteEntry]) { self.entries = entries }
 
-    var results: [CommandPaletteEntry] { CommandPaletteSearch.rank(entries, query: query) }
+    var results: [CommandPaletteEntry] {
+        let ranked = CommandPaletteSearch.rank(entries, query: query)
+        guard query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return ranked }
+        let preferred = CommandPaletteUsage.shared.preferred
+        let priority = Dictionary(uniqueKeysWithValues: preferred.enumerated().map { ($0.element, $0.offset) })
+        let usable = ranked.filter { $0.isEnabled && priority[$0.id] != nil }
+            .sorted { priority[$0.id, default: 0] < priority[$1.id, default: 0] }
+        let pinned = Set(usable.map(\.id))
+        return usable + ranked.filter { !pinned.contains($0.id) }
+    }
     var selected: CommandPaletteEntry? {
         let results = results
         return results.indices.contains(selection) ? results[selection] : nil
@@ -312,5 +321,31 @@ final class CommandPaletteModel {
         let count = results.count
         guard count > 0 else { selection = 0; return }
         selection = ((selection + step) % count + count) % count
+    }
+}
+
+
+@MainActor @Observable
+final class CommandPaletteUsage {
+    static let shared = CommandPaletteUsage()
+    private(set) var favorites = UserDefaults.standard.stringArray(forKey: "commandFavorites") ?? []
+    private var recent = UserDefaults.standard.stringArray(forKey: "recentCommands") ?? []
+
+    var preferred: [String] {
+        var seen = Set<String>()
+        return (favorites + recent).filter { seen.insert($0).inserted }
+    }
+
+    func toggleFavorite(_ id: String) {
+        if favorites.contains(id) { favorites.removeAll { $0 == id } }
+        else { favorites.append(id) }
+        UserDefaults.standard.set(favorites, forKey: "commandFavorites")
+    }
+
+    func record(_ id: String) {
+        recent.removeAll { $0 == id }
+        recent.insert(id, at: 0)
+        recent = Array(recent.prefix(12))
+        UserDefaults.standard.set(recent, forKey: "recentCommands")
     }
 }

@@ -161,6 +161,16 @@
         }
       }
     },
+    "Add to Favorites": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir a favoritos"
+          }
+        }
+      }
+    },
     "Adds Compositor to ChatGPT.": {
       "localizations": {
         "es": {
@@ -427,6 +437,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Básico es rápido. Avanzado afina la máscara según el detalle de la capa para conservar pelo y pelaje."
+          }
+        }
+      }
+    },
+    "Batch Export": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar varias versiones"
+          }
+        }
+      }
+    },
+    "Batch Export…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar varias versiones…"
           }
         }
       }
@@ -747,6 +777,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elige una carpeta para los PNG de las capas."
+          }
+        }
+      }
+    },
+    "Choose an Export Folder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una carpeta de exportación"
           }
         }
       }
@@ -1187,6 +1227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contiguo"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
           }
         }
       }
@@ -2021,6 +2071,16 @@
         }
       }
     },
+    "Export Presets": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preajustes de exportación"
+          }
+        }
+      }
+    },
     "Export…": {
       "localizations": {
         "es": {
@@ -2077,6 +2137,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cuentagotas (I)"
+          }
+        }
+      }
+    },
+    "Favorite": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorito"
           }
         }
       }
@@ -2671,12 +2741,32 @@
         }
       }
     },
+    "History": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial"
+          }
+        }
+      }
+    },
     "Hold Shift to add or Option to subtract for one outline": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Mantén Mayús para sumar u Opción para restar al dibujar un contorno"
+          }
+        }
+      }
+    },
+    "Hold to See Original": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén pulsado para ver el original"
           }
         }
       }
@@ -3257,6 +3347,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Invertir máscara"
+          }
+        }
+      }
+    },
+    "JPEG Photo": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto JPEG"
           }
         }
       }
@@ -4171,6 +4271,16 @@
         }
       }
     },
+    "Oldest Available State": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado más antiguo disponible"
+          }
+        }
+      }
+    },
     "Once": {
       "localizations": {
         "es": {
@@ -4521,6 +4631,16 @@
         }
       }
     },
+    "Preset Name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre del preajuste"
+          }
+        }
+      }
+    },
     "Preset sizes": {
       "localizations": {
         "es": {
@@ -4537,6 +4657,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tamaños preestablecidos para pantallas y formatos comunes"
+          }
+        }
+      }
+    },
+    "Presets": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preajustes"
           }
         }
       }
@@ -4781,6 +4911,16 @@
         }
       }
     },
+    "Recover Unsaved Projects": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar proyectos sin guardar"
+          }
+        }
+      }
+    },
     "Rectangle": {
       "localizations": {
         "es": {
@@ -4891,12 +5031,32 @@
         }
       }
     },
+    "Remove Preset": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar preajuste"
+          }
+        }
+      }
+    },
     "Remove every guide line.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Elimina todas las líneas guía."
+          }
+        }
+      }
+    },
+    "Remove from Favorites": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar de favoritos"
           }
         }
       }
@@ -5181,6 +5341,26 @@
         }
       }
     },
+    "Save Export Preset": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar preajuste de exportación"
+          }
+        }
+      }
+    },
+    "Save Export Preset…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar preajuste de exportación…"
+          }
+        }
+      }
+    },
     "Save Project": {
       "localizations": {
         "es": {
@@ -5351,6 +5531,16 @@
         }
       }
     },
+    "Select the export presets to use.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona los preajustes que quieras exportar."
+          }
+        }
+      }
+    },
     "Select this picked color.": {
       "localizations": {
         "es": {
@@ -5477,6 +5667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar extras"
+          }
+        }
+      }
+    },
+    "Show History…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar historial…"
           }
         }
       }
@@ -6191,6 +6391,16 @@
         }
       }
     },
+    "Transparent PNG": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PNG transparente"
+          }
+        }
+      }
+    },
     "Transparent canvas": {
       "localizations": {
         "es": {
@@ -6407,6 +6617,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Luz volumétrica"
+          }
+        }
+      }
+    },
+    "WebP for Web": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP para web"
           }
         }
       }

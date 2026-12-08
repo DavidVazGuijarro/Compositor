@@ -26,6 +26,13 @@ struct CommandPaletteView: View {
                             row(entry, chosen: index == model.selection)
                                 .id(entry.id)
                                 .onTapGesture { run(entry) }
+                                .contextMenu {
+                                    Button(CommandPaletteUsage.shared.favorites.contains(entry.id)
+                                           ? String(localized: "Remove from Favorites") : String(localized: "Add to Favorites")) {
+                                        CommandPaletteUsage.shared.toggleFavorite(entry.id)
+                                        model.selection = 0
+                                    }
+                                }
                         }
                     }
                     // Nothing below the last row: the list runs on under the panel's bottom edge.
@@ -54,6 +61,10 @@ struct CommandPaletteView: View {
             // A checkmark where the menu shows one; other rows start at the edge rather than keeping room for it.
             if entry.isOn {
                 Image(systemName: "checkmark").font(.caption.weight(.semibold)).frame(width: 12)
+            }
+            if CommandPaletteUsage.shared.favorites.contains(entry.id) {
+                Image(systemName: "star.fill").font(.caption).foregroundStyle(.secondary)
+                    .accessibilityLabel("Favorite")
             }
             Text(entry.title)
                 .lineLimit(2)
@@ -121,6 +132,7 @@ final class CommandPaletteController {
     /// so a command that looks at the key window finds the editor.
     func run(_ entry: CommandPaletteEntry) {
         guard entry.isEnabled else { NSSound.beep(); return }
+        CommandPaletteUsage.shared.record(entry.id)
         close()
         window?.makeKeyAndOrderFront(nil)
         Task { @MainActor in entry.perform() }

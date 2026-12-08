@@ -772,7 +772,9 @@ final class FilterEdit {
         return context.makeImage()
     }
 
-    func previewImage(for id: UUID) -> CGImage? { preview && id == layerID ? preparedPreview : nil }
+    var comparingOriginal = false
+
+    func previewImage(for id: UUID) -> CGImage? { preview && !comparingOriginal && id == layerID ? preparedPreview : nil }
     /// Sliders as they will be rendered: a hidden Camera Raw group contributes nothing.
     func renderSettings() -> FilterSettings {
         var value = settings

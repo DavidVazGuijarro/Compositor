@@ -15,6 +15,7 @@ struct FilterSheet: View {
     private var isCameraRaw: Bool { edit?.kind == .cameraRaw }
     /// The widest slider title in the panel, so every slider starts and ends in the same place.
     @State private var labelWidth: CGFloat = 60
+    @GestureState private var holdingOriginal = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -196,8 +197,32 @@ struct FilterSheet: View {
             }
             // Not for an adjustment layer: its eye in the layers panel shows the picture without it.
             if session.adjustmentOriginal == nil {
-                Toggle("Preview", isOn: Binding(get: { edit?.preview ?? true },
-                                                set: { session.updateFilter(settings, preview: $0) }))
+                HStack {
+                    Toggle("Preview", isOn: Binding(get: { edit?.preview ?? true },
+                                                    set: {
+                                                        edit?.comparingOriginal = false
+                                                        session.updateFilter(settings, preview: $0)
+                                                    }))
+                    Spacer()
+                    Text("Hold to See Original")
+                        .padding(.horizontal, 8).padding(.vertical, 4)
+                        .background(.quaternary, in: .capsule)
+                        .contentShape(.capsule)
+                        .gesture(DragGesture(minimumDistance: 0).updating($holdingOriginal) { _, holding, _ in
+                            holding = true
+                        })
+                        .onChange(of: holdingOriginal) { _, holding in
+                            edit?.comparingOriginal = holding
+                            session.brushRevision += 1
+                        }
+                        .onDisappear { edit?.comparingOriginal = false }
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityAction {
+                            edit?.comparingOriginal.toggle()
+                            session.brushRevision += 1
+                        }
+                        .disabled(edit?.preview != true)
+                }
             }
             if let error = edit?.previewError {
                 Text(error).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)

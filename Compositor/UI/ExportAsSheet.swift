@@ -16,6 +16,8 @@ struct ExportAsSheet: View {
     }
     let session: EditorSession
     let finish: ((data: Data, format: ExportFormat)?) -> Void
+    @State private var presetName = ""
+    @State private var namingPreset = false
     @State private var format: ExportFormat
     @State private var options: JPEGOptions
     @State private var gifOptions: GIFExportOptions
@@ -98,12 +100,39 @@ struct ExportAsSheet: View {
         zoom ?? JPEGPreview.fitZoom(width: width, height: height, in: JPEGPreview.frame, displayScale: displayScale)
     }
 
-    var body: some View { sheet.roundedControls().panelSurface() }
+    var body: some View {
+        sheet.roundedControls().panelSurface()
+            .alert("Save Export Preset", isPresented: $namingPreset) {
+                TextField("Preset Name", text: $presetName)
+                Button("Save") {
+                    ExportPresetStore.shared.save(title: presetName, format: format, width: width, height: height, options: options)
+                }
+                Button("Cancel", role: .cancel) {}
+            }
+    }
     @ViewBuilder private var sheet: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 8) {
                 Text("Export As").font(.title2.bold()).modifier(PanelTitleColor())
                 Spacer()
+                Menu("Presets") {
+                    ForEach(ExportPresetStore.shared.presets) { preset in
+                        Button(preset.title) {
+                            format = preset.format
+                            options = preset.options
+                            (width, height) = preset.dimensions(width: raster.image.width, height: raster.image.height)
+                        }
+                    }
+                    Divider()
+                    Button("Save Export Preset…") { presetName = ""; namingPreset = true }
+                        .disabled(![ExportFormat.png, .webp, .jpeg].contains(format) || sixteenBit || (cmyk && takesCMYK))
+                    Menu("Remove Preset") {
+                        ForEach(ExportPresetStore.shared.presets.filter { ExportPresetStore.shared.isCustom($0) }) { preset in
+                            Button(preset.title, role: .destructive) { ExportPresetStore.shared.remove(preset) }
+                        }
+                    }
+                }
+                .fixedSize()
                 if format == .gif, let result, result.durations.count > 1 {
                     Button {
                         if !isGIFPreviewPlaying, gifPreviewIndex == result.durations.count - 1, !gifOptions.loopsForever {

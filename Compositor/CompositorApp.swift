@@ -2,6 +2,19 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 @main
+private enum CompositorLaunch {
+    @MainActor static func main() {
+        let defaults = UserDefaults.standard
+        if let domain = Bundle.main.bundleIdentifier,
+           defaults.persistentDomain(forName: domain)?["AppleLanguages"] == nil,
+           ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil,
+           !ProcessInfo.processInfo.arguments.contains("-ApplePersistenceIgnoreState") {
+            defaults.set(["es"], forKey: "AppleLanguages")
+        }
+        CompositorApp.main()
+    }
+}
+
 struct CompositorApp: App {
     @NSApplicationDelegateAdaptor(CompositorApplicationDelegate.self) private var applicationDelegate
     @AppStorage("navigator.visible") private var showsNavigator = false
@@ -13,6 +26,7 @@ struct CompositorApp: App {
     var body: some Scene {
         Window("Compositor", id: "editor") {
             ProjectWorkspaceView(applicationDelegate: applicationDelegate).roundedControls()
+                .onAppear { applicationDelegate.workspace.startRecovery() }
         }
             .defaultSize(width: 1180, height: 780)
             // Files opened from Finder or dropped on the Dock icon go to the app delegate, which imports them into
@@ -79,6 +93,14 @@ struct CompositorApp: App {
                             .disabled(RecentProjects.shared.urls.isEmpty)
                     }
                         .disabled(!applicationDelegate.projects.canStart)
+                    Menu("Recover Unsaved Projects") {
+                        ForEach(applicationDelegate.workspace.recoverableProjects, id: \.self) { url in
+                            Button(url.deletingPathExtension().lastPathComponent) {
+                                Task { await applicationDelegate.workspace.recover(url) }
+                            }
+                        }
+                    }
+                    .disabled(applicationDelegate.workspace.recoverableProjects.isEmpty || !applicationDelegate.workspace.canSwitch)
                     Button("Import…") { session.showsImporter = true }
                         .disabled(session.levels != nil || session.showsBusy || session.isImporting || session.showsNewDocument)
                 }
@@ -97,6 +119,14 @@ struct CompositorApp: App {
                     Button("Export As…") { Task { await applicationDelegate.projects.exportAs() } }
                         .configuredKeyboardShortcut("s", modifiers: [.command, .option, .shift])
                         .disabled(session.document == nil || !applicationDelegate.projects.canStart)
+                    Menu("Export Presets") {
+                        ForEach(ExportPresetStore.shared.presets) { preset in
+                            Button(preset.title) { Task { await applicationDelegate.projects.exportPreset(preset) } }
+                        }
+                        Divider()
+                        Button("Batch Export…") { Task { await applicationDelegate.projects.batchExport() } }
+                    }
+                    .disabled(session.document == nil || !applicationDelegate.projects.canStart)
                     Divider()
                     Button("Close Project") {
                         if let window = NSApp.keyWindow, window.identifier == SettingsWindowMarker.identifier {
@@ -111,6 +141,7 @@ struct CompositorApp: App {
                 // Grouped: a commands builder takes at most ten items.
                 Group {
                     AboutCompositorCommands()
+                    HistoryCommands(session: session)
                     CommandGroup(after: .toolbar) {
                         Button("Search Commands…") {
                             CommandPaletteController.shared.toggle(session: session, over: applicationDelegate.projects.window)
@@ -437,6 +468,11 @@ struct CompositorApp: App {
                         .disabled(!session.canEditLayers || session.activeLayer == nil)
                 }
             }
+        Window("History", id: "documentHistory") {
+            HistoryPanel(session: session)
+        }
+        .defaultSize(width: 290, height: 360)
+
         Window("About Compositor", id: "aboutCompositor") {
             AboutCompositorView()
         }
@@ -464,4 +500,41 @@ extension NSApplication {
     /// than the canvas. A Save or Open panel counts: the sandbox runs it in another process, so its file name field
     /// isn't a text view of ours, and copying or pasting a name there reached the canvas instead.
     var isEditingText: Bool { keyWindow?.firstResponder is NSTextView || keyWindow is NSSavePanel }
+}
+
+
+private struct HistoryCommands: Commands {
+    @Environment(\.openWindow) private var openWindow
+    let session: EditorSession
+
+    var body: some Commands {
+        CommandGroup(after: .undoRedo) {
+            Button("Show History…") { openWindow(id: "documentHistory") }
+                .disabled(session.document == nil)
+        }
+    }
+}
+
+private struct HistoryPanel: View {
+    let session: EditorSession
+
+    var body: some View {
+        List {
+            ForEach(session.history.steps, id: \.id) { step in
+                Button {
+                    session.restoreHistoryRevision(step.id)
+                } label: {
+                    HStack {
+                        Text(Bundle.main.localizedString(forKey: step.name, value: nil, table: nil))
+                        Spacer()
+                        if session.history.currentRevision == step.id {
+                            Image(systemName: "checkmark")
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+                .disabled(!session.canSelectHistoryRevision)
+            }
+        }
+    }
 }

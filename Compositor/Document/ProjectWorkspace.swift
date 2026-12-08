@@ -7,6 +7,10 @@ import UniformTypeIdentifiers
     let id = UUID()
     let session: EditorSession
     let controller: ProjectController
+    var checkpointURL: URL?
+    var previousCheckpoint: URL?
+    var checkpointRevision: UUID?
+    var closedForRecovery = false
     /// Shown until the project is saved: Untitled, the opened file's name, or a Photoshop artboard's.
     var defaultName: String
     var title: String { session.projectURL?.deletingPathExtension().lastPathComponent ?? defaultName }
@@ -19,6 +23,100 @@ import UniformTypeIdentifiers
 
 @MainActor @Observable
 final class ProjectWorkspace {
+    private static let recoveryRoot = URL.applicationSupportDirectory
+        .appendingPathComponent("Compositor", isDirectory: true)
+        .appendingPathComponent("Recovery", isDirectory: true)
+    private let recoveryRun = UUID().uuidString
+    @ObservationIgnored private var recoveryTask: Task<Void, Never>?
+    private(set) var recoverableProjects: [URL] = []
+
+    func startRecovery() {
+        guard recoveryTask == nil,
+              ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil,
+              !ProcessInfo.processInfo.arguments.contains("-ApplePersistenceIgnoreState") else { return }
+        let manager = FileManager.default
+        let directories = (try? manager.contentsOfDirectory(at: Self.recoveryRoot, includingPropertiesForKeys: nil)) ?? []
+        recoverableProjects = directories
+            .filter { $0.lastPathComponent != recoveryRun }
+            .flatMap { (try? manager.contentsOfDirectory(at: $0, includingPropertiesForKeys: nil)) ?? [] }
+            .flatMap { (try? manager.contentsOfDirectory(at: $0, includingPropertiesForKeys: nil)) ?? [] }
+            .filter { $0.pathExtension == "comp" }
+            .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
+        recoveryTask = Task { [weak self] in
+            while !Task.isCancelled {
+                do { try await Task.sleep(for: .seconds(30)) } catch { break }
+                guard let self else { break }
+                await self.writeRecoveryCheckpoints()
+            }
+        }
+    }
+
+    private func writeRecoveryCheckpoints() async {
+        guard !isManaging else { return }
+        for tab in tabs where !tab.closedForRecovery {
+            let session = tab.session
+            if !session.isModified {
+                clearRecovery(for: tab)
+                continue
+            }
+            guard !session.isProjectBusy, !session.isImporting, session.brushStroke == nil, session.warpStroke == nil else { continue }
+            let revision = session.history.currentRevision
+            guard tab.checkpointRevision != revision, let snapshot = session.projectSnapshot() else { continue }
+            let folder = Self.recoveryRoot.appendingPathComponent(recoveryRun, isDirectory: true)
+                .appendingPathComponent(tab.id.uuidString, isDirectory: true)
+            let url = tab.checkpointURL ?? folder.appendingPathComponent(ProjectController.fileName(tab.title) + ".comp")
+            tab.checkpointURL = url
+            do {
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                try await ProjectStore.shared.save(snapshot, to: url)
+                if tab.closedForRecovery || !session.isModified {
+                    try? FileManager.default.removeItem(at: folder)
+                    tab.checkpointURL = nil
+                    tab.checkpointRevision = nil
+                } else {
+                    tab.checkpointRevision = revision
+                }
+            } catch {
+                NSLog("Compositor recovery checkpoint failed: %@", error.localizedDescription)
+            }
+        }
+    }
+
+    private func clearRecovery(for tab: ProjectTab) {
+        for url in [tab.checkpointURL, tab.previousCheckpoint].compactMap({ $0 }) {
+            let folder = url.deletingLastPathComponent()
+            if (try? FileManager.default.removeItem(at: folder)) != nil {
+                let runFolder = folder.deletingLastPathComponent()
+                if let contents = try? FileManager.default.contentsOfDirectory(atPath: runFolder.path), contents.isEmpty {
+                    try? FileManager.default.removeItem(at: runFolder)
+                }
+            }
+        }
+        tab.checkpointURL = nil
+        tab.previousCheckpoint = nil
+        tab.checkpointRevision = nil
+    }
+
+    func recover(_ url: URL) async {
+        guard canSwitch, recoverableProjects.contains(url) else { return }
+        isManaging = true
+        defer { isManaging = false }
+        do {
+            let snapshot = try await ProjectStore.shared.load(from: url)
+            let tab = addTab()
+            tab.defaultName = url.deletingPathExtension().lastPathComponent
+            tab.session.installProject(snapshot, from: url)
+            tab.session.projectURL = nil
+            tab.session.history.markUnsaved()
+            tab.previousCheckpoint = url
+            recoverableProjects.removeAll { $0 == url }
+        } catch {
+            let alert = NSAlert(error: error)
+            if let window { _ = await alert.beginSheetModal(for: window) }
+            else { _ = alert.runModal() }
+        }
+    }
+
     private(set) var tabs: [ProjectTab] = []
     private(set) var selectedID: UUID
     var isManaging = false
@@ -140,7 +238,9 @@ final class ProjectWorkspace {
     }
     func removeTab(_ id: UUID) {
         guard let index = tabs.firstIndex(where: { $0.id == id }) else { return }
-        tabs.remove(at: index)
+        let tab = tabs.remove(at: index)
+        tab.closedForRecovery = true
+        clearRecovery(for: tab)
         if tabs.isEmpty { _ = addTab(reuseEmpty: false) }
         else if selectedID == id { selectedID = tabs[min(index, tabs.count-1)].id }
     }
@@ -178,6 +278,10 @@ final class ProjectWorkspace {
         for tab in quitOrder {
             selectedID = tab.id; tab.controller.window = window
             guard await tab.controller.confirmQuit() else { return false }
+        }
+        for tab in tabs {
+            tab.closedForRecovery = true
+            clearRecovery(for: tab)
         }
         return true
     }

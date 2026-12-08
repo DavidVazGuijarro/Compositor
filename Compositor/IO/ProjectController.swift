@@ -182,6 +182,74 @@ final class ProjectController {
         } catch { await showError(String(localized: "Couldn’t export"), error: error) }
     }
 
+    func exportPreset(_ preset: ExportPreset) async {
+        guard session.document != nil, begin() else { return }
+        defer { session.isProjectBusy = false }
+        guard let snapshot = session.projectSnapshot(), let url = await savePanel(for: preset.format) else { return }
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        do {
+            let raster = try await ImageExporter.shared.render(snapshot)
+            let data = try await preset.encode(raster)
+            try await ImageExporter.shared.write(data, to: url)
+        } catch { await showError(String(localized: "Couldn’t export"), error: error) }
+    }
+
+    func batchExport() async {
+        guard let window, session.document != nil, begin() else { return }
+        defer { session.isProjectBusy = false }
+        guard let snapshot = session.projectSnapshot() else { return }
+        let panel = NSAlert()
+        panel.messageText = String(localized: "Batch Export")
+        panel.informativeText = String(localized: "Select the export presets to use.")
+        let presets = ExportPresetStore.shared.presets
+        let stack = NSStackView()
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        let buttons = presets.map { preset in
+            let button = NSButton(checkboxWithTitle: preset.title, target: nil, action: nil)
+            button.state = .on
+            stack.addArrangedSubview(button)
+            return button
+        }
+        stack.frame.size = stack.fittingSize
+        panel.accessoryView = stack
+        panel.addButton(withTitle: String(localized: "Continue"))
+        panel.addButton(withTitle: String(localized: "Cancel"))
+        guard await show(panel) == .alertFirstButtonReturn else { return }
+        let selected = zip(presets, buttons).compactMap { $0.1.state == .on ? $0.0 : nil }
+        guard !selected.isEmpty else { return }
+        let destination = NSOpenPanel()
+        destination.title = String(localized: "Choose an Export Folder")
+        destination.canChooseFiles = false
+        destination.canChooseDirectories = true
+        destination.canCreateDirectories = true
+        guard await destination.beginSheetModal(for: window) == .OK, let folder = destination.url else { return }
+        let scoped = folder.startAccessingSecurityScopedResource()
+        defer { if scoped { folder.stopAccessingSecurityScopedResource() } }
+        let fileManager = FileManager.default
+        let name = Self.fileName(URL(fileURLWithPath: savePromptName).deletingPathExtension().lastPathComponent)
+        let staging = folder.appendingPathComponent(".compositor-" + UUID().uuidString, isDirectory: true)
+        defer { try? fileManager.removeItem(at: staging) }
+        do {
+            try fileManager.createDirectory(at: staging, withIntermediateDirectories: false)
+            let raster = try await ImageExporter.shared.render(snapshot)
+            for (index, preset) in selected.enumerated() {
+                let ext = preset.format.type.preferredFilenameExtension ?? preset.format.rawValue.lowercased()
+                let file = staging.appendingPathComponent("\(index + 1)-\(Self.fileName(preset.title)).\(ext)")
+                try await ImageExporter.shared.write(try await preset.encode(raster), to: file)
+            }
+            var output = folder.appendingPathComponent(name, isDirectory: true)
+            var counter = 2
+            while fileManager.fileExists(atPath: output.path) {
+                output = folder.appendingPathComponent("\(name) \(counter)", isDirectory: true)
+                counter += 1
+            }
+            try fileManager.moveItem(at: staging, to: output)
+            NSWorkspace.shared.activateFileViewerSelecting([output])
+        } catch { await showError(String(localized: "Couldn’t export"), error: error) }
+    }
+
     /// The format this document was last exported in, offered first next time.
     private var exportedFormat: ExportFormat?
     /// The format Export As last used in any document, remembered between launches.
@@ -564,5 +632,89 @@ enum ExportFormat: String, CaseIterable {
         case .exr: .openEXR
         case .psd: .photoshopImage
         }
+    }
+}
+
+
+struct ExportPreset: Identifiable {
+    let id: String
+    let title: String
+    let format: ExportFormat
+    let maxWidth: Int?
+    let maxHeight: Int?
+    var options = JPEGOptions()
+
+    func dimensions(width: Int, height: Int) -> (Int, Int) {
+        let scale = min(1, Double(maxWidth ?? width) / Double(width), Double(maxHeight ?? height) / Double(height))
+        return (max(1, Int((Double(width) * scale).rounded())), max(1, Int((Double(height) * scale).rounded())))
+    }
+
+    func encode(_ raster: ExportRaster) async throws -> Data {
+        let (width, height) = dimensions(width: raster.image.width, height: raster.image.height)
+        let image = try await ImageExporter.shared.resized(raster, width: width, height: height)
+        switch format {
+        case .jpeg: return try await ImageExporter.shared.jpeg(image, options: options).data
+        case .webp: return try await ImageExporter.shared.webp(image, quality: options.quality).data
+        case .png: return try await ImageExporter.shared.pngData(image)
+        default: throw ExportError.encode
+        }
+    }
+}
+
+@MainActor @Observable
+final class ExportPresetStore {
+    static let shared = ExportPresetStore()
+
+    private struct SavedPreset: Codable {
+        let id: String
+        let title: String
+        let format: String
+        let width: Int
+        let height: Int
+        let quality: Double
+        let red: Double
+        let green: Double
+        let blue: Double
+
+        var preset: ExportPreset? {
+            guard let format = ExportFormat(rawValue: format), [.jpeg, .webp, .png].contains(format), width > 0, height > 0 else { return nil }
+            return ExportPreset(id: id, title: title, format: format, maxWidth: width, maxHeight: height,
+                                options: JPEGOptions(quality: quality, red: CGFloat(red), green: CGFloat(green), blue: CGFloat(blue)))
+        }
+    }
+
+    private var saved = UserDefaults.standard.data(forKey: "exportPresets")
+        .flatMap { try? JSONDecoder().decode([SavedPreset].self, from: $0) } ?? []
+
+    var presets: [ExportPreset] {
+        [
+            ExportPreset(id: "web", title: String(localized: "WebP for Web"), format: .webp, maxWidth: 1600, maxHeight: 1600,
+                         options: JPEGOptions(quality: 0.78)),
+            ExportPreset(id: "transparent", title: String(localized: "Transparent PNG"), format: .png, maxWidth: nil, maxHeight: nil),
+            ExportPreset(id: "photo", title: String(localized: "JPEG Photo"), format: .jpeg, maxWidth: 2048, maxHeight: 2048),
+        ] + saved.compactMap(\.preset)
+    }
+
+    func save(title: String, format: ExportFormat, width: Int, height: Int, options: JPEGOptions) {
+        let title = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !title.isEmpty else { return }
+        let existing = saved.firstIndex { $0.title.caseInsensitiveCompare(title) == .orderedSame }
+        let item = SavedPreset(id: existing.map { saved[$0].id } ?? UUID().uuidString, title: title, format: format.rawValue,
+                               width: width, height: height, quality: options.quality,
+                               red: Double(options.red), green: Double(options.green), blue: Double(options.blue))
+        if let existing { saved[existing] = item }
+        else { saved.append(item) }
+        persist()
+    }
+
+    func remove(_ preset: ExportPreset) {
+        saved.removeAll { $0.id == preset.id }
+        persist()
+    }
+
+    func isCustom(_ preset: ExportPreset) -> Bool { saved.contains { $0.id == preset.id } }
+
+    private func persist() {
+        if let data = try? JSONEncoder().encode(saved) { UserDefaults.standard.set(data, forKey: "exportPresets") }
     }
 }
