@@ -26,7 +26,7 @@ extension EditorSession {
         }
         return ProjectSnapshot(manifest: ProjectManifest(resolution: document.resolution, documentID: document.id, width: document.width,
             height: document.height, activeLayerID: activeLayerID, layers: layers,
-            guides: document.guides.isEmpty ? nil : document.guides), images: images, masks: masks,
+            guides: document.guides.isEmpty ? nil : document.guides, variants: document.variants.isEmpty ? nil : document.variants), images: images, masks: masks,
             animations: animations)
     }
 
@@ -41,6 +41,7 @@ extension EditorSession {
         transformEdit = nil
         document = CanvasDocument(id: manifest.documentID, width: manifest.width, height: manifest.height,
             layers: snapshot.documentLayers, resolution: manifest.resolution ?? 72, guides: manifest.guides ?? [])
+        document?.variants = manifest.variants ?? []
         activeLayerID = manifest.activeLayerID
         projectURL = url
         sourceImageURL = nil
@@ -105,5 +106,56 @@ extension ProjectSnapshot {
                        text: LayerText.loaded($0.text, image: images[$0.id]?.image),
                        gifAnimation: animations[$0.id], movie: $0.movie)
         }
+    }
+}
+
+
+extension EditorSession {
+    var canChangeVariants: Bool { canEditLayers && canSelectHistoryRevision && opacityEditLayerID == nil }
+
+    func captureVariant(named name: String, replacing id: UUID? = nil) {
+        guard canChangeVariants, let current = document else { return }
+        let name = String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(80))
+        guard !name.isEmpty else { return }
+        let others = current.variants.filter { $0.id != id }
+        guard others.count < CompositionVariant.limit,
+              others.reduce(current.layers.count, { $0 + $1.layers.count }) <= CompositionVariant.stateLimit else { return }
+        let variant = CompositionVariant(id: id ?? UUID(), name: name, layers: current.layers.map { layer in
+            .init(id: layer.id, isVisible: layer.isVisible, opacity: layer.opacity,
+                  relativeOrigin: CGPoint(x: layer.transform.origin.x / CGFloat(current.width),
+                                          y: layer.transform.origin.y / CGFloat(current.height)),
+                  adjustment: layer.adjustment)
+        })
+        guard variant.isValid,
+              let data = try? JSONEncoder().encode(others + [variant]),
+              data.count <= CompositionVariant.metadataLimit else { return }
+        beginEdit(String(localized: "Save Variant"))
+        if let index = current.variants.firstIndex(where: { $0.id == id }) { document?.variants[index] = variant }
+        else { document?.variants.append(variant) }
+        endEdit()
+    }
+
+    func applyVariant(_ variant: CompositionVariant) {
+        guard canChangeVariants, var current = document else { return }
+        let states = Dictionary(uniqueKeysWithValues: variant.layers.map { ($0.id, $0) })
+        beginEdit(String(localized: "Apply Variant"))
+        for index in current.layers.indices {
+            guard let state = states[current.layers[index].id] else { continue }
+            current.layers[index].isVisible = state.isVisible
+            current.layers[index].opacity = state.opacity
+            current.layers[index].transform = state.transform(current.layers[index].transform, width: current.width, height: current.height)
+            if let adjustment = state.adjustment, current.layers[index].adjustment?.kind == adjustment.kind {
+                current.layers[index].adjustment = adjustment
+            }
+        }
+        document = current
+        endEdit()
+    }
+
+    func removeVariant(_ id: UUID) {
+        guard canChangeVariants else { return }
+        beginEdit(String(localized: "Delete Variant"))
+        document?.variants.removeAll { $0.id == id }
+        endEdit()
     }
 }

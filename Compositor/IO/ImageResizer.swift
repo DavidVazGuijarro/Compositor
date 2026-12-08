@@ -131,9 +131,11 @@ extension EditorSession {
     func applyDocumentSize(_ snapshot: ProjectSnapshot, actionName: String, keepingZoom: Bool = false) {
         guard document?.id == snapshot.manifest.documentID else { return }
         beginEdit(actionName)
+        let variants = document?.variants ?? []
         let m = snapshot.manifest
         document = CanvasDocument(id: m.documentID, width: m.width, height: m.height,
             layers: snapshot.documentLayers, resolution: m.resolution ?? 72, guides: m.guides ?? [])
+        document?.variants = variants
         endEdit()
         if keepingZoom { viewport.recenter() } else { viewport.fit(documentSize: document!.size) }
     }

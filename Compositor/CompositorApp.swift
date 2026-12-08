@@ -142,6 +142,7 @@ struct CompositorApp: App {
                 Group {
                     AboutCompositorCommands()
                     HistoryCommands(session: session)
+                    VariantCommands(session: session)
                     CommandGroup(after: .toolbar) {
                         Button("Search Commands…") {
                             CommandPaletteController.shared.toggle(session: session, over: applicationDelegate.projects.window)
@@ -468,6 +469,11 @@ struct CompositorApp: App {
                         .disabled(!session.canEditLayers || session.activeLayer == nil)
                 }
             }
+        Window("Composition Variants", id: "compositionVariants") {
+            CompositionVariantsPanel(project: applicationDelegate.projects)
+        }
+        .defaultSize(width: 710, height: 510)
+
         Window("History", id: "documentHistory") {
             HistoryPanel(session: session)
         }
@@ -536,5 +542,137 @@ private struct HistoryPanel: View {
                 .disabled(!session.canSelectHistoryRevision)
             }
         }
+    }
+}
+
+
+private struct VariantCommands: Commands {
+    @Environment(\.openWindow) private var openWindow
+    let session: EditorSession
+
+    var body: some Commands {
+        CommandGroup(after: .toolbar) {
+            Button("Composition Variants…") { openWindow(id: "compositionVariants") }
+                .disabled(session.document == nil)
+        }
+    }
+}
+
+private struct CompositionVariantsPanel: View {
+    let project: ProjectController
+    private var session: EditorSession { project.session }
+    private var variants: [CompositionVariant] { session.document?.variants ?? [] }
+    @State private var left: UUID?
+    @State private var right: UUID?
+    @State private var naming = false
+    @State private var name = ""
+    @State private var original: NSImage?
+    @State private var comparison: NSImage?
+    @State private var loading = false
+    private var selected: CompositionVariant? { variants.first { $0.id == right } }
+    private var previewKey: String {
+        [session.history.currentRevision.uuidString, left?.uuidString ?? "", right?.uuidString ?? ""].joined(separator: ":")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Button("New Variant") {
+                    name = ""
+                    naming = true
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(!canCapture(replacing: nil))
+                if let selected {
+                    Menu("Manage Variant") {
+                        Button("Update from Canvas") {
+                            session.captureVariant(named: selected.name, replacing: selected.id)
+                        }.disabled(!canCapture(replacing: selected.id))
+                        Button("Delete Variant", role: .destructive) {
+                            session.removeVariant(selected.id)
+                            right = nil
+                        }.disabled(!session.canChangeVariants)
+                    }
+                }
+                Spacer()
+                Menu("Export Variants") {
+                    ForEach(ExportPresetStore.shared.presets) { preset in
+                        Button(preset.title) { Task { await project.exportVariants(preset) } }
+                    }
+                }.disabled(variants.isEmpty || !project.canStart)
+            }
+            if variants.isEmpty {
+                ContentUnavailableView("No Variants Yet", systemImage: "square.on.square",
+                                       description: Text("Save the current composition to start comparing variants."))
+            } else {
+                HStack(spacing: 16) {
+                    preview("Left Preview", selection: $left, image: original)
+                    preview("Right Preview", selection: $right, image: comparison)
+                }
+                HStack {
+                    Spacer()
+                    Button("Apply Variant") {
+                        if let selected { session.applyVariant(selected) }
+                    }.disabled(selected == nil || !session.canChangeVariants)
+                }
+            }
+        }
+        .padding(20)
+        .frame(minWidth: 560, minHeight: 420)
+        .alert("Save Variant", isPresented: $naming) {
+            TextField("Variant Name", text: $name)
+            Button("Save") {
+                session.captureVariant(named: name)
+                right = session.document?.variants.last?.id
+            }.disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            Button("Cancel", role: .cancel) {}
+        }
+        .task(id: previewKey) {
+            if selected == nil, let first = variants.first { right = first.id; return }
+            original = nil
+            comparison = nil
+            guard !variants.isEmpty, let snapshot = session.projectSnapshot() else { return }
+            loading = true
+            let lhs = variants.first { $0.id == left }?.applied(to: snapshot) ?? snapshot
+            let rhs = selected?.applied(to: snapshot) ?? snapshot
+            let lhsData = await ImageExporter.shared.quickLookImages(lhs)?.preview
+            guard !Task.isCancelled else { return }
+            let rhsData: Data?
+            if left == right { rhsData = lhsData }
+            else { rhsData = await ImageExporter.shared.quickLookImages(rhs)?.preview }
+            guard !Task.isCancelled else { return }
+            original = lhsData.flatMap { NSImage(data: $0) }
+            comparison = rhsData.flatMap { NSImage(data: $0) }
+            loading = false
+        }
+    }
+
+    private func canCapture(replacing id: UUID?) -> Bool {
+        guard session.canChangeVariants, let document = session.document else { return false }
+        let others = variants.filter { $0.id != id }
+        return others.count < CompositionVariant.limit
+            && others.reduce(document.layers.count, { $0 + $1.layers.count }) <= CompositionVariant.stateLimit
+    }
+
+    private func preview(_ label: LocalizedStringKey, selection: Binding<UUID?>, image: NSImage?) -> some View {
+        VStack(spacing: 8) {
+            Picker(label, selection: selection) {
+                Text("Current Canvas").tag(UUID?.none)
+                ForEach(variants) { variant in Text(variant.name).tag(Optional(variant.id)) }
+            }
+            .labelsHidden()
+            .accessibilityLabel(Text(label))
+            ZStack {
+                RoundedRectangle(cornerRadius: 12).fill(.quaternary)
+                if let image {
+                    Image(nsImage: image).resizable().scaledToFit().padding(8)
+                } else if loading {
+                    ProgressView().controlSize(.small)
+                } else {
+                    Text("Preview unavailable").foregroundStyle(.secondary)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

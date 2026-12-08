@@ -361,6 +361,16 @@
         }
       }
     },
+    "Apple Devices": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivos Apple"
+          }
+        }
+      }
+    },
     "Applies generic profile strength when camera metadata is not available.": {
       "localizations": {
         "es": {
@@ -387,6 +397,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aplicar recorte"
+          }
+        }
+      }
+    },
+    "Apply Variant": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicar variante"
           }
         }
       }
@@ -437,6 +457,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Automático equilibra el color medio. Personalizado usa los valores de Temperatura y Matiz."
+          }
+        }
+      }
+    },
+    "B5 Envelope": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre B5"
           }
         }
       }
@@ -657,6 +687,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Herramienta Pincel"
+          }
+        }
+      }
+    },
+    "C4 Envelope": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre C4"
+          }
+        }
+      }
+    },
+    "C5 Envelope": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre C5"
+          }
+        }
+      }
+    },
+    "C6 Envelope": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre C6"
+          }
+        }
+      }
+    },
+    "C6/C5 Envelope": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre C6/C5"
           }
         }
       }
@@ -1231,6 +1301,26 @@
         }
       }
     },
+    "Composition Variants": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variantes de composición"
+          }
+        }
+      }
+    },
+    "Composition Variants…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variantes de composición…"
+          }
+        }
+      }
+    },
     "Connect": {
       "localizations": {
         "es": {
@@ -1581,6 +1671,16 @@
         }
       }
     },
+    "Current Canvas": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lienzo actual"
+          }
+        }
+      }
+    },
     "Curves": {
       "localizations": {
         "es": {
@@ -1657,6 +1757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alternar modo de herramienta"
+          }
+        }
+      }
+    },
+    "DL Envelope": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre DL"
           }
         }
       }
@@ -1777,6 +1887,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eliminar máscara"
+          }
+        }
+      }
+    },
+    "Delete Variant": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar variante"
           }
         }
       }
@@ -2201,6 +2321,16 @@
         }
       }
     },
+    "Envelopes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobres"
+          }
+        }
+      }
+    },
     "Eraser": {
       "localizations": {
         "es": {
@@ -2307,6 +2437,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preajustes de exportación"
+          }
+        }
+      }
+    },
+    "Export Variants": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar variantes"
           }
         }
       }
@@ -3681,6 +3821,46 @@
         }
       }
     },
+    "Instagram Portrait": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram vertical"
+          }
+        }
+      }
+    },
+    "Instagram Square": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram cuadrado"
+          }
+        }
+      }
+    },
+    "Instagram Story": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia de Instagram"
+          }
+        }
+      }
+    },
+    "International Paper": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papel internacional"
+          }
+        }
+      }
+    },
     "Inverse": {
       "localizations": {
         "es": {
@@ -3927,6 +4107,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Izquierda"
+          }
+        }
+      }
+    },
+    "Left Preview": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista previa izquierda"
           }
         }
       }
@@ -4291,6 +4481,16 @@
         }
       }
     },
+    "Manage Variant": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestionar variante"
+          }
+        }
+      }
+    },
     "Marquee (M)": {
       "localizations": {
         "es": {
@@ -4651,6 +4851,16 @@
         }
       }
     },
+    "New Variant": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueva variante"
+          }
+        }
+      }
+    },
     "New adjustment layer": {
       "localizations": {
         "es": {
@@ -4727,6 +4937,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modo de fusión siguiente"
+          }
+        }
+      }
+    },
+    "No Variants Yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay variantes"
           }
         }
       }
@@ -5471,6 +5691,16 @@
         }
       }
     },
+    "Preview unavailable": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista previa no disponible"
+          }
+        }
+      }
+    },
     "Previous blend mode": {
       "localizations": {
         "es": {
@@ -6021,6 +6251,16 @@
         }
       }
     },
+    "Right Preview": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista previa derecha"
+          }
+        }
+      }
+    },
     "Rim Light": {
       "localizations": {
         "es": {
@@ -6171,12 +6411,32 @@
         }
       }
     },
+    "Save Variant": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar variante"
+          }
+        }
+      }
+    },
     "Save changes to %@?": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "¿Guardar los cambios en %@?"
+          }
+        }
+      }
+    },
+    "Save the current composition to start comparing variants.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda la composición actual para empezar a comparar variantes."
           }
         }
       }
@@ -6217,6 +6477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Líneas de barrido"
+          }
+        }
+      }
+    },
+    "Screens": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pantallas"
           }
         }
       }
@@ -6701,6 +6971,16 @@
         }
       }
     },
+    "Social Media": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redes sociales"
+          }
+        }
+      }
+    },
     "Soften the copies, more the farther they're pushed": {
       "localizations": {
         "es": {
@@ -6877,6 +7157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intercambia Desde y Hasta para desenfocar el inicio y enfocar hacia el final"
+          }
+        }
+      }
+    },
+    "Swap Width and Height": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambiar anchura y altura"
           }
         }
       }
@@ -7451,6 +7741,46 @@
         }
       }
     },
+    "US Legal": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legal"
+          }
+        }
+      }
+    },
+    "US Letter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carta"
+          }
+        }
+      }
+    },
+    "US Paper": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papel estadounidense"
+          }
+        }
+      }
+    },
+    "US Tabloid": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabloide"
+          }
+        }
+      }
+    },
     "Undo": {
       "localizations": {
         "es": {
@@ -7511,6 +7841,16 @@
         }
       }
     },
+    "Update from Canvas": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar desde el lienzo"
+          }
+        }
+      }
+    },
     "Updates": {
       "localizations": {
         "es": {
@@ -7537,6 +7877,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Usa un perfil ICC CMYK, como el que te haya dado tu imprenta"
+          }
+        }
+      }
+    },
+    "Variant Name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre de la variante"
           }
         }
       }
@@ -7737,6 +8087,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Procesando…"
+          }
+        }
+      }
+    },
+    "YouTube Thumb": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miniatura de YouTube"
           }
         }
       }

@@ -219,6 +219,18 @@ final class ProjectController {
         guard await show(panel) == .alertFirstButtonReturn else { return }
         let selected = zip(presets, buttons).compactMap { $0.1.state == .on ? $0.0 : nil }
         guard !selected.isEmpty else { return }
+        await writeBatch(snapshot, into: window, jobs: selected.map { ($0.title, $0, nil) })
+    }
+
+    func exportVariants(_ preset: ExportPreset) async {
+        guard let window, let variants = session.document?.variants, !variants.isEmpty, begin() else { return }
+        defer { session.isProjectBusy = false }
+        guard let snapshot = session.projectSnapshot() else { return }
+        await writeBatch(snapshot, into: window, jobs: variants.map { ($0.name, preset, $0) })
+    }
+
+    private func writeBatch(_ snapshot: ProjectSnapshot, into window: NSWindow,
+                            jobs: [(name: String, preset: ExportPreset, variant: CompositionVariant?)]) async {
         let destination = NSOpenPanel()
         destination.title = String(localized: "Choose an Export Folder")
         destination.canChooseFiles = false
@@ -233,11 +245,20 @@ final class ProjectController {
         defer { try? fileManager.removeItem(at: staging) }
         do {
             try fileManager.createDirectory(at: staging, withIntermediateDirectories: false)
-            let raster = try await ImageExporter.shared.render(snapshot)
-            for (index, preset) in selected.enumerated() {
-                let ext = preset.format.type.preferredFilenameExtension ?? preset.format.rawValue.lowercased()
-                let file = staging.appendingPathComponent("\(index + 1)-\(Self.fileName(preset.title)).\(ext)")
-                try await ImageExporter.shared.write(try await preset.encode(raster), to: file)
+            var sharedRaster: ExportRaster?
+            for (index, job) in jobs.enumerated() {
+                let raster: ExportRaster
+                if let variant = job.variant {
+                    raster = try await ImageExporter.shared.render(variant.applied(to: snapshot))
+                } else if let sharedRaster {
+                    raster = sharedRaster
+                } else {
+                    raster = try await ImageExporter.shared.render(snapshot)
+                    sharedRaster = raster
+                }
+                let ext = job.preset.format.type.preferredFilenameExtension ?? job.preset.format.rawValue.lowercased()
+                let file = staging.appendingPathComponent("\(index + 1)-\(Self.fileName(job.name)).\(ext)")
+                try await ImageExporter.shared.write(try await job.preset.encode(raster), to: file)
             }
             var output = folder.appendingPathComponent(name, isDirectory: true)
             var counter = 2

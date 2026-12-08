@@ -11,6 +11,39 @@ struct ProjectTests {
         return url
     }
 
+    @Test func variantsRoundTripAndApplyWithoutCopyingLayerAssets() async throws {
+        let root = try temporaryFolder()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let session = EditorSession()
+        await session.importImages([try ImageImportTests().fixture(.png)])
+        let snapshot = try #require(session.projectSnapshot())
+        let layer = try #require(snapshot.manifest.layers.first)
+        let variant = CompositionVariant(id: UUID(), name: "Oscura",
+            layers: [.init(id: layer.id, isVisible: false, opacity: 0.4,
+                           relativeOrigin: CGPoint(x: 0.25, y: 0.5), adjustment: nil)])
+        var manifest = snapshot.manifest
+        manifest.variants = [variant]
+        let url = root.appendingPathComponent("Variants.comp")
+        try await ProjectStore.shared.save(
+            ProjectSnapshot(manifest: manifest, images: snapshot.images, masks: snapshot.masks, animations: snapshot.animations), to: url)
+        let loaded = try await ProjectStore.shared.load(from: url)
+        #expect(loaded.manifest.variants == [variant])
+        let applied = variant.applied(to: loaded)
+        #expect(applied.manifest.layers.first?.isVisible == false)
+        #expect(applied.manifest.layers.first?.opacity == 0.4)
+        #expect(applied.manifest.layers.first?.transform.origin.x == CGFloat(manifest.width) * 0.25)
+        #expect(applied.images[layer.id]?.image === loaded.images[layer.id]?.image)
+        #expect(loaded.manifest.layers.first?.isVisible == true)
+    }
+
+    @Test func printPresetsUsePhysicalDimensions() throws {
+        let a4 = try #require(CanvasPreset.all.first { $0.title == "A4" })
+        let (width, height) = a4.pixelSize(resolution: 300)
+        #expect(width == 2480 && height == 3508)
+        let dl = try #require(CanvasPreset.all.first { $0.title == "DL Envelope" })
+        #expect(dl.pixelSize(resolution: 300).0 == 2598)
+    }
+
     /// Saving writes `ProjectManifest.current` and `load` rejects anything outside
     /// `ProjectManifest.supported`, so the two have to agree or the app cannot reopen its own
     /// documents. This checks that directly, without touching the disk.

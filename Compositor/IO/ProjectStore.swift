@@ -17,7 +17,7 @@ extension UTType {
 
 nonisolated struct ProjectManifest: Codable, Sendable {
     /// The format version new saves write.
-    static let current = 24
+    static let current = 25
     /// Every version `load` accepts: each one a release has written (1 through `current`), and 27 from the
     /// GIF branch's own builds. Leaving out 15 and 16 once locked out projects saved by 1.5.4 and 1.5.5.
     /// The package-header and manifest checks both read this, so they can't drift apart when `current` is bumped.
@@ -34,13 +34,64 @@ nonisolated struct ProjectManifest: Codable, Sendable {
     var layers: [ProjectLayerRecord]
     /// Alignment guides. Missing on versions 1–7.
     var guides: [CanvasGuide]? = nil
+    var variants: [CompositionVariant]? = nil
+}
+
+nonisolated struct CompositionVariant: Codable, Equatable, Identifiable, Sendable {
+    static let limit = 32
+    static let stateLimit = 12_000
+    static let metadataLimit = 1_048_576
+    let id: UUID
+    let name: String
+    let layers: [LayerState]
+
+    nonisolated struct LayerState: Codable, Equatable, Sendable {
+        let id: UUID
+        let isVisible: Bool
+        let opacity: Double
+        let relativeOrigin: CGPoint
+        let adjustment: LayerAdjustment?
+
+        func transform(_ transform: LayerTransform, width: Int, height: Int) -> LayerTransform {
+            var result = transform
+            result.origin = CGPoint(x: relativeOrigin.x * CGFloat(width), y: relativeOrigin.y * CGFloat(height))
+            return result
+        }
+    }
+
+    var isValid: Bool {
+        !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && name.count <= 80
+            && layers.count <= Self.stateLimit && Set(layers.map(\.id)).count == layers.count
+            && layers.allSatisfy {
+                (0...1).contains($0.opacity) && $0.relativeOrigin.x.isFinite && $0.relativeOrigin.y.isFinite
+                    && abs($0.relativeOrigin.x) <= 1_000_000 && abs($0.relativeOrigin.y) <= 1_000_000
+                    && ($0.adjustment?.isValid ?? true)
+            }
+    }
+
+    func applied(to snapshot: ProjectSnapshot) -> ProjectSnapshot {
+        var manifest = snapshot.manifest
+        let states = Dictionary(uniqueKeysWithValues: layers.map { ($0.id, $0) })
+        manifest.layers = manifest.layers.map { layer in
+            guard let state = states[layer.id] else { return layer }
+            var result = layer
+            result.isVisible = state.isVisible
+            result.opacity = state.opacity
+            result.transform = state.transform(layer.transform, width: manifest.width, height: manifest.height)
+            if let adjustment = state.adjustment, layer.adjustment?.kind == adjustment.kind {
+                result.adjustment = adjustment
+            }
+            return result
+        }
+        return ProjectSnapshot(manifest: manifest, images: snapshot.images, masks: snapshot.masks, animations: snapshot.animations)
+    }
 }
 
 nonisolated struct ProjectLayerRecord: Codable, Sendable {
     let id: UUID
     let name: String
     var isVisible: Bool
-    let transform: LayerTransform
+    var transform: LayerTransform
     let imageFile: String?
     var parentID: UUID? = nil
     var isGroup: Bool? = nil
@@ -341,6 +392,13 @@ actor ProjectStore {
         }
         guard (1...DocumentLimits.maxSide).contains(manifest.width), (1...DocumentLimits.maxSide).contains(manifest.height),
               manifest.layers.count <= 10_000 else { throw ProjectError.tooLarge }
+        if let variants = manifest.variants, !variants.isEmpty {
+            guard manifest.version == 25, variants.count <= CompositionVariant.limit,
+                  Set(variants.map(\.id)).count == variants.count,
+                  variants.reduce(0, { $0 + $1.layers.count }) <= CompositionVariant.stateLimit,
+                  variants.allSatisfy(\.isValid),
+                  try JSONEncoder().encode(variants).count <= CompositionVariant.metadataLimit else { throw ProjectError.invalid }
+        }
         for layer in manifest.layers {
             if let movie = layer.movie {
                 guard manifest.version >= 23, layer.imageFile != nil, layer.isGroup != true, layer.gif == nil,

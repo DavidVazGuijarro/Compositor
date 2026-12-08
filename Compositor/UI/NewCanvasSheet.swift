@@ -97,35 +97,38 @@ struct NewCanvasSheet: View {
                     Label("New canvas", systemImage: "plus.rectangle")
                         .font(.title2.weight(.semibold))
                     Spacer()
-                    // Preset sizes, tucked into a More button; the size in use is checked.
                     Menu {
-                        Picker("Size", selection: preset) {
-                            Text("Custom").tag(CanvasPreset?.none)
-                            ForEach(CanvasPreset.groups.indices, id: \.self) { group in
-                                Divider()
-                                ForEach(CanvasPreset.groups[group]) { Text($0.title).tag(CanvasPreset?.some($0)) }
+                        ForEach(CanvasPreset.groups.indices, id: \.self) { index in
+                            Menu(LocalizedStringKey(CanvasPreset.groupTitles[index])) {
+                                Picker("Size", selection: preset) {
+                                    ForEach(CanvasPreset.groups[index]) { item in
+                                        Text(LocalizedStringKey(item.title)).tag(CanvasPreset?.some(item))
+                                    }
+                                }
+                                .pickerStyle(.inline).labelsHidden()
                             }
                         }
-                        .pickerStyle(.inline).labelsHidden()
                     } label: {
-                        // Three dots drawn exactly (a rotated symbol keeps its sideways width), flush with the fields'
-                        // right edge; the frame keeps it easy to click.
-                        VStack(spacing: 2.5) { ForEach(0..<3, id: \.self) { _ in Circle().frame(width: 2.5, height: 2.5) } }
-                            .foregroundStyle(.primary)
-                            .frame(width: 28, height: 28, alignment: .trailing)
-                            // Clickable a little past the dots on the right too, without moving them off the edge.
-                            .padding(.trailing, 10)
-                            .contentShape(Rectangle())
-                            .padding(.trailing, -10)
+                        Label("Preset sizes", systemImage: "rectangle.on.rectangle")
                     }
-                    .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+                    .fixedSize()
                     .help("Preset sizes for screens and common formats")
                     .accessibilityLabel("Preset sizes")
                 }
             }
             HStack(spacing: 16) {
                 dimension("Width", text: $width, field: .width)
-                Image(systemName: "multiply").foregroundStyle(.tertiary).padding(.top, 20)
+                Button {
+                    let previousWidth = width
+                    width = height
+                    height = previousWidth
+                } label: {
+                    Image(systemName: "arrow.left.arrow.right")
+                }
+                .buttonStyle(.borderless)
+                .help("Swap Width and Height")
+                .accessibilityLabel("Swap Width and Height")
+                .padding(.top, 20)
                 dimension("Height", text: $height, field: .height)
             }
             // The settings are pills, each changed the same way: click to step to the next choice.
@@ -189,10 +192,24 @@ struct NewCanvasSheet: View {
             focusedField = .width
         }
     }
-    /// The preset the fields match, or nil (Custom); choosing one fills them in, in the unit in use.
     private var preset: Binding<CanvasPreset?> {
-        Binding(get: { CanvasPreset.all.first { $0.width == pixelWidth && $0.height == pixelHeight } },
-                set: { if let chosen = $0 { setPixels(chosen.width, chosen.height) } })
+        Binding(get: {
+            CanvasPreset.all.first { choice in
+                let (w, h) = choice.pixelSize(resolution: resolution)
+                return w == pixelWidth && h == pixelHeight
+            }
+        }, set: { choice in
+            guard let choice else { return }
+            if choice.isPrint {
+                unit = .millimeters
+                resolution = 300
+                width = choice.width.formatted(.number.grouping(.never).locale(Locale(identifier: "en_US_POSIX")))
+                height = choice.height.formatted(.number.grouping(.never).locale(Locale(identifier: "en_US_POSIX")))
+            } else {
+                unit = .pixels
+                setPixels(Int(choice.width), Int(choice.height))
+            }
+        })
     }
 
     static func clipboardDimensions(_ pasteboard: NSPasteboard = .general) -> (width: Int, height: Int)? {
@@ -251,11 +268,37 @@ private struct CyclePill: View {
 /// New Canvas sizes: common screens and resolutions, in pixels, upright as the device is usually held.
 struct CanvasPreset: Identifiable, Hashable {
     let title: String
-    let width: Int
-    let height: Int
+    let width: Double
+    let height: Double
+    var isPrint = false
     var id: String { title }
-    /// Resolutions, Apple screens, then social formats; the menu divides them.
+
+    func pixelSize(resolution: Double) -> (Int, Int) {
+        guard isPrint else { return (Int(width), Int(height)) }
+        let pixelsPerMillimeter = resolution / 25.4
+        return (Int((Double(width) * pixelsPerMillimeter).rounded()), Int((Double(height) * pixelsPerMillimeter).rounded()))
+    }
+
+    private static func paper(_ title: String, _ width: Double, _ height: Double) -> CanvasPreset {
+        CanvasPreset(title: title, width: width, height: height, isPrint: true)
+    }
+
+    static let groupTitles = ["International Paper", "US Paper", "Envelopes", "Screens", "Apple Devices", "Social Media"]
     static let groups: [[CanvasPreset]] = [
+        [
+            paper("A0", 841, 1189), paper("A1", 594, 841), paper("A2", 420, 594),
+            paper("A3", 297, 420), paper("A4", 210, 297), paper("A5", 148, 210),
+            paper("A6", 105, 148), paper("A7", 74, 105),
+            paper("B4", 250, 353), paper("B5", 176, 250), paper("B6", 125, 176),
+        ],
+        [
+            paper("US Letter", 215.9, 279.4), paper("US Legal", 215.9, 355.6), paper("US Tabloid", 279.4, 431.8),
+        ],
+        [
+            paper("DL Envelope", 220, 110), paper("C4 Envelope", 324, 229),
+            paper("C5 Envelope", 229, 162), paper("C6 Envelope", 162, 114),
+            paper("C6/C5 Envelope", 229, 114), paper("B5 Envelope", 250, 176),
+        ],
         [
             CanvasPreset(title: "4K", width: 3840, height: 2160),
             CanvasPreset(title: "1440p", width: 2560, height: 1440),
