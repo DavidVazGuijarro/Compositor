@@ -6571,12 +6571,32 @@
         }
       }
     },
+    "Open .comp Project": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir proyecto .comp"
+          }
+        }
+      }
+    },
     "Open Again": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Volver a abrir"
+          }
+        }
+      }
+    },
+    "Open Image": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir imagen"
           }
         }
       }
@@ -6607,6 +6627,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abrir recientes"
+          }
+        }
+      }
+    },
+    "Open an existing Compositor project.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre un proyecto de Compositor existente."
+          }
+        }
+      }
+    },
+    "Open one or more images as layers in a new project.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre una o varias imágenes como capas de un proyecto nuevo."
           }
         }
       }

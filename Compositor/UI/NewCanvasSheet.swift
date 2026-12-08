@@ -158,8 +158,13 @@ struct NewCanvasSheet: View {
             }
             Divider()
             HStack(spacing: 10) {
-                Button("Open project") { onOpen?() }.buttonStyle(.bordered)
-                Button("Import") { session.showsImporter = true }.buttonStyle(.bordered)
+                Button("Open .comp Project") { onOpen?() }
+                    .buttonStyle(.bordered)
+                    .help("Open an existing Compositor project.")
+                    .disabled(onOpen == nil)
+                Button("Open Image") { session.showsImporter = true }
+                    .buttonStyle(.bordered)
+                    .help("Open one or more images as layers in a new project.")
                 Spacer()
                 Button("Create canvas") {
                     guard let w = pixelWidth, let h = pixelHeight,
