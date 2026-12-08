@@ -26,17 +26,19 @@ struct CompositorSettingsView: View {
                             Text(LocalizedStringKey(tab.rawValue))
                         }
                         .frame(width: 78, height: 52)
-                        .foregroundStyle(page == tab ? .primary : .secondary)
-                        .background(page == tab ? CompositorAppearance.ink.opacity(0.09) : .clear,
-                                    in: .rect(cornerRadius: 8))
-                        .contentShape(.rect(cornerRadius: 8))
+                        .foregroundStyle(page == tab ? Color.accentColor : Color.primary)
+                        .background(page == tab ? Color.accentColor.opacity(0.13) : Color.clear,
+                                    in: .rect(cornerRadius: 12))
+                        .contentShape(.rect(cornerRadius: 12))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text(LocalizedStringKey(tab.rawValue)))
                     .accessibilityAddTraits(page == tab ? .isSelected : [])
                 }
             }
-            .padding(.vertical, 6)
+            .padding(6)
+            .glassEffect(.regular, in: .rect(cornerRadius: 18))
+            .padding(.vertical, 12)
             Divider()
             ZStack {
                 GeneralSettings().opacity(page == .general ? 1 : 0).allowsHitTesting(page == .general)

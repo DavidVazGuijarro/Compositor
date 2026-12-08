@@ -94,7 +94,8 @@ struct NewCanvasSheet: View {
         VStack(alignment: .leading, spacing: 24) {
             VStack(spacing: 14) {
                 HStack {
-                    Text("New canvas").font(.title2.weight(.semibold))
+                    Label("New canvas", systemImage: "plus.rectangle")
+                        .font(.title2.weight(.semibold))
                     Spacer()
                     // Preset sizes, tucked into a More button; the size in use is checked.
                     Menu {
@@ -167,6 +168,13 @@ struct NewCanvasSheet: View {
             }
         }
         .padding(28).frame(maxWidth: 500)
+        .glassEffect(.regular, in: .rect(cornerRadius: 24))
+        .overlay {
+            RoundedRectangle(cornerRadius: 24)
+                .strokeBorder(CompositorAppearance.ink.opacity(0.16), lineWidth: 1)
+                .allowsHitTesting(false)
+        }
+        .padding(16)
         .disabled(session.isImporting || session.showsBusy)
         .onAppear {
             if !initializedSize {

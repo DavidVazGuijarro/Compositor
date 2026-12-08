@@ -1,6 +1,26 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ is assigned to both %@ and %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El atajo %@ está asignado tanto a «%@» como a «%@»."
+          }
+        }
+      }
+    },
+    "%@ is reserved by macOS.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS reserva %@."
+          }
+        }
+      }
+    },
     "%@ layers have nothing to export": {
       "localizations": {
         "es": {
@@ -371,6 +391,16 @@
         }
       }
     },
+    "Apply current canvas operation": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicar la operación actual del lienzo"
+          }
+        }
+      }
+    },
     "Apply outside this range instead": {
       "localizations": {
         "es": {
@@ -551,6 +581,16 @@
         }
       }
     },
+    "Blur / Smudge / Liquify": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desenfocar, Dedo o Licuar"
+          }
+        }
+      }
+    },
     "Blur only the colors, keeping the layer's outline and transparency as they are": {
       "localizations": {
         "es": {
@@ -611,6 +651,36 @@
         }
       }
     },
+    "Brush tool": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herramienta Pincel"
+          }
+        }
+      }
+    },
+    "CMYK Gamut Warning": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aviso de gama CMYK"
+          }
+        }
+      }
+    },
+    "CMYK Proof Colors": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colores de prueba CMYK"
+          }
+        }
+      }
+    },
     "CMYK writes a printer's inks through the profile in View › CMYK › Profile": {
       "localizations": {
         "es": {
@@ -637,6 +707,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Cancel current canvas operation": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar la operación actual del lienzo"
+          }
+        }
+      }
+    },
+    "Canvas & Layers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lienzo y capas"
           }
         }
       }
@@ -777,6 +867,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elige una carpeta para los PNG de las capas."
+          }
+        }
+      }
+    },
+    "Choose a single key with optional modifiers.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una sola tecla, con o sin modificadores."
           }
         }
       }
@@ -1461,6 +1561,16 @@
         }
       }
     },
+    "Crop tool": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herramienta Recortar"
+          }
+        }
+      }
+    },
     "Crops empty edges after the transform and fits the result back into the frame.": {
       "localizations": {
         "es": {
@@ -1531,6 +1641,26 @@
         }
       }
     },
+    "Cycle shape kind": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alternar tipo de forma"
+          }
+        }
+      }
+    },
+    "Cycle tool mode": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alternar modo de herramienta"
+          }
+        }
+      }
+    },
     "Dark": {
       "localizations": {
         "es": {
@@ -1551,12 +1681,82 @@
         }
       }
     },
+    "Decrease brush hardness": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reducir la dureza del pincel"
+          }
+        }
+      }
+    },
+    "Decrease brush size": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reducir el tamaño del pincel"
+          }
+        }
+      }
+    },
+    "Decrease leading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reducir el interlineado"
+          }
+        }
+      }
+    },
+    "Decrease leading by 10": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reducir el interlineado en 10"
+          }
+        }
+      }
+    },
+    "Decrease tracking": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reducir el espaciado entre caracteres"
+          }
+        }
+      }
+    },
+    "Decrease tracking by 10": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reducir el espaciado entre caracteres en 10"
+          }
+        }
+      }
+    },
     "Defringe": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Eliminar halos"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suprimir"
           }
         }
       }
@@ -1577,6 +1777,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eliminar máscara"
+          }
+        }
+      }
+    },
+    "Delete selection / layer / effect / lasso point": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar selección, capa, efecto o punto del lazo"
           }
         }
       }
@@ -1851,6 +2061,16 @@
         }
       }
     },
+    "Duplicate / Layer via Copy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicar o crear capa vía copiar"
+          }
+        }
+      }
+    },
     "Duplicate Frame": {
       "localizations": {
         "es": {
@@ -2061,6 +2281,16 @@
         }
       }
     },
+    "Export PNG": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar PNG"
+          }
+        }
+      }
+    },
     "Export PNG…": {
       "localizations": {
         "es": {
@@ -2141,6 +2371,16 @@
         }
       }
     },
+    "Eyedropper tool": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herramienta Cuentagotas"
+          }
+        }
+      }
+    },
     "Favorite": {
       "localizations": {
         "es": {
@@ -2181,12 +2421,32 @@
         }
       }
     },
+    "Fill with Background": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rellenar con el color de fondo"
+          }
+        }
+      }
+    },
     "Fill with Background Color": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Rellenar con el color de fondo"
+          }
+        }
+      }
+    },
+    "Fill with Foreground": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rellenar con el color frontal"
           }
         }
       }
@@ -2217,6 +2477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscando el sujeto…"
+          }
+        }
+      }
+    },
+    "Finish editing text": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminar de editar el texto"
           }
         }
       }
@@ -2481,6 +2751,16 @@
         }
       }
     },
+    "Gradient tool": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herramienta Degradado"
+          }
+        }
+      }
+    },
     "Grading": {
       "localizations": {
         "es": {
@@ -2541,6 +2821,16 @@
         }
       }
     },
+    "Group Layers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrupar capas"
+          }
+        }
+      }
+    },
     "Group Selected Layers": {
       "localizations": {
         "es": {
@@ -2597,6 +2887,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mano (H)"
+          }
+        }
+      }
+    },
+    "Hand tool": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herramienta Mano"
           }
         }
       }
@@ -3281,6 +3581,66 @@
         }
       }
     },
+    "Increase brush hardness": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumentar la dureza del pincel"
+          }
+        }
+      }
+    },
+    "Increase brush size": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumentar el tamaño del pincel"
+          }
+        }
+      }
+    },
+    "Increase leading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumentar el interlineado"
+          }
+        }
+      }
+    },
+    "Increase leading by 10": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumentar el interlineado en 10"
+          }
+        }
+      }
+    },
+    "Increase tracking": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumentar el espaciado entre caracteres"
+          }
+        }
+      }
+    },
+    "Increase tracking by 10": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumentar el espaciado entre caracteres en 10"
+          }
+        }
+      }
+    },
     "Inner Glow": {
       "localizations": {
         "es": {
@@ -3331,6 +3691,16 @@
         }
       }
     },
+    "Inverse Selection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invertir selección"
+          }
+        }
+      }
+    },
     "Invert": {
       "localizations": {
         "es": {
@@ -3347,6 +3717,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Invertir máscara"
+          }
+        }
+      }
+    },
+    "Invert Pixels / Mask": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invertir píxeles o máscara"
           }
         }
       }
@@ -3447,6 +3827,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lazo (L)"
+          }
+        }
+      }
+    },
+    "Lasso / cycle mode": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lazo o alternar modo"
           }
         }
       }
@@ -3851,6 +4241,16 @@
         }
       }
     },
+    "Magic": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selección mágica"
+          }
+        }
+      }
+    },
     "Magic (W) · Tab switches Wand and Object": {
       "localizations": {
         "es": {
@@ -3901,6 +4301,16 @@
         }
       }
     },
+    "Marquee / cycle shape": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marco de selección o alternar forma"
+          }
+        }
+      }
+    },
     "Mask": {
       "localizations": {
         "es": {
@@ -3937,6 +4347,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contraste medio"
+          }
+        }
+      }
+    },
+    "Menus": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menús"
+          }
+        }
+      }
+    },
+    "Merge Layers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combinar capas"
           }
         }
       }
@@ -4021,6 +4451,16 @@
         }
       }
     },
+    "Move / Transform tool": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herramienta Mover y transformar"
+          }
+        }
+      }
+    },
     "Move Layer Down": {
       "localizations": {
         "es": {
@@ -4047,6 +4487,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sacar de la carpeta"
+          }
+        }
+      }
+    },
+    "Move selected pixels Down 1 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover los píxeles seleccionados 1 px hacia abajo"
+          }
+        }
+      }
+    },
+    "Move selected pixels Down 10 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover los píxeles seleccionados 10 px hacia abajo"
+          }
+        }
+      }
+    },
+    "Move selected pixels Left 1 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover los píxeles seleccionados 1 px a la izquierda"
+          }
+        }
+      }
+    },
+    "Move selected pixels Left 10 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover los píxeles seleccionados 10 px a la izquierda"
+          }
+        }
+      }
+    },
+    "Move selected pixels Right 1 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover los píxeles seleccionados 1 px a la derecha"
+          }
+        }
+      }
+    },
+    "Move selected pixels Right 10 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover los píxeles seleccionados 10 px a la derecha"
+          }
+        }
+      }
+    },
+    "Move selected pixels Up 1 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover los píxeles seleccionados 1 px hacia arriba"
+          }
+        }
+      }
+    },
+    "Move selected pixels Up 10 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover los píxeles seleccionados 10 px hacia arriba"
           }
         }
       }
@@ -4107,6 +4627,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nueva capa vacía"
+          }
+        }
+      }
+    },
+    "New Canvas": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo lienzo"
           }
         }
       }
@@ -4191,6 +4721,16 @@
         }
       }
     },
+    "Next blend mode": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de fusión siguiente"
+          }
+        }
+      }
+    },
     "No commands match": {
       "localizations": {
         "es": {
@@ -4237,6 +4777,96 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reducción de ruido"
+          }
+        }
+      }
+    },
+    "None": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin asignar"
+          }
+        }
+      }
+    },
+    "Nudge Down 1 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazar 1 px hacia abajo"
+          }
+        }
+      }
+    },
+    "Nudge Down 10 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazar 10 px hacia abajo"
+          }
+        }
+      }
+    },
+    "Nudge Left 1 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazar 1 px a la izquierda"
+          }
+        }
+      }
+    },
+    "Nudge Left 10 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazar 10 px a la izquierda"
+          }
+        }
+      }
+    },
+    "Nudge Right 1 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazar 1 px a la derecha"
+          }
+        }
+      }
+    },
+    "Nudge Right 10 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazar 10 px a la derecha"
+          }
+        }
+      }
+    },
+    "Nudge Up 1 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazar 1 px hacia arriba"
+          }
+        }
+      }
+    },
+    "Nudge Up 10 px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazar 10 px hacia arriba"
           }
         }
       }
@@ -4317,6 +4947,106 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opacidad"
+          }
+        }
+      }
+    },
+    "Opacity digit 0 (type two for exact %)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacidad con 0 (teclea dos cifras para un porcentaje exacto)"
+          }
+        }
+      }
+    },
+    "Opacity digit 1 (type two for exact %)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacidad con 1 (teclea dos cifras para un porcentaje exacto)"
+          }
+        }
+      }
+    },
+    "Opacity digit 2 (type two for exact %)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacidad con 2 (teclea dos cifras para un porcentaje exacto)"
+          }
+        }
+      }
+    },
+    "Opacity digit 3 (type two for exact %)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacidad con 3 (teclea dos cifras para un porcentaje exacto)"
+          }
+        }
+      }
+    },
+    "Opacity digit 4 (type two for exact %)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacidad con 4 (teclea dos cifras para un porcentaje exacto)"
+          }
+        }
+      }
+    },
+    "Opacity digit 5 (type two for exact %)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacidad con 5 (teclea dos cifras para un porcentaje exacto)"
+          }
+        }
+      }
+    },
+    "Opacity digit 6 (type two for exact %)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacidad con 6 (teclea dos cifras para un porcentaje exacto)"
+          }
+        }
+      }
+    },
+    "Opacity digit 7 (type two for exact %)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacidad con 7 (teclea dos cifras para un porcentaje exacto)"
+          }
+        }
+      }
+    },
+    "Opacity digit 8 (type two for exact %)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacidad con 8 (teclea dos cifras para un porcentaje exacto)"
+          }
+        }
+      }
+    },
+    "Opacity digit 9 (type two for exact %)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacidad con 9 (teclea dos cifras para un porcentaje exacto)"
           }
         }
       }
@@ -4711,12 +5441,42 @@
         }
       }
     },
+    "Press a shortcut": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa un atajo"
+          }
+        }
+      }
+    },
+    "Press keys…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa las teclas…"
+          }
+        }
+      }
+    },
     "Preview": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Vista previa"
+          }
+        }
+      }
+    },
+    "Previous blend mode": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de fusión anterior"
           }
         }
       }
@@ -5151,6 +5911,16 @@
         }
       }
     },
+    "Reset colors": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restablecer colores"
+          }
+        }
+      }
+    },
     "Reset colors to black and white (D)": {
       "localizations": {
         "es": {
@@ -5197,6 +5967,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restaurar valores predeterminados"
+          }
+        }
+      }
+    },
+    "Return": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intro"
           }
         }
       }
@@ -5331,6 +6111,16 @@
         }
       }
     },
+    "Save As": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar como"
+          }
+        }
+      }
+    },
     "Save As…": {
       "localizations": {
         "es": {
@@ -5431,6 +6221,16 @@
         }
       }
     },
+    "Search Commands": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar comandos"
+          }
+        }
+      }
+    },
     "Search Commands…": {
       "localizations": {
         "es": {
@@ -5487,6 +6287,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Selección"
+          }
+        }
+      }
+    },
+    "Select All": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar todo"
+          }
+        }
+      }
+    },
+    "Select Subject": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar sujeto"
           }
         }
       }
@@ -5551,6 +6371,16 @@
         }
       }
     },
+    "Select tool": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar herramienta"
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "es": {
@@ -5587,6 +6417,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Forma (U) · Mayús+U alterna entre Rectángulo y Elipse"
+          }
+        }
+      }
+    },
+    "Shape tool": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herramienta Forma"
           }
         }
       }
@@ -5671,12 +6511,42 @@
         }
       }
     },
+    "Show Grid": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar cuadrícula"
+          }
+        }
+      }
+    },
+    "Show Guides": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar guías"
+          }
+        }
+      }
+    },
     "Show History…": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar historial…"
+          }
+        }
+      }
+    },
+    "Show Rulers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar reglas"
           }
         }
       }
@@ -5851,6 +6721,16 @@
         }
       }
     },
+    "Space": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espacio"
+          }
+        }
+      }
+    },
     "Split each copy's red and blue apart, as glass does; 0 keeps the copies crisp": {
       "localizations": {
         "es": {
@@ -5877,6 +6757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Separar en capas"
+          }
+        }
+      }
+    },
+    "Spot Healing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrección puntual"
           }
         }
       }
@@ -6001,6 +6891,16 @@
         }
       }
     },
+    "Swap foreground/background": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambiar colores de frente y fondo"
+          }
+        }
+      }
+    },
     "Targeted Adjustment": {
       "localizations": {
         "es": {
@@ -6021,6 +6921,26 @@
         }
       }
     },
+    "Temporary Hand tool (hold)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herramienta Mano temporal (mantener pulsado)"
+          }
+        }
+      }
+    },
+    "Text Editing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edición de texto"
+          }
+        }
+      }
+    },
     "Text color": {
       "localizations": {
         "es": {
@@ -6037,6 +6957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Los campos de texto usan los atajos de edición de macOS. Los diálogos comparten las asignaciones de Aplicar y Cancelar. Usa las flechas arriba y abajo en campos numéricos y mantén Mayús para pasos mayores. En macOS, ⌘Q cierra la app y ⌃⌘F alterna la pantalla completa."
+          }
+        }
+      }
+    },
+    "Text-editing shortcuts need Command, Option, or Control so they do not replace normal typing.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los atajos de edición de texto requieren Comando, Opción o Control para poder escribir con normalidad."
           }
         }
       }
@@ -6251,12 +7181,42 @@
         }
       }
     },
+    "Toggle Clipping Mask": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alternar máscara de recorte"
+          }
+        }
+      }
+    },
     "Toggle Fullscreen": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Alternar pantalla completa"
+          }
+        }
+      }
+    },
+    "Toggle Fullscreen: the canvas alone on black (Esc also leaves)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alternar pantalla completa con el lienzo sobre fondo negro (Esc para salir)"
+          }
+        }
+      }
+    },
+    "Toggle Levels preview": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alternar vista previa de Niveles"
           }
         }
       }
@@ -6337,6 +7297,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Transformar capa"
+          }
+        }
+      }
+    },
+    "Transform Layer / Selection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transformar capa o selección"
           }
         }
       }
@@ -6467,6 +7437,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Texto (T)"
+          }
+        }
+      }
+    },
+    "Type tool": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herramienta Texto"
           }
         }
       }
@@ -6817,6 +7797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Porcentaje de zoom (0,1–3200 %). Pulsa Intro para aplicar."
+          }
+        }
+      }
+    },
+    "Zoom tool": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herramienta Zoom"
           }
         }
       }

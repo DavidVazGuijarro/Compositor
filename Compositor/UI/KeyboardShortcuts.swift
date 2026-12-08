@@ -54,12 +54,12 @@ struct ShortcutChord: Codable, Equatable, Hashable {
         return flags
     }
     var label: String {
-        if isNone { return "None" }
+        if isNone { return String(localized: "None") }
         let special = ["\u{7f}": "Delete", "\r": "Return", "\u{1b}": "Esc", "\t": "Tab", " ": "Space",
                        "\u{f702}": "←", "\u{f703}": "→", "\u{f701}": "↓", "\u{f700}": "↑"]
         return (modifiers & 4 != 0 ? "⌃" : "") + (modifiers & 2 != 0 ? "⌥" : "")
             + (modifiers & 8 != 0 ? "⇧" : "") + (modifiers & 1 != 0 ? "⌘" : "")
-            + (special[key] ?? key.uppercased())
+            + (special[key].map { Bundle.main.localizedString(forKey: $0, value: nil, table: nil) } ?? key.uppercased())
     }
     func event(like event: NSEvent) -> NSEvent? {
         let codes: [String: UInt16] = ["\u{7f}": 51, "\r": 36, "\u{1b}": 53, "\t": 48, " ": 49,
@@ -79,6 +79,9 @@ struct ShortcutDefinition: Identifiable {
     let original: ShortcutChord
     var id: String { "\(group):\(title)" }
     var isMenu: Bool { group == "Menus" }
+    var localizedTitle: String {
+        Bundle.main.localizedString(forKey: title, value: nil, table: nil)
+    }
 
     static let all: [ShortcutDefinition] = {
         func entry(_ title: String, _ key: String, _ modifiers: Int = 0, menu: Bool = false) -> ShortcutDefinition {
@@ -206,15 +209,15 @@ final class ShortcutSettings {
         for definition in ShortcutDefinition.all {
             let chord = values[definition.id] ?? definition.original
             if chord.isNone { continue }
-            guard chord.key.count == 1, (0...15).contains(chord.modifiers) else { return "Choose a single key with optional modifiers." }
+            guard chord.key.count == 1, (0...15).contains(chord.modifiers) else { return String(localized: "Choose a single key with optional modifiers.") }
             if definition.group == "Text Editing", chord.modifiers & 7 == 0 {
-                return "Text-editing shortcuts need Command, Option, or Control so they do not replace normal typing."
+                return String(localized: "Text-editing shortcuts need Command, Option, or Control so they do not replace normal typing.")
             }
             if [ShortcutChord("q", 1), ShortcutChord(",", 1), ShortcutChord("m", 3)].contains(chord) {
-                return "\(chord.label) is reserved by macOS."
+                return String(localized: "\(chord.label) is reserved by macOS.")
             }
-            if let other = assigned[chord] { return "\(chord.label) is assigned to both \(other) and \(definition.title)." }
-            assigned[chord] = definition.title
+            if let other = assigned[chord] { return String(localized: "\(chord.label) is assigned to both \(other) and \(definition.localizedTitle).") }
+            assigned[chord] = definition.localizedTitle
         }
         return nil
     }
@@ -275,7 +278,12 @@ struct KeyboardShortcutsSettings: View {
     @State private var recording: String?
     init(settings: ShortcutSettings) { self.settings = settings; _draft = State(initialValue: settings.overrides) }
     private func matches(in group: String) -> [ShortcutDefinition] {
-        ShortcutDefinition.all.filter { $0.group == group && (search.isEmpty || $0.title.localizedCaseInsensitiveContains(search)) }
+        let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        return ShortcutDefinition.all.filter { definition in
+            definition.group == group && (query.isEmpty || [definition.localizedTitle, definition.title].contains { title in
+                title.range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil
+            })
+        }
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -286,10 +294,10 @@ struct KeyboardShortcutsSettings: View {
                 LazyVStack(alignment: .leading, spacing: 6) {
                     // A search shows only the groups it finds something in.
                     ForEach(["Menus", "Canvas & Layers", "Text Editing"].filter { !matches(in: $0).isEmpty }, id: \.self) { group in
-                        Text(group).font(.headline).padding(.top, 8)
+                        Text(LocalizedStringKey(group)).font(.headline).padding(.top, 8)
                         ForEach(matches(in: group)) { definition in
                             HStack {
-                                Text(definition.title)
+                                Text(definition.localizedTitle)
                                 Spacer()
                                 ShortcutRecorder(chord: draft[definition.id] ?? definition.original,
                                     recording: recording == definition.id,
@@ -311,6 +319,9 @@ struct KeyboardShortcutsSettings: View {
                                         }
                                     }
                             }
+                            .padding(.horizontal, 10).padding(.vertical, 4)
+                            .background(CompositorAppearance.ink.opacity(recording == definition.id ? 0.12 : 0.04),
+                                        in: .rect(cornerRadius: 9))
                         }
                     }
                     // The fixed keys and gestures are the end of the full list, not a search result.
@@ -351,8 +362,8 @@ struct ShortcutRecorder: NSViewRepresentable {
     func updateNSView(_ button: RecorderButton, context: Context) {
         button.start = start; button.finish = finish
         button.recording = recording && context.environment.isEnabled
-        button.title = recording ? "Press keys…" : chord.label
-        button.setAccessibilityLabel(recording ? "Press a shortcut" : chord.label)
+        button.title = recording ? String(localized: "Press keys…") : chord.label
+        button.setAccessibilityLabel(recording ? String(localized: "Press a shortcut") : chord.label)
         if button.recording, button.window?.firstResponder !== button { button.window?.makeFirstResponder(button) }
     }
     final class RecorderButton: NSButton {
