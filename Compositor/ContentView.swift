@@ -33,19 +33,7 @@ struct ContentView: View {
                 BrushControls(session: session)
             }
             if session.tool == .smartErase {
-                HStack(spacing: 12) {
-                    Text("Smart Erase").font(ToolHeaderStyle.titleFont)
-                    Toggle("Detect Object", isOn: $session.smartEraseDetectsObject)
-                        .help("Detects the marked object. Turn off to erase only the brushed area.")
-                    Text("Size")
-                    TextField("Size", value: $session.smartEraseDiameter, format: .number)
-                        .textFieldStyle(.roundedBorder)
-                        .frame(width: 52)
-                    Spacer()
-                }
-                .padding(.horizontal, 18)
-                .toolHeaderBar()
-                .releasesFocusOnCommit(session)
+                SmartEraseHeader(session: session)
             }
             if session.tool.isSelectionTool {
                 LassoControls(session: session)
@@ -409,7 +397,9 @@ struct ContentView: View {
         case .cloneStamp:
             String(localized: "Option-click to set the source · Drag to clone · [ ] size · Shift-[ ] hardness · 1–0 opacity · Space to pan")
         case .smartErase:
-            String(localized: "Brush over an object and release to erase · Option uses the brushed area · Esc cancels")
+            session.currentSmartEraseReview == nil
+                ? String(localized: "Brush over an object and release to mark it · Option uses the brushed area · Esc cancels")
+                : String(localized: "Review the marked area · Option-click to choose a source · Esc cancels")
         case .spotHealing:
             String(localized: "Drag over blemishes to heal · [ ] size · Shift-[ ] hardness · Escape cancel · Space to pan")
         case .type:
@@ -433,6 +423,77 @@ struct ContentView: View {
         }
     }
 
+}
+
+private struct SmartEraseHeader: View {
+    @Bindable var session: EditorSession
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Text("Smart Erase").font(ToolHeaderStyle.titleFont)
+            ScrollView(.horizontal) {
+                HStack(spacing: 12) {
+                    if let review = session.currentSmartEraseReview {
+                        reviewControls(review)
+                    } else {
+                        Toggle("Detect Object", isOn: $session.smartEraseDetectsObject)
+                            .help("Detects the marked object. Turn off to erase only the brushed area.")
+                        Toggle("Review Before Erasing", isOn: $session.smartEraseReviewsBeforeApplying)
+                        Text("Size")
+                        TextField("Size", value: $session.smartEraseDiameter, format: .number)
+                            .textFieldStyle(.roundedBorder)
+                            .frame(width: 52)
+                    }
+                }
+                .fixedSize(horizontal: true, vertical: false)
+            }
+            .scrollIndicators(.automatic)
+        }
+        .padding(.horizontal, 18)
+        .toolHeaderBar()
+        .releasesFocusOnCommit(session)
+    }
+
+    private func reviewControls(_ review: SmartEraseReview) -> some View {
+        Group {
+            Button(review.picksSample ? String(localized: "Click the Canvas to Sample") : String(localized: "Choose Source")) {
+                review.picksSample.toggle()
+            }
+            .disabled(session.isProjectBusy)
+
+            if review.samplePoint != nil {
+                Button("Clear Source") { session.selectSmartEraseSample(at: nil) }
+                    .disabled(session.isProjectBusy)
+            }
+            Picker("Edge", selection: Binding(get: { review.feather }, set: { value in
+                review.feather = value
+                review.preview = nil
+                review.showsOriginal = false
+                session.refreshCanvasPreview?()
+            })) {
+                Text("Sharp Edge").tag(0.0)
+                Text("Soft Edge").tag(2.0)
+                Text("Extra Soft Edge").tag(5.0)
+            }
+            .fixedSize()
+            .disabled(session.isProjectBusy)
+
+            Button(review.preview == nil ? String(localized: "Generate Preview") : String(localized: "Try Again")) {
+                Task { await session.renderSmartEraseReview() }
+            }
+            .disabled(session.isProjectBusy)
+
+            if review.preview != nil {
+                Toggle("Show Original", isOn: Binding(get: { review.showsOriginal }, set: { value in
+                    review.showsOriginal = value
+                    session.refreshCanvasPreview?()
+                }))
+                Button("Apply") { session.applySmartEraseReview() }.buttonStyle(.borderedProminent)
+                    .disabled(session.isProjectBusy)
+            }
+            Button("Cancel") { session.cancelSmartEraseReview() }
+        }
+    }
 }
 
 private struct CanvasZoomControl: View {

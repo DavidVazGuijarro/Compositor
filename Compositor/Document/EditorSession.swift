@@ -172,6 +172,8 @@ final class EditorSession {
     /// Frame navigation stays in runtime state; pixel edits are immutable assets stored on the animation.
     /// A shape color being chosen is drawn in place of the committed pixels and is not part of the saved document.
     func displayedAsset(for layer: ImageLayer, onCanvas: Bool = false) -> ImportedImage? {
+        if onCanvas, let review = currentSmartEraseReview, review.source.id == layer.id, !review.showsOriginal,
+           let preview = review.preview { return preview }
         if onCanvas, let preview = moviePreview, preview.id == layer.id { return preview.frame }
         let saved = savedAsset(for: layer)
         if let preview = shapeColorPreview, preview.layerID == layer.id, let saved {
@@ -319,7 +321,9 @@ final class EditorSession {
         }
     }
     var viewport = CanvasViewport()
-    var tool: NavigationTool = .move
+    var tool: NavigationTool = .move {
+        didSet { if tool != .smartErase, oldValue == .smartErase { smartEraseReview = nil } }
+    }
     var collapsedGroupIDs: Set<UUID> = []
     /// The Layers panel's search text and type filter (see LayerType). Panel state, not saved with the project.
     var layerSearchText = ""
@@ -389,6 +393,8 @@ final class EditorSession {
     /// The Magic tool's two modes: Wand selects by color, Object traces the object under the pointer (Tab).
     var smartEraseDiameter: Double = 60
     var smartEraseDetectsObject = true
+    var smartEraseReviewsBeforeApplying = true
+    var smartEraseReview: SmartEraseReview?
     var wandMode: WandMode = .wand
     /// Clone Stamp: the source Option-click set (document pixels), its options, and — once a
     /// stroke has started — the offset from brush to source that aligned strokes keep.
@@ -866,7 +872,10 @@ final class EditorSession {
     var selectedLayerIDs: Set<UUID> = []
     var activeLayerID: UUID? {
         didSet {
-            if activeLayerID != oldValue { isMaskSelected = false }
+            if activeLayerID != oldValue {
+                isMaskSelected = false
+                smartEraseReview = nil
+            }
             selectedLayerIDs = activeLayerID.map { [$0] } ?? []
         }
     }

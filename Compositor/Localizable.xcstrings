@@ -851,6 +851,16 @@
         }
       }
     },
+    "Brush over an object and release to mark it · Option uses the brushed area · Esc cancels": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinta sobre un objeto y suelta para marcarlo · Opción usa la zona pintada · Esc cancela"
+          }
+        }
+      }
+    },
     "Brush tool": {
       "localizations": {
         "es": {
@@ -1101,6 +1111,16 @@
         }
       }
     },
+    "Choose Source": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir origen"
+          }
+        }
+      }
+    },
     "Choose a JPEG, PNG, GIF, HEIC, HEIF, TIFF, WebP, PDF, or Photoshop (PSD) file.": {
       "localizations": {
         "es": {
@@ -1147,6 +1167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elige una carpeta de exportación"
+          }
+        }
+      }
+    },
+    "Choose an unmarked area on the same image, with enough room around the source point.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una zona sin marcar en la misma imagen, con espacio suficiente alrededor del punto de origen."
           }
         }
       }
@@ -1237,6 +1267,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Borrar píxeles de la selección"
+          }
+        }
+      }
+    },
+    "Clear Source": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar origen"
           }
         }
       }
@@ -1337,6 +1377,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Haz clic o arrastra en el lienzo para mover la luz"
+          }
+        }
+      }
+    },
+    "Click the Canvas to Sample": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en el lienzo para tomar la muestra"
           }
         }
       }
@@ -3201,6 +3251,16 @@
         }
       }
     },
+    "Extra Soft Edge": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borde muy suave"
+          }
+        }
+      }
+    },
     "Extract Depth": {
       "localizations": {
         "es": {
@@ -3627,6 +3687,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "General"
+          }
+        }
+      }
+    },
+    "Generate Preview": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generar vista previa"
           }
         }
       }
@@ -7661,6 +7731,26 @@
         }
       }
     },
+    "Review Before Erasing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar antes de borrar"
+          }
+        }
+      }
+    },
+    "Review the marked area · Option-click to choose a source · Esc cancels": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa la zona marcada · Haz clic con Opción para elegir el origen · Esc cancela"
+          }
+        }
+      }
+    },
     "Right": {
       "localizations": {
         "es": {
@@ -8191,6 +8281,16 @@
         }
       }
     },
+    "Sharp Edge": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borde nítido"
+          }
+        }
+      }
+    },
     "Sharpen": {
       "localizations": {
         "es": {
@@ -8307,6 +8407,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar capas"
+          }
+        }
+      }
+    },
+    "Show Original": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver original"
           }
         }
       }
@@ -8497,6 +8607,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Redes sociales"
+          }
+        }
+      }
+    },
+    "Soft Edge": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borde suave"
           }
         }
       }
@@ -9327,6 +9447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cortar bordes…"
+          }
+        }
+      }
+    },
+    "Try Again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a intentar"
           }
         }
       }

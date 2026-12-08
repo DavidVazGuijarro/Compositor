@@ -78,6 +78,41 @@ struct SpotHealingTests {
         #expect(SmartErase.boundedOutline(marked: loop, detected: local).boundingBoxOfPath == local.boundingBoxOfPath)
     }
 
+    @Test func smartEraseReviewKeepsOriginalUntilApplyingAndCanUseSampledTexture() async throws {
+        let session = EditorSession()
+        session.createDocument(width: 120, height: 80)
+        let original = try blemished()
+        session.insert(ImportedImage(image: original, thumbnail: original, name: "Surface"))
+        session.selectTool(.smartErase)
+        let count = session.history.undoCount
+        await session.prepareSmartEraseReview(points: [CGPoint(x: 60, y: 40)], diameter: 24, detectObject: false)
+        let review = try #require(session.currentSmartEraseReview)
+        #expect(review.documentOutline?.contains(CGPoint(x: 60, y: 40)) == true)
+        session.selectSmartEraseSample(at: CGPoint(x: 88, y: 40))
+        await session.renderSmartEraseReview()
+        let preview = try #require(review.preview?.image)
+        let current = try #require(session.activeLayer)
+        let before = try pixels(original), after = try pixels(preview)
+        #expect(after(60, 40) == before(88, 40))
+        #expect(after(10, 10) == before(10, 10))
+        #expect(session.history.undoCount == count)
+        #expect(session.displayedAsset(for: current, onCanvas: true)?.image === preview)
+        review.showsOriginal = true
+        #expect(session.displayedAsset(for: current, onCanvas: true)?.image === original)
+        session.applySmartEraseReview()
+        #expect(session.history.undoCount == count + 1)
+        #expect(session.currentSmartEraseReview == nil)
+        #expect(session.activeLayer?.asset?.image === preview)
+    }
+
+    @Test func smartEraseRejectsSampleOverlappingTheMark() {
+        let frame = CGRect(x: 0, y: 0, width: 120, height: 80)
+        let mark = CGRect(x: 48, y: 28, width: 24, height: 24)
+        #expect(throws: SmartErase.SampleError.self) {
+            _ = try SmartErase.sampleRectangles(CGPoint(x: 65, y: 40), marking: mark, in: frame)
+        }
+    }
+
     @Test func smartEraseUsesOneUndoStepAndDoesNotChangeOtherPixels() async throws {
         let session = EditorSession()
         session.createDocument(width: 120, height: 80)

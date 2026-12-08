@@ -641,6 +641,7 @@ final class CanvasView: NSView {
 
     @discardableResult
     func synchronizeDisplay() -> Bool {
+        if session.tool == .smartErase { lines.needsDisplay = true }
         // The stroke is over: what its surface holds stands in until the layer's own effects have been rebuilt from
         // the pixels it left, so nothing blinks at the end of a stroke.
         if session.brushStroke == nil, let surface = strokeSurface {
@@ -1558,17 +1559,38 @@ final class CanvasView: NSView {
             if !visible.isNull, !visible.isEmpty { drawPixelGrid(in: visible, document: document, context: context) }
         }
         drawTextBoxDraft()
+        let review = session.currentSmartEraseReview
+        let scale = session.viewport.pointsPerPixel
+        let origin = session.viewport.viewPoint(from: .zero, documentSize: document.size)
+        var projection = CGAffineTransform(a: scale, b: 0, c: 0, d: scale, tx: origin.x, ty: origin.y)
         if let stroke = smartEraseStroke {
-            let points = stroke.points.map { session.viewport.viewPoint(from: $0, documentSize: document.size) }
-            let diameter = stroke.diameter * session.viewport.pointsPerPixel
-            if let outline = SmartErase.strokeOutline(points: points, diameter: diameter) {
-                context.saveGState()
-                context.setFillColor(NSColor.controlAccentColor.withAlphaComponent(0.35).cgColor)
-                context.addPath(outline)
-                context.fillPath()
-                context.restoreGState()
-            }
+            let outline = SmartErase.strokeOutline(points: stroke.points, diameter: stroke.diameter)
+            if let visible = outline?.copy(using: &projection) { drawSmartEraseMark(visible, in: context) }
+        } else if let review, review.preview == nil,
+                  let outline = review.documentOutline?.copy(using: &projection) {
+            drawSmartEraseMark(outline, in: context)
         }
+
+        if let review, let sample = review.samplePoint, !review.showsOriginal {
+            let center = sample.applying(projection)
+            let marker = CGRect(x: center.x - 6, y: center.y - 6, width: 12, height: 12)
+            context.saveGState()
+            context.setLineWidth(4)
+            context.setStrokeColor(NSColor.white.cgColor)
+            context.strokeEllipse(in: marker)
+            context.setLineWidth(2)
+            context.setStrokeColor(NSColor.controlAccentColor.cgColor)
+            context.strokeEllipse(in: marker)
+            context.restoreGState()
+        }
+    }
+
+    private func drawSmartEraseMark(_ path: CGPath, in context: CGContext) {
+        context.saveGState()
+        context.setFillColor(NSColor.controlAccentColor.withAlphaComponent(0.35).cgColor)
+        context.addPath(path)
+        context.fillPath()
+        context.restoreGState()
     }
 
     /// One-screen-pixel lines on document pixel boundaries, over the image only.
@@ -2053,6 +2075,13 @@ final class CanvasView: NSView {
             }
             let pixel = session.viewport.documentPoint(from: point, documentSize: document.size)
             guard CGRect(origin: .zero, size: document.size).contains(pixel) else { return }
+            if let review = session.currentSmartEraseReview,
+               review.picksSample || event.modifierFlags.contains(.option) {
+                session.selectSmartEraseSample(at: pixel)
+                lines.needsDisplay = true
+                return
+            }
+            session.cancelSmartEraseReview()
             smartEraseStroke = ([pixel], smartEraseBrushDiameter,
                                 session.smartEraseDetectsObject && !event.modifierFlags.contains(.option))
             lines.needsDisplay = true
@@ -2361,8 +2390,13 @@ final class CanvasView: NSView {
                         updateBrushCursor()
                     }
                     guard !Task.isCancelled, session.tool == .smartErase else { return }
-                    await session.smartErase(points: stroke.points, diameter: stroke.diameter,
-                                             detectObject: stroke.detectsObject)
+                    if session.smartEraseReviewsBeforeApplying {
+                        await session.prepareSmartEraseReview(points: stroke.points, diameter: stroke.diameter,
+                                                             detectObject: stroke.detectsObject)
+                    } else {
+                        await session.smartErase(points: stroke.points, diameter: stroke.diameter,
+                                                 detectObject: stroke.detectsObject)
+                    }
                 }
                 return
             }
@@ -2499,9 +2533,10 @@ final class CanvasView: NSView {
         let physicalKey = event.keyCode
         guard let event = ShortcutSettings.shared.canvasEvent(event) else { return }
         if handleKeyboardZoom(event) { return }
-        if event.keyCode == 53, smartEraseStroke != nil {
+        if event.keyCode == 53, smartEraseStroke != nil || session.currentSmartEraseReview != nil {
             smartEraseTask?.cancel()
             smartEraseStroke = nil
+            session.cancelSmartEraseReview()
             lines.needsDisplay = true
             return
         }

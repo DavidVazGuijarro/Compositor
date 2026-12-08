@@ -1,4 +1,5 @@
 import AppKit
+import Observation
 
 nonisolated enum ContentFill {
     enum Failure: LocalizedError {
@@ -77,28 +78,46 @@ nonisolated enum SmartErase {
         return detected
     }
 
-    static func fill(_ image: CGImage, points: [CGPoint], diameter: CGFloat, mapping: CGAffineTransform,
-                     detectObject: Bool, limit: SelectionClip? = nil) throws -> CGImage? {
-        let toPixels = mapping.inverted()
-        guard let stroke = markedOutline(points: points, diameter: diameter) else { return nil }
-        var inverse = toPixels
-        guard let paintedArea = stroke.copy(using: &inverse) else { return nil }
-        let size = CGSize(width: image.width, height: image.height)
-        let imageBounds = CGRect(origin: .zero, size: size)
-        guard paintedArea.boundingBoxOfPath.intersects(imageBounds) else { return nil }
+    static func outline(in image: CGImage, points: [CGPoint], diameter: CGFloat, mapping: CGAffineTransform,
+                        detectObject: Bool) throws -> CGPath? {
+        var toPixels = mapping.inverted()
+        guard let stroke = markedOutline(points: points, diameter: diameter),
+              let marked = stroke.copy(using: &toPixels),
+              marked.boundingBoxOfPath.intersects(CGRect(x: 0, y: 0, width: image.width, height: image.height))
+        else { return nil }
 
         try Task.checkCancellation()
         let detected = detectObject ? (try? outline(on: image, points: points.map { $0.applying(toPixels) })) : nil
         try Task.checkCancellation()
-        let path = boundedOutline(marked: paintedArea, detected: detected)
+        return boundedOutline(marked: marked, detected: detected)
+    }
+
+    static func fill(_ image: CGImage, points: [CGPoint], diameter: CGFloat, mapping: CGAffineTransform,
+                     detectObject: Bool, limit: SelectionClip? = nil) throws -> CGImage? {
+        guard let path = try outline(in: image, points: points, diameter: diameter, mapping: mapping,
+                                     detectObject: detectObject) else { return nil }
+        return try fill(image, path: path, mapping: mapping, limit: limit)
+    }
+
+    static func fill(_ image: CGImage, path: CGPath, mapping: CGAffineTransform, limit: SelectionClip?,
+                     sample: CGPoint? = nil, feather: CGFloat = 0, seed: UInt32 = 0) throws -> CGImage? {
+        let size = CGSize(width: image.width, height: image.height)
+        let imageBounds = CGRect(origin: .zero, size: size)
         let bounds = path.boundingBoxOfPath.intersection(imageBounds)
         guard !bounds.isNull, !bounds.isEmpty else { return nil }
-
-        let margin = min(256, max(64, max(bounds.width, bounds.height) * 0.4))
-        let region = bounds.insetBy(dx: -margin, dy: -margin).integral.intersection(imageBounds)
         if let limit {
             guard limit.coverage != nil, bounds.applying(mapping).intersects(limit.rect) else { return nil }
         }
+        let edge = feather > 0 ? try DocumentSelection(path: path, feather: feather).clip(canvas: size) : nil
+        if let sample {
+            let (source, destination) = try sampleRectangles(sample, marking: bounds, in: imageBounds)
+            guard let patch = image.cropping(to: source) else { throw ExportError.render }
+            return try composite(patch, into: image, at: destination, path: path, edge: edge,
+                                 mapping: mapping, limit: limit)
+        }
+
+        let margin = min(256, max(64, max(bounds.width, bounds.height) * 0.4))
+        let region = bounds.insetBy(dx: -margin, dy: -margin).integral.intersection(imageBounds)
         guard let source = image.cropping(to: region) else { throw ExportError.render }
         let workSize = processingSize(for: region)
         let workImage: CGImage
@@ -117,12 +136,35 @@ nonisolated enum SmartErase {
         let clip = try DocumentSelection(path: workPath).clip(canvas: workSize)
         guard clip.coverage != nil else { return nil }
         let job = FilterJob(kind: .contentAwareFill, image: workImage, settings: FilterSettings(), scale: 1,
-                            selection: clip, mapping: .identity)
+                            selection: clip, mapping: .identity, seed: seed)
         try Task.checkCancellation()
         let filled = try ContentFill.run(job)
         try Task.checkCancellation()
 
-        // Apply the original-resolution outline, not the scaled one. Untouched regions keep their original pixels.
+        return try composite(filled, into: image, at: region, path: path, edge: edge,
+                             mapping: mapping, limit: limit)
+    }
+
+    enum SampleError: LocalizedError {
+        case overlapsOrOutside
+        var errorDescription: String? {
+            String(localized: "Choose an unmarked area on the same image, with enough room around the source point.")
+        }
+    }
+
+    static func sampleRectangles(_ sample: CGPoint, marking bounds: CGRect, in imageBounds: CGRect) throws -> (CGRect, CGRect) {
+        let target = bounds.integral.intersection(imageBounds)
+        let dx = (sample.x - target.midX).rounded(), dy = (sample.y - target.midY).rounded()
+        let source = target.offsetBy(dx: dx, dy: dy)
+        let overlap = target.intersection(source)
+        guard !target.isEmpty, imageBounds.contains(source),
+              overlap.isNull || overlap.isEmpty else { throw SampleError.overlapsOrOutside }
+        return (source, target)
+    }
+
+    private static func composite(_ patch: CGImage, into image: CGImage, at region: CGRect, path: CGPath,
+                                  edge: SelectionClip?, mapping: CGAffineTransform, limit: SelectionClip?) throws -> CGImage {
+        // Apply the original-resolution outline, not the scaled one.
         let context = try BrushRaster.copy(image)
         if let limit {
             context.concatenate(mapping.inverted())
@@ -131,10 +173,11 @@ nonisolated enum SmartErase {
         }
         context.addPath(path)
         context.clip(using: .winding)
-        if workSize == region.size {
-            BrushRaster.draw(filled, in: region, mask: false, context: context)
+        if let edge { edge.apply(to: context) }
+        if patch.width == Int(region.width), patch.height == Int(region.height) {
+            BrushRaster.draw(patch, in: region, mask: false, context: context)
         } else {
-            drawScaled(filled, in: region, context: context)
+            drawScaled(patch, in: region, context: context)
         }
         guard let result = context.makeImage() else { throw ExportError.render }
         return result
@@ -214,5 +257,128 @@ extension EditorSession {
             self.document?.layers[index] = edited
             endEdit()
         } catch { if !Task.isCancelled { brushError = error.localizedDescription } }
+    }
+}
+
+
+@Observable
+final class SmartEraseReview {
+    let source: ImageLayer
+    let documentID: UUID
+    let revision: UUID
+    let selection: DocumentSelection?
+    let canvasSize: CGSize
+    let path: CGPath
+    let mapping: CGAffineTransform
+    var samplePoint: CGPoint?
+    var picksSample = false
+    var feather: Double = 2
+    var preview: ImportedImage?
+    var showsOriginal = false
+
+    init(source: ImageLayer, documentID: UUID, revision: UUID, selection: DocumentSelection?, canvasSize: CGSize,
+         path: CGPath, mapping: CGAffineTransform) {
+        self.source = source
+        self.documentID = documentID
+        self.revision = revision
+        self.selection = selection
+        self.canvasSize = canvasSize
+        self.path = path
+        self.mapping = mapping
+    }
+
+    var documentOutline: CGPath? {
+        var transform = mapping
+        return path.copy(using: &transform)
+    }
+}
+
+extension EditorSession {
+    var currentSmartEraseReview: SmartEraseReview? {
+        guard tool == .smartErase, let review = smartEraseReview, review.documentID == document?.id,
+              review.revision == history.currentRevision, let layer = activeLayer, layer.id == review.source.id,
+              pixelEditTargetMatches(layer, original: review.source) else { return nil }
+        return review
+    }
+
+    func prepareSmartEraseReview(points: [CGPoint], diameter: CGFloat, detectObject: Bool) async {
+        guard canSmartErase, let document, let activeLayer else { return }
+        let source = pixelEditingLayer(for: activeLayer)
+        guard let asset = source.asset else { return }
+        let mapping = BrushRaster.pixelToDocument(source.transform, width: asset.image.width, height: asset.image.height)
+        guard mapping.a * mapping.d - mapping.b * mapping.c != 0 else { return }
+        pauseGIFForEditing(for: activeLayer.id)
+        let revision = history.currentRevision
+        let activeSelection = selection
+        let docID = document.id, size = document.size
+        smartEraseReview = nil
+        brushError = nil
+        isProjectBusy = true
+        defer { isProjectBusy = false; refreshCanvasPreview?() }
+        do {
+            let worker = Task.detached(priority: .userInitiated) { () throws -> DocumentSelection? in
+                guard let path = try SmartErase.outline(in: asset.image, points: points, diameter: diameter,
+                                                        mapping: mapping, detectObject: detectObject) else { return nil }
+                return DocumentSelection(path: path)
+            }
+            let outline = try await withTaskCancellationHandler { try await worker.value } onCancel: { worker.cancel() }
+            guard !Task.isCancelled, let outline, self.document?.id == docID, history.currentRevision == revision,
+                  activeLayerID == source.id else { return }
+            smartEraseReview = SmartEraseReview(source: source, documentID: docID, revision: revision,
+                                                selection: activeSelection, canvasSize: size, path: outline.path, mapping: mapping)
+        } catch { if !Task.isCancelled { brushError = error.localizedDescription } }
+    }
+
+    func selectSmartEraseSample(at point: CGPoint?) {
+        guard let review = currentSmartEraseReview else { return }
+        review.samplePoint = point
+        review.picksSample = false
+        review.preview = nil
+        review.showsOriginal = false
+        refreshCanvasPreview?()
+    }
+
+    func renderSmartEraseReview() async {
+        guard canSmartErase, let review = currentSmartEraseReview, let asset = review.source.asset else { return }
+        let path = DocumentSelection(path: review.path)
+        let mapping = review.mapping, size = review.canvasSize, activeSelection = review.selection
+        let sample = review.samplePoint.map { $0.applying(mapping.inverted()) }
+        let feather = CGFloat(review.feather)
+        let seed = UInt32.random(in: .min ... .max)
+        review.preview = nil
+        review.showsOriginal = false
+        review.picksSample = false
+        isProjectBusy = true
+        defer { isProjectBusy = false; refreshCanvasPreview?() }
+        do {
+            let worker = Task.detached(priority: .userInitiated) { () throws -> ImportedImage? in
+                let limit = try activeSelection?.clip(canvas: size)
+                guard let image = try SmartErase.fill(asset.image, path: path.path, mapping: mapping, limit: limit,
+                                                      sample: sample, feather: feather, seed: seed) else { return nil }
+                return ImportedImage(image: image, thumbnail: try PixelAdjust.thumbnail(of: image), name: asset.name)
+            }
+            let result = try await worker.value
+            guard currentSmartEraseReview === review else { return }
+            review.preview = result
+        } catch { if currentSmartEraseReview === review { brushError = error.localizedDescription } }
+    }
+
+    func applySmartEraseReview() {
+        guard canSmartErase, let review = currentSmartEraseReview, let result = review.preview,
+              let index = document?.layers.firstIndex(where: { $0.id == review.source.id }),
+              let current = document?.layers[index], pixelEditTargetMatches(current, original: review.source) else { return }
+        do {
+            let edited = try layerByEditingPixels(current, asset: result, transform: current.transform, mask: current.mask)
+            smartEraseReview = nil
+            beginEdit(String(localized: "Smart Erase"))
+            document?.layers[index] = edited
+            endEdit()
+            refreshCanvasPreview?()
+        } catch { brushError = error.localizedDescription }
+    }
+
+    func cancelSmartEraseReview() {
+        smartEraseReview = nil
+        refreshCanvasPreview?()
     }
 }
