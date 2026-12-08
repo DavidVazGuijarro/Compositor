@@ -821,6 +821,16 @@
         }
       }
     },
+    "Brush over an object and release to erase · Option uses the brushed area · Esc cancels": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinta sobre un objeto y suelta para borrarlo · Opción usa la zona pintada · Esc cancela"
+          }
+        }
+      }
+    },
     "Brush tool": {
       "localizations": {
         "es": {
@@ -1781,6 +1791,16 @@
         }
       }
     },
+    "Couldn’t erase the object": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo borrar el objeto"
+          }
+        }
+      }
+    },
     "Couldn’t export": {
       "localizations": {
         "es": {
@@ -2267,6 +2287,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deseleccionar"
+          }
+        }
+      }
+    },
+    "Detect Object": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detectar objeto"
+          }
+        }
+      }
+    },
+    "Detects the marked object. Turn off to erase only the brushed area.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detecta el objeto marcado. Desactiva para borrar solo la zona pintada."
           }
         }
       }
@@ -6011,6 +6051,16 @@
         }
       }
     },
+    "Not enough unselected, opaque image pixels to synthesize a fill. Use a smaller selection with some surrounding image.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay suficientes píxeles opacos alrededor para reconstruir el fondo. Marca una zona más pequeña y deja parte de la imagen alrededor."
+          }
+        }
+      }
+    },
     "Nudge Down 1 px": {
       "localizations": {
         "es": {
@@ -7841,6 +7891,16 @@
         }
       }
     },
+    "Select one visible 8-bit image layer to use Smart Erase.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona una sola capa de imagen visible de 8 bits para usar Borrado inteligente."
+          }
+        }
+      }
+    },
     "Select only similar pixels connected to the one you click; off selects them everywhere": {
       "localizations": {
         "es": {
@@ -8127,6 +8187,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tamaño"
+          }
+        }
+      }
+    },
+    "Smart Erase": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrado inteligente"
           }
         }
       }
@@ -8687,6 +8757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo leer la imagen. Puede que esté dañada o que no esté disponible."
+          }
+        }
+      }
+    },
+    "The marked area is too large. Try a smaller stroke or use Brush Area mode.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La zona marcada es demasiado grande. Prueba con un trazo más pequeño o desactiva Detectar objeto."
           }
         }
       }

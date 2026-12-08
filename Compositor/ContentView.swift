@@ -32,6 +32,21 @@ struct ContentView: View {
             if session.tool.isBrushTool {
                 BrushControls(session: session)
             }
+            if session.tool == .smartErase {
+                HStack(spacing: 12) {
+                    Text("Smart Erase").font(ToolHeaderStyle.titleFont)
+                    Toggle("Detect Object", isOn: $session.smartEraseDetectsObject)
+                        .help("Detects the marked object. Turn off to erase only the brushed area.")
+                    Text("Size")
+                    TextField("Size", value: $session.smartEraseDiameter, format: .number)
+                        .textFieldStyle(.roundedBorder)
+                        .frame(width: 52)
+                    Spacer()
+                }
+                .padding(.horizontal, 18)
+                .toolHeaderBar()
+                .releasesFocusOnCommit(session)
+            }
             if session.tool.isSelectionTool {
                 LassoControls(session: session)
             }
@@ -324,7 +339,8 @@ struct ContentView: View {
                 // No buttons: SwiftUI's own single OK, which clears the error through the binding. A button of ours got a
                 // second OK beside it.
             } message: { Text(session.importError ?? "") }
-        .alert("Couldn’t paint", isPresented: Binding(get: { session.brushError != nil },
+        .alert(session.tool == .smartErase ? String(localized: "Couldn’t erase the object") : String(localized: "Couldn’t paint"),
+               isPresented: Binding(get: { session.brushError != nil },
             set: { if !$0 { session.brushError = nil } })) {
             } message: { Text(session.brushError ?? "") }
         .alert("Couldn’t crop", isPresented: Binding(get: { session.cropError != nil },
@@ -399,6 +415,8 @@ struct ContentView: View {
                 + String(localized: " · [ ] size · Shift-[ ] hardness · 1–0 strength · Space to pan")
         case .cloneStamp:
             String(localized: "Option-click to set the source · Drag to clone · [ ] size · Shift-[ ] hardness · 1–0 opacity · Space to pan")
+        case .smartErase:
+            String(localized: "Brush over an object and release to erase · Option uses the brushed area · Esc cancels")
         case .spotHealing:
             String(localized: "Drag over blemishes to heal · [ ] size · Shift-[ ] hardness · Escape cancel · Space to pan")
         case .type:

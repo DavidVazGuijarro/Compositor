@@ -27,40 +27,38 @@ nonisolated enum ObjectSelection {
     /// The outline, in the image's top-left pixel coordinates, of the foreground object
     /// at `point`. Nil when the point is outside the image, on background, or no object is found.
     static func select(in image: CGImage, at point: CGPoint, edgeOffset: Int, smoothEdges: Bool) throws -> CGPath? {
-        let width = image.width, height = image.height
-        let x = Int(point.x.rounded(.down)), y = Int(point.y.rounded(.down))
-        guard point.x.isFinite, point.y.isFinite, (0..<width).contains(x), (0..<height).contains(y) else { return nil }
-        guard #available(macOS 14.0, *) else { throw Failure.unsupported }
-        return try selectAvailable(in: image, at: point, edgeOffset: edgeOffset, smoothEdges: smoothEdges)
+        try select(in: image, along: [point], edgeOffset: edgeOffset, smoothEdges: smoothEdges)
     }
 
-    @available(macOS 14.0, *)
-    private static func selectAvailable(in image: CGImage, at point: CGPoint, edgeOffset: Int, smoothEdges: Bool) throws -> CGPath? {
+    /// The most frequently touched foreground instance, using one Vision request for the whole gesture.
+    static func select(in image: CGImage, along points: [CGPoint], edgeOffset: Int, smoothEdges: Bool) throws -> CGPath? {
+        let width = image.width, height = image.height
+        let valid = points.filter { $0.x.isFinite && $0.y.isFinite && $0.x >= 0 && $0.y >= 0
+            && $0.x < CGFloat(width) && $0.y < CGFloat(height) }
+        guard !valid.isEmpty else { return nil }
+        guard #available(macOS 14.0, *) else { throw Failure.unsupported }
+
         let handler = VNImageRequestHandler(cgImage: image, options: [:])
         let request = VNGenerateForegroundInstanceMaskRequest()
         try handler.perform([request])
         guard let observation = request.results?.first else { return nil }
-        guard let instance = try instanceIndex(in: observation.instanceMask, at: point,
-                                               imageSize: CGSize(width: image.width, height: image.height)),
-              observation.allInstances.contains(instance) else { return nil }
+        let buffer = observation.instanceMask
+        let maskWidth = CVPixelBufferGetWidth(buffer), maskHeight = CVPixelBufferGetHeight(buffer)
+        guard maskWidth > 0, maskHeight > 0 else { return nil }
+        let bytes = try grayscaleBytes(from: buffer, width: maskWidth, height: maskHeight, interpolation: .none)
+        var counts: [Int: Int] = [:]
+        for point in valid {
+            let x = min(maskWidth - 1, Int(point.x * CGFloat(maskWidth) / CGFloat(width)))
+            let y = min(maskHeight - 1, Int(point.y * CGFloat(maskHeight) / CGFloat(height)))
+            let index = Int(bytes[y * maskWidth + x])
+            if index != 0, observation.allInstances.contains(index) { counts[index, default: 0] += 1 }
+        }
+        guard let instance = counts.max(by: { a, b in a.value == b.value ? a.key > b.key : a.value < b.value })?.key else { return nil }
         let coarse = try observation.generateMask(forInstances: IndexSet(integer: instance))
-        let mask = adjusted(binaryMask: try edgePreservedBinaryMask(from: coarse, guide: image, width: image.width, height: image.height),
-                            width: image.width, height: image.height, edgeOffset: edgeOffset)
-        guard let outline = try MagicWand.outline(of: mask, width: image.width, height: image.height) else { return nil }
+        let mask = adjusted(binaryMask: try edgePreservedBinaryMask(from: coarse, guide: image, width: width, height: height),
+                            width: width, height: height, edgeOffset: edgeOffset)
+        guard let outline = try MagicWand.outline(of: mask, width: width, height: height) else { return nil }
         return smoothEdges ? smoothed(outline) : outline
-    }
-
-    /// Vision's low-resolution instance mask stores 0 for background and instance indices for objects.
-    @available(macOS 14.0, *)
-    private static func instanceIndex(in pixelBuffer: CVPixelBuffer, at point: CGPoint, imageSize: CGSize) throws -> Int? {
-        let width = CVPixelBufferGetWidth(pixelBuffer)
-        let height = CVPixelBufferGetHeight(pixelBuffer)
-        guard width > 0, height > 0, imageSize.width > 0, imageSize.height > 0 else { return nil }
-        let bytes = try grayscaleBytes(from: pixelBuffer, width: width, height: height, interpolation: .none)
-        let x = min(width - 1, max(0, Int((point.x / imageSize.width) * CGFloat(width))))
-        let y = min(height - 1, max(0, Int((point.y / imageSize.height) * CGFloat(height))))
-        let value = Int(bytes[y * width + x])
-        return value == 0 ? nil : value
     }
 
     @available(macOS 14.0, *)

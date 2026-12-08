@@ -233,7 +233,7 @@ extension CommandPaletteEntry {
     /// command's shortcut would.
     static func tools(for session: EditorSession) -> [CommandPaletteEntry] {
         typealias Setup = (EditorSession) -> Void
-        let tools: [(String, String, NavigationTool, Setup?)] = [
+        let tools: [(String, String?, NavigationTool, Setup?)] = [
             ("Move / Transform", "V", .move, nil),
             ("Rectangular Marquee", "M", .marquee, { $0.marqueeKind = .rectangle }),
             ("Elliptical Marquee", "M", .marquee, { $0.marqueeKind = .ellipse }),
@@ -245,6 +245,7 @@ extension CommandPaletteEntry {
             ("Brush", "B", .brush, { $0.brushMode = .paint }),
             ("Eraser", "E", .brush, { $0.brushMode = .erase }),
             ("Spot Healing Brush", "J", .spotHealing, nil),
+            ("Smart Erase", nil, .smartErase, nil),
             ("Clone Stamp", "S", .cloneStamp, nil),
             ("Liquify", "R", .blur, { $0.blurMode = .liquify }),
             ("Blur", "R", .blur, { $0.blurMode = .blur }),
@@ -263,6 +264,7 @@ extension CommandPaletteEntry {
             "Elliptical Marquee": ["selección elíptica"],
             "Magic Wand": ["varita de selección"],
             "Spot Healing Brush": ["corrector", "quitar imperfecciones"],
+            "Smart Erase": ["quitar objeto", "limpiar", "eliminar objeto", "remove object"],
             "Clone Stamp": ["clonar", "tampón", "sello"],
             "Crop": ["cortar imagen", "recorte"],
             "Smudge": ["emborronar", "difuminar"],

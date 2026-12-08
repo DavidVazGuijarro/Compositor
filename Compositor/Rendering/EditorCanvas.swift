@@ -72,6 +72,8 @@ final class CanvasView: NSView {
     private var spaceHeld = false
     private var panPhysicalKey: UInt16?
     private var brushPointer: CGPoint?
+    private var smartEraseStroke: (points: [CGPoint], diameter: CGFloat, detectsObject: Bool)?
+    private var smartEraseTask: Task<Void, Never>?
     /// The layer being drawn into a surface for SeparableBlend, which draws it plainly and blends it afterwards.
     private var normalBlendLayerID: UUID?
     private func blendMode(of layer: ImageLayer) -> LayerBlendMode {
@@ -648,6 +650,10 @@ final class CanvasView: NSView {
             strokeSurface = nil
         }
         synchronizeInlineText()
+        if session.tool != .smartErase, smartEraseTask == nil, smartEraseStroke != nil {
+            smartEraseStroke = nil
+            lines.needsDisplay = true
+        }
         if session.tool != .type, textBoxRect != nil { textBoxAnchor = nil; textBoxRect = nil; needsDisplay = true }
         // Image identity detects raster replacement without comparing pixel data.
         let document = session.document
@@ -1552,6 +1558,17 @@ final class CanvasView: NSView {
             if !visible.isNull, !visible.isEmpty { drawPixelGrid(in: visible, document: document, context: context) }
         }
         drawTextBoxDraft()
+        if let stroke = smartEraseStroke {
+            let points = stroke.points.map { session.viewport.viewPoint(from: $0, documentSize: document.size) }
+            let diameter = stroke.diameter * session.viewport.pointsPerPixel
+            if let outline = SmartErase.strokeOutline(points: points, diameter: diameter) {
+                context.saveGState()
+                context.setFillColor(NSColor.controlAccentColor.withAlphaComponent(0.35).cgColor)
+                context.addPath(outline)
+                context.fillPath()
+                context.restoreGState()
+            }
+        }
     }
 
     /// One-screen-pixel lines on document pixel boundaries, over the image only.
@@ -1649,7 +1666,7 @@ final class CanvasView: NSView {
         // only tools whose cursor depends on where the pointer is also track movement.
         // The picker panel stays key, so sampling must track while this window is not.
         var options: NSTrackingArea.Options = [.mouseEnteredAndExited, picking ? .activeAlways : .activeInKeyWindow, .inVisibleRect]
-        if picking || session.tool == .move || session.tool.isBrushTool || session.tool.isSelectionTool {
+        if picking || session.tool == .move || session.tool == .smartErase || session.tool.isBrushTool || session.tool.isSelectionTool {
             options.formUnion([.mouseMoved, .cursorUpdate])
         }
         let area = NSTrackingArea(rect: .zero, options: options, owner: self)
@@ -1657,8 +1674,10 @@ final class CanvasView: NSView {
         hoverTrackingArea = area
     }
     private func updateBrushCursor() {
-        let shows = session.tool.isBrushTool && !spaceHeld && !picking && middlePanPoint == nil && middleZoom == nil
-        let diameter = session.brushStroke?.settings.diameter ?? session.brushSettings.diameter
+        let smart = session.tool == .smartErase
+        let shows = (session.tool.isBrushTool || (smart && !session.isProjectBusy))
+            && !spaceHeld && !picking && middlePanPoint == nil && middleZoom == nil
+        let diameter = smart ? smartEraseBrushDiameter : session.brushStroke?.settings.diameter ?? session.brushSettings.diameter
         // Clone Stamp also marks where it is copying from and, between strokes, previews inside
         // the circle what a click would stamp there.
         var sample: CGPoint?
@@ -1925,6 +1944,21 @@ final class CanvasView: NSView {
         event.subtype == .tabletPoint ? CGFloat(event.pressure) : nil
     }
 
+    private var smartEraseBrushDiameter: CGFloat {
+        let size = session.smartEraseDiameter
+        return size.isFinite ? CGFloat(min(600, max(2, size))) : 60
+    }
+
+    private func appendSmartErasePoint(_ position: CGPoint, documentSize: CGSize, force: Bool = false) {
+        guard let stroke = smartEraseStroke, let last = stroke.points.last else { return }
+        let point = session.viewport.documentPoint(from: position, documentSize: documentSize)
+        let distance = hypot(last.x - point.x, last.y - point.y)
+        if distance >= max(1, stroke.diameter * 0.06) || (force && distance > 0) {
+            smartEraseStroke?.points.append(point)
+            lines.needsDisplay = true
+        }
+    }
+
     override func mouseDown(with event: NSEvent) {
         session.effectSelection = nil
         optionHeld = event.modifierFlags.contains(.option)
@@ -2012,6 +2046,17 @@ final class CanvasView: NSView {
             cursorLockWindow = window
             cursorLockWindow?.disableCursorRects()
             NSCursor.closedHand.set()
+        } else if session.tool == .smartErase, let document = session.document {
+            guard session.canSmartErase, smartEraseTask == nil else {
+                session.brushError = String(localized: "Select one visible 8-bit image layer to use Smart Erase.")
+                return
+            }
+            let pixel = session.viewport.documentPoint(from: point, documentSize: document.size)
+            guard CGRect(origin: .zero, size: document.size).contains(pixel) else { return }
+            smartEraseStroke = ([pixel], smartEraseBrushDiameter,
+                                session.smartEraseDetectsObject && !event.modifierFlags.contains(.option))
+            lines.needsDisplay = true
+            return
         } else if session.tool.isBrushTool, let document = session.document {
             let pixel = session.viewport.documentPoint(from: point, documentSize: document.size)
             // Option-click with Clone Stamp sets where it copies from (with the other brushes it samples a color).
@@ -2058,6 +2103,10 @@ final class CanvasView: NSView {
     override func mouseDragged(with event: NSEvent) {
         guard session.document != nil else { return }
         let point = convert(event.locationInWindow, from: nil)
+        if smartEraseStroke != nil, smartEraseTask == nil, let document = session.document {
+            appendSmartErasePoint(point, documentSize: document.size)
+            return
+        }
         if session.filterEdit?.drawingCameraRawGeometryGuide == true, session.filterEdit?.cameraRawGuideDraft != nil,
            let document = session.document {
             session.continueCameraRawGeometryGuide(to: session.viewport.documentPoint(from: point, documentSize: document.size))
@@ -2300,6 +2349,24 @@ final class CanvasView: NSView {
         window?.invalidateCursorRects(for: self)
     }
     override func mouseUp(with event: NSEvent) {
+        if smartEraseStroke != nil, smartEraseTask == nil, let document = session.document {
+            appendSmartErasePoint(convert(event.locationInWindow, from: nil), documentSize: document.size, force: true)
+            if let stroke = smartEraseStroke {
+                smartEraseTask = Task { [weak self] in
+                    guard let self else { return }
+                    defer {
+                        smartEraseStroke = nil
+                        smartEraseTask = nil
+                        lines.needsDisplay = true
+                        updateBrushCursor()
+                    }
+                    guard !Task.isCancelled, session.tool == .smartErase else { return }
+                    await session.smartErase(points: stroke.points, diameter: stroke.diameter,
+                                             detectObject: stroke.detectsObject)
+                }
+                return
+            }
+        }
         if rgbSplitDrag || volumetricDrag {
             rgbSplitDrag = false
             volumetricDrag = false
@@ -2432,6 +2499,12 @@ final class CanvasView: NSView {
         let physicalKey = event.keyCode
         guard let event = ShortcutSettings.shared.canvasEvent(event) else { return }
         if handleKeyboardZoom(event) { return }
+        if event.keyCode == 53, smartEraseStroke != nil {
+            smartEraseTask?.cancel()
+            smartEraseStroke = nil
+            lines.needsDisplay = true
+            return
+        }
         if event.keyCode == 53, textBoxAnchor != nil { textBoxAnchor = nil; textBoxRect = nil; needsDisplay = true; return }
         if event.keyCode == 53, session.textDraft != nil { session.cancelText(); return }
         // A drag session swallows the flagsChanged that says Option was let go, which left the canvas thinking it
@@ -2568,6 +2641,10 @@ final class CanvasView: NSView {
         } else { super.keyUp(with: event) }
     }
     override func resignFirstResponder() -> Bool {
+        if smartEraseTask == nil {
+            smartEraseStroke = nil
+            lines.needsDisplay = true
+        }
         if !session.isProjectBusy { session.cancelBrush() }
         brushPointer = nil
         updateBrushCursor()

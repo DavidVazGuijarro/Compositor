@@ -59,6 +59,26 @@ struct SpotHealingTests {
         }
     }
 
+    @Test func smartEraseUsesOneUndoStepAndDoesNotChangeOtherPixels() async throws {
+        let session = EditorSession()
+        session.createDocument(width: 120, height: 80)
+        let original = try blemished()
+        session.insert(ImportedImage(image: original, thumbnail: original, name: "Surface"))
+        session.selectTool(.smartErase)
+        let count = session.history.undoCount
+        let previousSelection = session.selection
+        await session.smartErase(points: [CGPoint(x: 57, y: 40), CGPoint(x: 63, y: 40)], diameter: 24, detectObject: false)
+        #expect(session.brushError == nil)
+        #expect(session.history.undoCount == count + 1)
+        #expect(session.selection == previousSelection)
+        let edited = try #require(session.activeLayer?.asset?.image)
+        let after = try pixels(edited), before = try pixels(original)
+        #expect(after(60, 40)[0] - after(60, 40)[1] < 30)
+        #expect(after(10, 10) == before(10, 10))
+        session.undo()
+        #expect(session.activeLayer?.asset?.image === original)
+    }
+
     /// A sky over a curved hilltop, and the same with a red disc on the curve: the scene to heal and the answer.
     private func ridge(disc: Bool) throws -> CGImage {
         let context = try BrushRaster.context(width: 320, height: 200, mask: false)
