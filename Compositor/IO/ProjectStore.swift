@@ -5,6 +5,8 @@ import UniformTypeIdentifiers
 
 extension UTType {
     static let compositorProject = UTType(exportedAs: "com.compositor.project", conformingTo: .package)
+    static let dvProject = UTType(exportedAs: "com.davidvazguijarro.compositor.dv-project", conformingTo: .package)
+    static let compositorProjects: [UTType] = [.dvProject, .compositorProject]
     nonisolated static let photoshopImage = UTType(importedAs: "com.adobe.photoshop-image")
     nonisolated static let photoshopLargeImage = UTType(importedAs: "com.adobe.photoshop-large-image")
     static let importableImages: [UTType] = [.jpeg, .png, .gif, .heic, .heif, .tiff, .webP, .openEXR, .radianceHDR, .photoshopImage,
@@ -13,6 +15,21 @@ extension UTType {
     static let openEXR = UTType("com.ilm.openexr-image") ?? .image
     /// Radiance HDR (.hdr), the usual format for HDRI panoramas.
     static let radianceHDR = UTType("public.radiance") ?? .image
+}
+
+nonisolated enum ProjectFile {
+    static let fileExtension = "dv"
+
+    static func matches(_ url: URL) -> Bool {
+        guard url.isFileURL else { return false }
+        switch url.pathExtension.lowercased() {
+        case "comp": return true
+        case fileExtension:
+            // Digital Video uses this suffix too. Only packages go to the project loader.
+            return (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
+        default: return false
+        }
+    }
 }
 
 nonisolated struct ProjectManifest: Codable, Sendable {

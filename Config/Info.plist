@@ -46,6 +46,20 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
+			<string>Compositor DV Project</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.davidvazguijarro.compositor.dv-project</string>
+			</array>
+			<key>LSTypeIsPackage</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
 			<string>Folders</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
@@ -83,6 +97,23 @@
 				<key>public.filename-extension</key>
 				<array>
 					<string>comp</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>com.apple.package</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Compositor DV Project</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.davidvazguijarro.compositor.dv-project</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>dv</string>
 				</array>
 			</dict>
 		</dict>

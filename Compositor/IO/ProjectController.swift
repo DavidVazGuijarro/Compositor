@@ -427,13 +427,14 @@ final class ProjectController {
         var destination = asNew ? nil : session.projectURL
         if destination == nil {
             let panel = NSSavePanel()
-            panel.allowedContentTypes = [.compositorProject]
+            panel.allowedContentTypes = [.dvProject]
             panel.canCreateDirectories = true
             panel.isExtensionHidden = false
             // A document that began as an image is saved, by default, beside it and under its name.
             let source = session.projectURL == nil ? session.sourceImageURL : nil
-            panel.nameFieldStringValue = session.projectURL?.lastPathComponent
-                ?? source.map { $0.deletingPathExtension().lastPathComponent + ".comp" } ?? "Untitled.comp"
+            let name = (session.projectURL ?? source)?.deletingPathExtension().lastPathComponent
+                ?? String(localized: "Untitled")
+            panel.nameFieldStringValue = name + "." + ProjectFile.fileExtension
             if let source { panel.directoryURL = source.deletingLastPathComponent() }
             panel.title = asNew ? String(localized: "Save Project As") : String(localized: "Save Project")
             let response: NSApplication.ModalResponse
@@ -483,7 +484,7 @@ final class ProjectController {
         var source = suppliedURL
         if source == nil {
             let panel = NSOpenPanel()
-            panel.allowedContentTypes = [.compositorProject]
+            panel.allowedContentTypes = UTType.compositorProjects
             panel.allowsMultipleSelection = false
             panel.canChooseDirectories = false
             panel.treatsFilePackagesAsDirectories = false
@@ -616,14 +617,14 @@ final class ProjectController {
             let request = incoming.removeFirst()
             await session.waitForFileRequest()
             let urls = request.files.map(\.0)
-            let projects = urls.filter { $0.pathExtension.lowercased() == "comp" }
+            let projects = urls.filter { ProjectFile.matches($0) }
             if projects.count > 1 {
                 await showError(String(localized: "Open one project at a time"), error: ProjectError.invalid)
             } else {
                 var proceed = true
                 if let project = projects.first { proceed = await open(project) }
                 if proceed {
-                    await session.importImages(urls.filter { $0.pathExtension.lowercased() != "comp" },
+                    await session.importImages(urls.filter { !ProjectFile.matches($0) },
                                                at: projects.isEmpty ? request.point : nil)
                 }
             }

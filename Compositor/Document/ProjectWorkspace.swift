@@ -40,7 +40,7 @@ final class ProjectWorkspace {
             .filter { $0.lastPathComponent != recoveryRun }
             .flatMap { (try? manager.contentsOfDirectory(at: $0, includingPropertiesForKeys: nil)) ?? [] }
             .flatMap { (try? manager.contentsOfDirectory(at: $0, includingPropertiesForKeys: nil)) ?? [] }
-            .filter { $0.pathExtension == "comp" }
+            .filter { ProjectFile.matches($0) }
             .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
         recoveryTask = Task { [weak self] in
             while !Task.isCancelled {
@@ -64,7 +64,7 @@ final class ProjectWorkspace {
             guard tab.checkpointRevision != revision, let snapshot = session.projectSnapshot() else { continue }
             let folder = Self.recoveryRoot.appendingPathComponent(recoveryRun, isDirectory: true)
                 .appendingPathComponent(tab.id.uuidString, isDirectory: true)
-            let url = tab.checkpointURL ?? folder.appendingPathComponent(ProjectController.fileName(tab.title) + ".comp")
+            let url = tab.checkpointURL ?? folder.appendingPathComponent(ProjectController.fileName(tab.title) + "." + ProjectFile.fileExtension)
             tab.checkpointURL = url
             do {
                 try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -204,7 +204,7 @@ final class ProjectWorkspace {
         var urls = suppliedURL.map { [$0] } ?? []
         if urls.isEmpty {
             let panel = NSOpenPanel()
-            panel.allowedContentTypes = [.compositorProject]
+            panel.allowedContentTypes = UTType.compositorProjects + [.pdf, .photoshopImage, .photoshopLargeImage]
             panel.allowsMultipleSelection = true
             panel.treatsFilePackagesAsDirectories = false
             let response = if let window { await panel.beginSheetModal(for: window) } else { await panel.begin() }
@@ -212,7 +212,17 @@ final class ProjectWorkspace {
             urls = panel.urls
         }
         var opened = false
-        for url in urls { opened = await loadProject(url) || opened }
+        for url in urls {
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            if ["pdf", "psd", "psb"].contains(url.pathExtension.lowercased()) {
+                let tab = addTab()
+                await importFile(url, into: tab)
+                opened = tab.session.document != nil || opened
+            } else if ProjectFile.matches(url) {
+                opened = await loadProject(url) || opened
+            }
+        }
         return opened
     }
     private func loadProject(_ url: URL) async -> Bool {
@@ -302,18 +312,24 @@ final class ProjectWorkspace {
         }
         isManaging = true; defer { isManaging = false }
         for url in urls {
-            if url.pathExtension.lowercased() == "comp" { _ = await loadProject(url); continue }
+            if ProjectFile.matches(url) { _ = await loadProject(url); continue }
             let tab: ProjectTab
             if let destination {
                 guard let existing = tabs.first(where: { $0.id == destination }) else { continue }
                 tab = existing
             } else { tab = addTab() }
             selectedID = tab.id
-            await tab.session.importImages([url], at: point)
-            // A document begun from this image is named after it until it's saved, as an opened project is.
-            if tab.session.sourceImageURL == url { tab.defaultName = url.deletingPathExtension().lastPathComponent }
+            await importFile(url, into: tab, at: point)
         }
     }
+
+    private func importFile(_ url: URL, into tab: ProjectTab, at point: CGPoint? = nil) async {
+        await tab.session.importImages([url], at: point)
+        if tab.session.sourceImageURL == url {
+            tab.defaultName = url.deletingPathExtension().lastPathComponent
+        }
+    }
+
     func receiveProviders(_ providers: [NSItemProvider], into destination: UUID? = nil, at point: CGPoint? = nil) async {
         for provider in providers {
             if provider.hasItemConformingToTypeIdentifier(Self.layerType) {

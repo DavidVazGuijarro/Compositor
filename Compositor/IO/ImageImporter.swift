@@ -42,7 +42,7 @@ nonisolated enum GIFTimelineLimits {
 nonisolated enum ImageFolder {
     /// A plain folder: not a file, and not a package such as a Compositor project.
     static func matches(_ url: URL) -> Bool {
-        guard url.isFileURL, url.pathExtension.lowercased() != "comp",
+        guard url.isFileURL, !ProjectFile.matches(url),
               let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .isPackageKey]) else { return false }
         return values.isDirectory == true && values.isPackage != true
     }

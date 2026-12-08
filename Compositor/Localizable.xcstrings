@@ -6571,16 +6571,6 @@
         }
       }
     },
-    "Open .comp Project": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir proyecto .comp"
-          }
-        }
-      }
-    },
     "Open Again": {
       "localizations": {
         "es": {
@@ -6611,12 +6601,12 @@
         }
       }
     },
-    "Open Project…": {
+    "Open File…": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir proyecto…"
+            "value": "Abrir archivo…"
           }
         }
       }
@@ -6631,12 +6621,12 @@
         }
       }
     },
-    "Open an existing Compositor project.": {
+    "Open a .dv or .comp project, a PDF, or a Photoshop file.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre un proyecto de Compositor existente."
+            "value": "Abre un proyecto .dv o .comp, un PDF o un archivo de Photoshop."
           }
         }
       }

@@ -183,7 +183,7 @@ final class EditorAutomation {
             return project(tab)
         case "open_project":
             guard workspace.canSwitch else { throw busy }
-            guard let input, input.pathExtension.lowercased() == "comp" else { throw Failure("Attach a .comp project to open.") }
+            guard let input, ProjectFile.matches(input) else { throw Failure("Attach a .dv or .comp project to open.") }
             guard await workspace.open(input) else { throw Failure("Compositor couldn’t open the project.") }
             return project(workspace.current)
         case "select_project":

@@ -158,9 +158,9 @@ struct NewCanvasSheet: View {
             }
             Divider()
             HStack(spacing: 10) {
-                Button("Open .comp Project") { onOpen?() }
+                Button("Open File…") { onOpen?() }
                     .buttonStyle(.bordered)
-                    .help("Open an existing Compositor project.")
+                    .help("Open a .dv or .comp project, a PDF, or a Photoshop file.")
                     .disabled(onOpen == nil)
                 Button("Open Image") { session.showsImporter = true }
                     .buttonStyle(.bordered)

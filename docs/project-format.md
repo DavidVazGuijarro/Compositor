@@ -1,6 +1,6 @@
 # Compositor project format, versions 1–25
 
-A `.comp` file is a macOS document package containing `manifest.json` and an `images/` directory of `<layer UUID>.png` assets.
+New Compositor projects use `.dv`. Existing `.comp` projects open and save in place, and Save As creates a `.dv` copy. Both extensions use the same macOS document package containing `manifest.json` and an `images/` directory of `<layer UUID>.png` assets.
 
 The manifest identifies `com.compositor.project`, version `25` for new saves (versions `1`–`24` remain readable), and the sRGB working space. It stores document UUID, pixel dimensions, active layer UUID, and layers in bottom-to-top order. Each layer stores its UUID, name, visibility, transform (origin, size, clockwise rotation, flips, sampling), and optional image filename. Blank layers have no image asset.
 
