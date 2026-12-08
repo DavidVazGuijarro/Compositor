@@ -76,6 +76,13 @@ private struct LayersUnavailableView<Content: View>: View {
 
 /// The buttons under the layers: new layer, folder, mask, adjustment and filter layers, effects, and delete.
 struct LayersFooter: View {
+    private var deleteLabel: String {
+        if session.selectedEffect != nil { return String(localized: "Delete selected effect") }
+        if session.isMaskSelected { return String(localized: "Delete layer mask") }
+        return session.selectedLayerIDs.count > 1
+            ? String(localized: "Delete selected layers") : String(localized: "Delete selected layer")
+    }
+
     static let height: CGFloat = 48
     let session: EditorSession
 
@@ -106,8 +113,7 @@ struct LayersFooter: View {
                 .accessibilityIdentifier("layerEffects").disabled(!session.layersLookEditable || session.activeLayer?.isGroup != false || session.activeLayer?.asset == nil)
             Spacer()
             Button { session.deleteLayerOrMask() } label: { FooterIcon(systemName: "trash") }
-                .help(session.selectedEffect != nil ? "Delete selected effect" : session.isMaskSelected ? "Delete layer mask" : session.selectedLayerIDs.count > 1 ? "Delete selected layers" : "Delete selected layer")
-                .accessibilityLabel(session.selectedEffect != nil ? "Delete selected effect" : session.isMaskSelected ? "Delete layer mask" : session.selectedLayerIDs.count > 1 ? "Delete selected layers" : "Delete selected layer")
+                .help(deleteLabel).accessibilityLabel(deleteLabel)
                 .accessibilityIdentifier("deleteLayer")
                 .disabled(!session.layersLookEditable || session.activeLayer == nil)
         }

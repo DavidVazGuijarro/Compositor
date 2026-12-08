@@ -1,6 +1,606 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "The Photoshop file could not be read. It may be damaged or incomplete.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido leer el archivo de Photoshop. Puede estar dañado o incompleto."
+          }
+        }
+      }
+    },
+    "This Photoshop file uses a format version Compositor can’t read.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compositor no admite esta versión del formato de Photoshop."
+          }
+        }
+      }
+    },
+    "Only RGB and CMYK Photoshop files can be imported.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se pueden importar archivos de Photoshop en RGB o CMYK."
+          }
+        }
+      }
+    },
+    "Only 8-bit and 16-bit Photoshop files can be imported.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se pueden importar archivos de Photoshop de 8 o 16 bits."
+          }
+        }
+      }
+    },
+    "This Photoshop file uses a layer compression method that isn’t supported.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo de Photoshop utiliza un método de compresión de capas incompatible."
+          }
+        }
+      }
+    },
+    "Link layer and mask so they move together": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vincular la capa y la máscara para moverlas juntas"
+          }
+        }
+      }
+    },
+    "Unlink layer and mask to move or transform them separately": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desvincular la capa y la máscara para moverlas o transformarlas por separado"
+          }
+        }
+      }
+    },
+    "Editable text layer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capa de texto editable"
+          }
+        }
+      }
+    },
+    "Select image pixels": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar los píxeles de la imagen"
+          }
+        }
+      }
+    },
+    "Text · Double-click to edit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto · Doble clic para editar"
+          }
+        }
+      }
+    },
+    "Adjustment · Double-click to edit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuste · Doble clic para editar"
+          }
+        }
+      }
+    },
+    "Folder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpeta"
+          }
+        }
+      }
+    },
+    "Animated GIF: select it to show its frames under the canvas": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona el GIF animado para ver sus fotogramas debajo del lienzo"
+          }
+        }
+      }
+    },
+    "HDR layer: keeps light brighter than white, shown as white": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La capa HDR conserva los valores superiores al blanco, aunque se muestran en blanco"
+          }
+        }
+      }
+    },
+    "16-bit layer: keeps 16 bits a channel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capa de 16 bits por canal"
+          }
+        }
+      }
+    },
+    "Missing source": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Origen no disponible"
+          }
+        }
+      }
+    },
+    "Link mask: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vincular máscara: %@"
+          }
+        }
+      }
+    },
+    "Unlink mask: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desvincular máscara: %@"
+          }
+        }
+      }
+    },
+    "Select mask: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar máscara: %@"
+          }
+        }
+      }
+    },
+    "Select text: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar texto: %@"
+          }
+        }
+      }
+    },
+    "Select image: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar imagen: %@"
+          }
+        }
+      }
+    },
+    "Hide %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar %@"
+          }
+        }
+      }
+    },
+    "Show %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar %@"
+          }
+        }
+      }
+    },
+    "Smooths grain, at the cost of fine detail": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suaviza el grano a costa de perder parte del detalle"
+          }
+        }
+      }
+    },
+    "Not available for this camera": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No disponible para esta cámara"
+          }
+        }
+      }
+    },
+    "Removes the lens's distortion and vignetting": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrige la distorsión y el viñeteado del objetivo"
+          }
+        }
+      }
+    },
+    "This file has no lens profile": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El archivo no contiene un perfil de objetivo"
+          }
+        }
+      }
+    },
+    "Brings back detail in bright areas the camera partly clipped": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recupera detalles en las zonas claras parcialmente sobreexpuestas"
+          }
+        }
+      }
+    },
+    "Temperature": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperatura"
+          }
+        }
+      }
+    },
+    "Boost": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intensidad"
+          }
+        }
+      }
+    },
+    "Develop “%@”": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revelar «%@»"
+          }
+        }
+      }
+    },
+    "Play": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar"
+          }
+        }
+      }
+    },
+    "Unmute movie": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar el sonido del vídeo"
+          }
+        }
+      }
+    },
+    "Mute movie": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silenciar el vídeo"
+          }
+        }
+      }
+    },
+    "Movie unavailable. Right-click the timeline to relink and play.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vídeo no disponible. Haz clic derecho en la línea de tiempo para volver a vincularlo y reproducirlo."
+          }
+        }
+      }
+    },
+    "Movie unavailable. Right-click the timeline to relink and scrub.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vídeo no disponible. Haz clic derecho en la línea de tiempo para volver a vincularlo y recorrer sus fotogramas."
+          }
+        }
+      }
+    },
+    "Delete selected effect": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar el efecto seleccionado"
+          }
+        }
+      }
+    },
+    "Delete layer mask": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar la máscara de capa"
+          }
+        }
+      }
+    },
+    "Delete selected layers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar las capas seleccionadas"
+          }
+        }
+      }
+    },
+    "Delete selected layer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar la capa seleccionada"
+          }
+        }
+      }
+    },
+    "Open in a new project tab": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir en una pestaña de proyecto nueva"
+          }
+        }
+      }
+    },
+    "New canvas (⌘N) · Drop images here for new tabs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo lienzo (⌘N) · Suelta imágenes aquí para abrirlas en pestañas nuevas"
+          }
+        }
+      }
+    },
+    "Pause the animation preview.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar la vista previa de la animación."
+          }
+        }
+      }
+    },
+    "Play the animation preview.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir la vista previa de la animación."
+          }
+        }
+      }
+    },
+    "Pause animation preview": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar la vista previa de la animación"
+          }
+        }
+      }
+    },
+    "Play animation preview": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir la vista previa de la animación"
+          }
+        }
+      }
+    },
+    "Lossless": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin pérdida"
+          }
+        }
+      }
+    },
+    "At 100%, WebP is lossless: every pixel is kept, as in a PNG.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al 100 %, WebP conserva todos los píxeles, igual que PNG."
+          }
+        }
+      }
+    },
+    "Layers, folders and masks kept · sRGB": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se conservan las capas, carpetas y máscaras · sRGB"
+          }
+        }
+      }
+    },
+    "Each channel from a layer, read as grayscale · PNG": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada canal procede de una capa en escala de grises · PNG"
+          }
+        }
+      }
+    },
+    "Up to 256 colors · sRGB": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasta 256 colores · sRGB"
+          }
+        }
+      }
+    },
+    "Brighter than white kept · Transparency kept": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se conservan los valores superiores al blanco y la transparencia"
+          }
+        }
+      }
+    },
+    "No profile": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin perfil"
+          }
+        }
+      }
+    },
+    "Transparency kept · sRGB": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se conserva la transparencia · sRGB"
+          }
+        }
+      }
+    },
+    "Updating…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizando…"
+          }
+        }
+      }
+    },
+    "More": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más"
+          }
+        }
+      }
+    },
+    "Encoding frame %@ of %@…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codificando el fotograma %@ de %@…"
+          }
+        }
+      }
+    },
+    "WebP for the web, TIFF, PDF, GIF, EXR for HDR, Channel Pack for textures and PSD for layers.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP para la web, TIFF, PDF, GIF, EXR para HDR, empaquetado de canales para texturas y PSD para conservar las capas."
+          }
+        }
+      }
+    },
+    "WebP for the web, TIFF, PDF, GIF, Channel Pack for textures and PSD for layers.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP para la web, TIFF, PDF, GIF, empaquetado de canales para texturas y PSD para conservar las capas."
+          }
+        }
+      }
+    },
     "Add layer mask (Option-click for a black mask)": {
       "localizations": {
         "es": {

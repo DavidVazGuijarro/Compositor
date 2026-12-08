@@ -110,6 +110,25 @@ struct ExportAsSheet: View {
                 Button("Cancel", role: .cancel) {}
             }
     }
+    private var formatDescription: String {
+        switch format {
+        case .psd: return String(localized: "Layers, folders and masks kept · sRGB")
+        case .channelPack: return String(localized: "Each channel from a layer, read as grayscale · PNG")
+        case .gif: return String(localized: "Up to 256 colors · sRGB")
+        case .exr: return String(localized: "Brighter than white kept · Transparency kept")
+        default:
+            if takesCMYK && cmyk { return "CMYK – " + (profile?.name ?? String(localized: "No profile")) }
+            if format == .png || format == .tiff { return String(localized: "Transparency kept · sRGB") }
+            return "sRGB"
+        }
+    }
+
+    private var progressDescription: String {
+        guard format == .gif, let progress = gifProgress else { return String(localized: "Updating…") }
+        let current = String(min(progress.completed + 1, progress.total))
+        return String(localized: "Encoding frame \(current) of \(String(progress.total))…")
+    }
+
     @ViewBuilder private var sheet: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 8) {
@@ -142,8 +161,8 @@ struct ExportAsSheet: View {
                         isGIFPreviewPlaying.toggle()
                     } label: { Image(systemName: isGIFPreviewPlaying ? "pause.fill" : "play.fill").foregroundStyle(.white) }
                         .disabled(!isReady)
-                        .help(isGIFPreviewPlaying ? "Pause the animation preview." : "Play the animation preview.")
-                        .accessibilityLabel(isGIFPreviewPlaying ? "Pause animation preview" : "Play animation preview")
+                        .help(isGIFPreviewPlaying ? String(localized: "Pause the animation preview.") : String(localized: "Play the animation preview."))
+                        .accessibilityLabel(isGIFPreviewPlaying ? String(localized: "Pause animation preview") : String(localized: "Play animation preview"))
                 }
                 Button("Fit") { zoom = nil }.disabled(zoom == nil)
                     .help("Show the whole image (⌘0)")
@@ -214,10 +233,10 @@ struct ExportAsSheet: View {
                         HStack {
                             AppSlider(value: $options.quality, in: 0...1, step: 0.01).frame(width: 300)
                             // WebP at 100% is lossless: every pixel kept, as in a PNG.
-                            Text(format == .webp && options.quality >= 1 ? "Lossless" : "\(Int((options.quality * 100).rounded()))%")
+                            Text(format == .webp && options.quality >= 1 ? String(localized: "Lossless") : "\(Int((options.quality * 100).rounded()))%")
                                 .monospacedDigit().frame(width: format == .webp ? 60 : 45, alignment: .trailing)
                         }
-                        .help(format == .webp ? "At 100%, WebP is lossless: every pixel is kept, as in a PNG." : "")
+                        .help(format == .webp ? String(localized: "At 100%, WebP is lossless: every pixel is kept, as in a PNG.") : "")
                     }
                 }
                 if format == .png, deepRaster != nil {
@@ -286,17 +305,13 @@ struct ExportAsSheet: View {
                 }
             }
             HStack(spacing: 12) {
-                Text(format == .psd ? "Layers, folders and masks kept · sRGB"
-                     : format == .channelPack ? "Each channel from a layer, read as grayscale · PNG"
-                     : format == .gif ? "Up to 256 colors · sRGB" : format == .exr ? "Brighter than white kept · Transparency kept"
-                     : takesCMYK && cmyk ? "CMYK – \(profile?.name ?? "No profile")"
-                     : format == .png || format == .tiff ? "Transparency kept · sRGB" : "sRGB")
+                Text(formatDescription)
                     .foregroundStyle(.secondary)
                 Spacer()
                 if isReady, let result {
                     Text(ByteCountFormatter.string(fromByteCount: Int64(result.data.count), countStyle: .file)).monospacedDigit()
                 } else if error == nil {
-                    Text(format == .gif ? gifProgress.map { "Encoding frame \(min($0.completed + 1, $0.total)) of \($0.total)…" } ?? "Updating…" : "Updating…")
+                    Text(progressDescription)
                         .foregroundStyle(.secondary).monospacedDigit()
                 }
                 Button("Cancel") { DialogColorSwatch.closePicker(session); finish(nil) }.configuredNativeShortcut(.escape)
@@ -462,10 +477,12 @@ struct ExportAsSheet: View {
             }
             .pickerStyle(.inline).labelsHidden()
         } label: {
-            Text(chosen ? format.rawValue : "More")
+            Text(chosen ? format.rawValue : String(localized: "More"))
         }
         .menuStyle(.button).fixedSize()
-        .help("Other formats: WebP for the web, TIFF, PDF and GIF\(others.contains(.exr) ? ", EXR to keep light brighter than white" : ""), Channel Pack for game textures, and PSD to keep the layers for Photoshop")
+        .help(others.contains(.exr)
+            ? String(localized: "WebP for the web, TIFF, PDF, GIF, EXR for HDR, Channel Pack for textures and PSD for layers.")
+            : String(localized: "WebP for the web, TIFF, PDF, GIF, Channel Pack for textures and PSD for layers."))
         if chosen { menu.buttonStyle(.borderedProminent) } else { menu.buttonStyle(.bordered) }
     }
 

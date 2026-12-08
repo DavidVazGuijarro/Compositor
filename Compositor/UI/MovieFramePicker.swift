@@ -75,12 +75,12 @@ struct MovieTimeline: View {
             Button { togglePlayback() } label: {
                 controlIcon(observer == nil ? "play.fill" : "pause.fill")
             }
-            .accessibilityLabel(observer == nil ? "Play" : "Pause")
+            .accessibilityLabel(observer == nil ? String(localized: "Play") : String(localized: "Pause"))
             Button { muted.toggle() } label: {
                 controlIcon(muted ? "speaker.slash.fill" : "speaker.wave.2.fill")
             }
-                .accessibilityLabel(muted ? "Unmute movie" : "Mute movie")
-                .help(muted ? "Unmute movie" : "Mute movie")
+                .accessibilityLabel(muted ? String(localized: "Unmute movie") : String(localized: "Mute movie"))
+                .help(muted ? String(localized: "Unmute movie") : String(localized: "Mute movie"))
             AppSlider(value: Binding(get: { requested ?? link.seconds }, set: { if dragging { scrub($0) } else { seek($0) } }),
                       in: 0...link.duration, onEditingChanged: { editing in
                 if editing { job?.cancel(); job = nil; stopPlayback() }
@@ -235,7 +235,7 @@ struct MovieTimeline: View {
                 player.play()
             } catch {
                 guard !Task.isCancelled else { return }
-                failure = "Movie unavailable. Right-click the timeline to relink and play."
+                failure = String(localized: "Movie unavailable. Right-click the timeline to relink and play.")
             }
             job = nil
         }
@@ -275,7 +275,7 @@ struct MovieTimeline: View {
                     if requested == target { break }
                 }
             } catch {
-                if !Task.isCancelled { failure = "Movie unavailable. Right-click the timeline to relink and scrub." }
+                if !Task.isCancelled { failure = String(localized: "Movie unavailable. Right-click the timeline to relink and scrub.") }
             }
             if !Task.isCancelled { scrubJob = nil }
         }
@@ -309,7 +309,7 @@ struct MovieTimeline: View {
             } catch {
                 guard !Task.isCancelled else { return }
                 if keepFrame { stopPlayback() }
-                failure = "Movie unavailable. Right-click the timeline to relink and scrub."
+                failure = String(localized: "Movie unavailable. Right-click the timeline to relink and scrub.")
                 requested = nil
                 session.moviePreview = nil
             }
