@@ -59,6 +59,25 @@ struct SpotHealingTests {
         }
     }
 
+    @Test func smartEraseBoundsPatchMatchInputOnLargePhotos() {
+        let large = SmartErase.processingSize(for: CGRect(x: 1200, y: 800, width: 3000, height: 2400))
+        #expect(large == CGSize(width: 512, height: 409))
+        #expect(SmartErase.processingSize(for: CGRect(x: 0, y: 0, width: 95, height: 60)) == CGSize(width: 95, height: 60))
+    }
+
+    @Test func smartEraseFillsAClosedLoopAndRejectsAnOversizedDetection() throws {
+        let points = [CGPoint(x: 55, y: 35), CGPoint(x: 66, y: 35), CGPoint(x: 66, y: 46),
+                      CGPoint(x: 55, y: 46), CGPoint(x: 55, y: 35)]
+        let loop = try #require(SmartErase.markedOutline(points: points, diameter: 4))
+        let open = try #require(SmartErase.markedOutline(points: Array(points.dropLast()), diameter: 4))
+        #expect(loop.contains(CGPoint(x: 60, y: 40)))
+        #expect(!open.contains(CGPoint(x: 60, y: 40)))
+        let person = CGPath(rect: CGRect(x: 7, y: 3, width: 100, height: 74), transform: nil)
+        #expect(SmartErase.boundedOutline(marked: loop, detected: person).boundingBoxOfPath == loop.boundingBoxOfPath)
+        let local = CGPath(rect: CGRect(x: 54, y: 34, width: 12, height: 12), transform: nil)
+        #expect(SmartErase.boundedOutline(marked: loop, detected: local).boundingBoxOfPath == local.boundingBoxOfPath)
+    }
+
     @Test func smartEraseUsesOneUndoStepAndDoesNotChangeOtherPixels() async throws {
         let session = EditorSession()
         session.createDocument(width: 120, height: 80)
