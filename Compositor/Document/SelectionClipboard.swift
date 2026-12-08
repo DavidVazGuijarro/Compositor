@@ -345,8 +345,8 @@ extension EditorSession {
     func nextLayerName() -> String {
         let names = Set(document?.layers.map(\.name) ?? [])
         var number = 1
-        while names.contains("Layer \(number)") { number += 1 }
-        return "Layer \(number)"
+        while names.contains("Layer \(number)") || names.contains(String(localized: "Layer \(String(number))")) { number += 1 }
+        return String(localized: "Layer \(String(number))")
     }
 
     /// Normalizes an image from another app to the working sRGB RGBA format.

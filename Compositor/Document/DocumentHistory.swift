@@ -36,6 +36,8 @@ final class DocumentHistory {
     var undoName: String { past.last?.name ?? "" }
     var redoName: String { future.last?.name ?? "" }
     var isModified: Bool { revision != savedRevision }
+    var localizedUndoName: String { Bundle.main.localizedString(forKey: undoName, value: nil, table: nil) }
+    var localizedRedoName: String { Bundle.main.localizedString(forKey: redoName, value: nil, table: nil) }
     var undoCount: Int { past.count }
 
     var steps: [(id: UUID, name: String)] {
