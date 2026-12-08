@@ -11,6 +11,7 @@ struct LayersPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             LayersHeader(session: session)
+                .background(CompositorAppearance.controlSurface)
             Divider()
             LayerAppearanceControls(session: session, layerID: session.activeLayerID).id(session.activeLayerID)
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { session.layerControlsFrame = $0 }
@@ -39,8 +40,10 @@ struct LayersPanel: View {
             }
             Divider()
             LayersFooter(session: session)
+                .background(CompositorAppearance.controlSurface)
         }
         .frame(width: width)
+        .background(CompositorAppearance.sidebarSurface)
         .task(id: session.adjustmentEditingID) {
             if let id = session.adjustmentEditingID { await session.beginAdjustmentEditing(id) }
         }

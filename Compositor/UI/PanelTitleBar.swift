@@ -4,15 +4,8 @@ import SwiftUI
 enum PanelAppearance {
     static let darkHeader = NSColor(srgbRed: 37.0 / 255, green: 37.0 / 255, blue: 37.0 / 255, alpha: 1)
 
-    static let content = Color(nsColor: NSColor(name: nil) { appearance in
-        guard !CompositorAppearance.isLight(appearance) else { return .clear }
-        return NSColor(srgbRed: 29.0 / 255, green: 29.0 / 255, blue: 29.0 / 255, alpha: 1)
-    })
-
-    static let titleColor = NSColor(name: nil) { appearance in
-        guard !CompositorAppearance.isLight(appearance) else { return .labelColor }
-        return NSColor(srgbRed: 161.0 / 255, green: 160.0 / 255, blue: 161.0 / 255, alpha: 1)
-    }
+    static let content = CompositorAppearance.controlSurface
+    static let titleColor = NSColor.labelColor
 }
 
 extension View {
@@ -20,7 +13,7 @@ extension View {
 
     func editorCard(radius: CGFloat = 14) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-        return background(Color(nsColor: .windowBackgroundColor), in: shape)
+        return background(CompositorAppearance.controlSurface, in: shape)
             .overlay {
                 shape.strokeBorder(CompositorAppearance.ink.opacity(0.13))
                     .allowsHitTesting(false)

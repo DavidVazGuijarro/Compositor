@@ -15,28 +15,30 @@ struct CompositorSettingsView: View {
     @State private var page = Page.general
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 4) {
+        HStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 5) {
                 ForEach(Page.allCases, id: \.self) { tab in
                     Button {
                         page = tab
                     } label: {
-                        VStack(spacing: 4) {
-                            Image(systemName: tab.symbol).font(.system(size: 20)).frame(height: 24)
-                            Text(LocalizedStringKey(tab.rawValue))
-                        }
-                        .frame(width: 78, height: 52)
-                        .foregroundStyle(page == tab ? Color.accentColor : Color.primary)
-                        .background(page == tab ? Color.accentColor.opacity(0.13) : Color.clear,
-                                    in: .rect(cornerRadius: 12))
-                        .contentShape(.rect(cornerRadius: 12))
+                        Label(LocalizedStringKey(tab.rawValue), systemImage: tab.symbol)
+                            .font(.system(size: 13, weight: page == tab ? .semibold : .regular))
+                            .foregroundStyle(page == tab ? Color.accentColor : Color.primary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 10).padding(.vertical, 8)
+                            .background(page == tab ? Color.accentColor.opacity(0.12) : .clear,
+                                        in: .rect(cornerRadius: 7))
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(Text(LocalizedStringKey(tab.rawValue)))
                     .accessibilityAddTraits(page == tab ? .isSelected : [])
                 }
+                Spacer()
             }
-            .padding(.vertical, 10)
+            .padding(12)
+            .frame(width: 142)
+            .frame(maxHeight: .infinity)
+            .background(CompositorAppearance.sidebarSurface)
             Divider()
             ZStack {
                 GeneralSettings().opacity(page == .general ? 1 : 0).allowsHitTesting(page == .general)
@@ -44,8 +46,9 @@ struct CompositorSettingsView: View {
                 KeyboardShortcutsSettings(settings: .shared).opacity(page == .shortcuts ? 1 : 0)
                     .disabled(page != .shortcuts).allowsHitTesting(page == .shortcuts).accessibilityHidden(page != .shortcuts)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .frame(width: 560, height: 580)
+        .frame(width: 700, height: 565)
         .panelSurface()
         .panelTitle(String(localized: "Settings"))
         .toolbar(removing: .title)

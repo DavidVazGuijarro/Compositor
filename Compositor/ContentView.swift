@@ -86,6 +86,8 @@ struct ContentView: View {
         VStack(spacing: 0) {
             if !session.canvasOnly {
                 toolHeaders
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(CompositorAppearance.controlSurface)
                 Divider()
             }
             HStack(spacing: 0) {
@@ -157,6 +159,15 @@ struct ContentView: View {
                             .releasesFocusOnCommit(session)
                     }
                 }
+                .clipShape(RoundedRectangle(cornerRadius: session.canvasOnly ? 0 : 7))
+                .overlay {
+                    if !session.canvasOnly {
+                        RoundedRectangle(cornerRadius: 7)
+                            .strokeBorder(CompositorAppearance.ink.opacity(0.13))
+                            .allowsHitTesting(false)
+                    }
+                }
+                .padding(session.canvasOnly ? 0 : 6)
                 if !session.canvasOnly {
                     PanelResizeEdge(width: $layersPanelWidth, range: LayersPanel.widths)
                     // Clamped: a width saved when the panel could go narrower is brought into range.
@@ -169,6 +180,7 @@ struct ContentView: View {
                 // Keeps its own height however short the window gets; the tools scroll instead.
                 statusBar.fixedSize(horizontal: false, vertical: true)
                     .modifier(WidthReader(width: $windowWidth))
+                    .background(CompositorAppearance.controlSurface)
             }
         }
     }
@@ -235,7 +247,7 @@ struct ContentView: View {
                         // As wide as the toolbar allows: the window less the traffic lights and New button before it
                         // and the zoom controls after it. Bounded, so adding tabs never pushes those aside; the
                         // strip scrolls instead.
-                        .frame(width: max(200, windowWidth - 352), height: 34, alignment: .center)
+                        .frame(width: max(200, windowWidth - 260), height: 34, alignment: .center)
                 }
                 .sharedBackgroundVisibility(.hidden)
             }
@@ -243,26 +255,7 @@ struct ContentView: View {
             // Without this spacer, the growing tab strip pushes the primary actions left.
             ToolbarSpacer(.flexible, placement: .navigation)
             ToolbarItem(placement: .primaryAction) {
-                HStack(spacing: 0) {
-                    Button("Fit") { session.fit() }
-                        .help("Fit canvas in window (⌘0)").accessibilityIdentifier("fitCanvas")
-                    Button { session.zoom(to: 1) } label: {
-                        Text("100%").padding(.horizontal, 8)
-                    }
-                        .help("Actual pixels (⌘1)").accessibilityIdentifier("actualPixels")
-                    Button { session.zoomKeyboard(by: 1) } label: {
-                        Image(systemName: "plus.magnifyingglass")
-                    }
-                    .help("Zoom in (⌘+)").accessibilityLabel("Zoom in")
-                    Button { session.zoomKeyboard(by: -1) } label: {
-                        Image(systemName: "minus.magnifyingglass")
-                    }
-                    .help("Zoom out (⌘−)").accessibilityLabel("Zoom out")
-                }
-                .buttonStyle(EditorToolbarPillStyle(grouped: true))
-                .background(EditorToolbarPillStyle.fill, in: Capsule())
-                .clipShape(Capsule())
-                .disabled(session.document == nil)
+                CanvasZoomControl(session: session)
             }
             .sharedBackgroundVisibility(.hidden)
         }
@@ -274,27 +267,27 @@ struct ContentView: View {
             if closed { levelsPanel.close() }
             else {
                 levelsPanel.onClose = { session.cancelLevels() }
-                levelsPanel.show(title: "Levels", content: LevelsSheet(session: session))
+                levelsPanel.show(title: String(localized: "Levels"), content: LevelsSheet(session: session))
             }
         }
         .onChange(of: session.colorRange == nil) { _, closed in
             if closed { colorRangePanel.close() }
             else {
                 colorRangePanel.onClose = { session.cancelColorRange() }
-                colorRangePanel.show(title: "Color Range", content: ColorRangeSheet(session: session))
+                colorRangePanel.show(title: String(localized: "Color Range"), content: ColorRangeSheet(session: session))
             }
         }
         .onChange(of: session.hueSaturation == nil) { _, closed in
             if closed { adjustmentPanel.close() }
             else {
                 adjustmentPanel.onClose = { session.cancelHueSaturation() }
-                adjustmentPanel.show(title: "Hue/Saturation", content: HueSaturationSheet(session: session))
+                adjustmentPanel.show(title: String(localized: "Hue/Saturation"), content: HueSaturationSheet(session: session))
             }
         }
         .onChange(of: session.effectsEditing) { _, selection in
             if let selection {
                 effectsPanel.onClose = { session.finishEffectsEditing(commit: false) }
-                effectsPanel.show(title: selection.kind.rawValue, content: EffectsSheet(session: session, kind: selection.kind))
+                effectsPanel.show(title: NSLocalizedString(selection.kind.rawValue, comment: "Layer effect panel title"), content: EffectsSheet(session: session, kind: selection.kind))
             } else { effectsPanel.close() }
         }
         .onChange(of: session.document?.layers) { _, layers in
@@ -308,7 +301,7 @@ struct ContentView: View {
         .onChange(of: session.selectionAmountOperation) { _, operation in
             if let operation {
                 selectionAmountPanel.onClose = { session.selectionAmountOperation = nil }
-                selectionAmountPanel.show(title: operation.rawValue + " Selection",
+                selectionAmountPanel.show(title: NSLocalizedString(operation.rawValue + " Selection", comment: "Selection panel title"),
                     content: SelectionAmountSheet(session: session, operation: operation))
             } else { selectionAmountPanel.close() }
         }
@@ -318,7 +311,7 @@ struct ContentView: View {
             else {
                 filterPanel.onClose = { session.cancelFilter() }
                 let placement: FloatingPanelPlacement = session.filterEdit?.kind == .cameraRaw ? .dockedToMainWindowRight : .automatic
-                filterPanel.show(title: session.filterEdit?.kind.rawValue ?? "Filter", content: FilterSheet(session: session),
+                filterPanel.show(title: NSLocalizedString(session.filterEdit?.kind.rawValue ?? "Filter", comment: "Filter panel title"), content: FilterSheet(session: session),
                                  placement: placement)
             }
         }
@@ -334,7 +327,7 @@ struct ContentView: View {
                 if (error as NSError).code != NSUserCancelledError { session.importError = error.localizedDescription }
             }
         }
-        .alert("Import couldn’t finish", isPresented: Binding(
+        .alert(String(localized: "Import couldn’t finish"), isPresented: Binding(
             get: { session.importError != nil }, set: { if !$0 { session.importError = nil } })) {
                 // No buttons: SwiftUI's own single OK, which clears the error through the binding. A button of ours got a
                 // second OK beside it.
@@ -343,7 +336,7 @@ struct ContentView: View {
                isPresented: Binding(get: { session.brushError != nil },
             set: { if !$0 { session.brushError = nil } })) {
             } message: { Text(session.brushError ?? "") }
-        .alert("Couldn’t crop", isPresented: Binding(get: { session.cropError != nil },
+        .alert(String(localized: "Couldn’t crop"), isPresented: Binding(get: { session.cropError != nil },
             set: { if !$0 { session.cropError = nil } })) {
             } message: { Text(session.cropError ?? "") }
     }
@@ -358,14 +351,14 @@ struct ContentView: View {
     private var statusBar: some View {
         HStack(spacing: 16) {
             if let document = session.document {
-                Text(session.viewport.zoom, format: .percent.precision(.fractionLength(0...1)))
-                    .frame(width: 62, alignment: .leading).accessibilityIdentifier("zoomStatus")
                 Text("\(document.width) × \(document.height) px").accessibilityIdentifier("canvasDimensions")
                 if let draft = session.shapeDraft, let size = session.dragOutSize {
-                    Text("\(draft.kind == .line ? "Line" : "Shape") \(size.text)").accessibilityIdentifier("shapeDimensions")
+                    let title = draft.kind == .line ? String(localized: "Line") : String(localized: "Shape")
+                    Text(verbatim: title + " " + size.text).accessibilityIdentifier("shapeDimensions")
                 } else if let size = session.selectionSize {
-                    Text("Selection \(size.width) × \(size.height) px" + (session.selectionFeather.map { " · Feather \($0) px" } ?? ""))
-                        .accessibilityIdentifier("selectionDimensions")
+                    let dimensions = String(localized: "Selection \(String(size.width)) × \(String(size.height)) px")
+                    let feather = session.selectionFeather.map { String(localized: " · Feather \(String(describing: $0)) px") } ?? ""
+                    Text(verbatim: dimensions + feather).accessibilityIdentifier("selectionDimensions")
                 }
                 Text("sRGB · Transparent")
             } else { Text("Ready when you are") }
@@ -384,7 +377,7 @@ struct ContentView: View {
             }
         }
         .font(.system(size: 11).monospacedDigit()).foregroundStyle(.secondary)
-        .padding(.horizontal, 18).frame(height: 30)
+        .padding(.horizontal, 16).frame(height: 28)
         .accessibilityElement(children: .contain)
     }
     private var shapeConstraint: String {
@@ -440,6 +433,93 @@ struct ContentView: View {
         }
     }
 
+}
+
+private struct CanvasZoomControl: View {
+    let session: EditorSession
+    @State private var showsZoom = false
+
+    private var zoomText: String {
+        session.viewport.zoom.formatted(.percent.precision(.fractionLength(0...1)))
+    }
+
+    private var zoomPosition: Binding<Double> {
+        Binding(get: { log2(Double(session.viewport.zoom)) },
+                set: { session.zoom(to: CGFloat(pow(2, $0))) })
+    }
+
+    var body: some View {
+        Button {
+            showsZoom.toggle()
+        } label: {
+            HStack(spacing: 7) {
+                Text(zoomText).monospacedDigit().fontWeight(.semibold)
+                    .frame(minWidth: 42, alignment: .trailing)
+                Image(systemName: "chevron.down").font(.system(size: 9, weight: .semibold))
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 10)
+            .frame(height: 29)
+            .background(CompositorAppearance.controlSurface, in: .rect(cornerRadius: 7))
+            .overlay {
+                RoundedRectangle(cornerRadius: 7).strokeBorder(CompositorAppearance.ink.opacity(0.16))
+                    .allowsHitTesting(false)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help("Zoom settings")
+        .accessibilityLabel("Zoom")
+        .accessibilityValue(zoomText)
+        .accessibilityIdentifier("zoomStatus")
+        .disabled(session.document == nil)
+        .popover(isPresented: $showsZoom) { zoomPopover }
+    }
+
+    private var zoomPopover: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("Zoom").font(.headline)
+                Spacer()
+                Text(zoomText).monospacedDigit().foregroundStyle(.secondary)
+            }
+            HStack(spacing: 10) {
+                Button { session.zoomKeyboard(by: -1) } label: { Image(systemName: "minus") }
+                    .help("Zoom out (⌘−)").accessibilityLabel("Zoom out")
+                Slider(value: zoomPosition,
+                       in: log2(Double(CanvasViewport.zoomRange.lowerBound))...log2(Double(CanvasViewport.zoomRange.upperBound))) {
+                    Text("Zoom")
+                }
+                .labelsHidden()
+                Button { session.zoomKeyboard(by: 1) } label: { Image(systemName: "plus") }
+                    .help("Zoom in (⌘+)").accessibilityLabel("Zoom in")
+            }
+            Divider()
+            HStack(spacing: 8) {
+                Button("Fit to Window") { session.fit(); showsZoom = false }
+                    .help("Fit canvas in window (⌘0)").accessibilityIdentifier("fitCanvas")
+                Spacer()
+                Button("Actual Pixels") { session.zoom(to: 1); showsZoom = false }
+                    .help("Actual pixels (⌘1)").accessibilityIdentifier("actualPixels")
+            }
+            HStack(spacing: 0) {
+                ForEach([25, 50, 200, 400], id: \.self) { percent in
+                    Button {
+                        session.zoom(to: CGFloat(percent) / 100)
+                        showsZoom = false
+                    } label: {
+                        Text((Double(percent) / 100).formatted(.percent))
+                            .monospacedDigit().frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderless)
+                    .foregroundStyle(abs(session.viewport.zoom - CGFloat(percent) / 100) < 0.0001
+                                     ? Color.accentColor : Color.primary)
+                }
+            }
+        }
+        .padding(16)
+        .frame(width: 290)
+    }
 }
 
 /// A panel's divider that resizes the panel to its right: drag left to widen, right to narrow, within `range`.

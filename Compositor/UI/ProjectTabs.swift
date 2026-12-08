@@ -343,11 +343,10 @@ struct EditorToolbarPillStyle: ButtonStyle {
     private static let pressedFill = CompositorAppearance.gray(dark: 0.25, light: 0.87)
     static let inactiveTabText = Color.secondary.opacity(0.85)
     var circular = false
-    var grouped = false
     @Environment(\.isEnabled) private var enabled
 
     func makeBody(configuration: Configuration) -> some View {
-        let fill = configuration.isPressed ? Self.pressedFill : grouped ? Color.clear : Self.fill
+        let fill = configuration.isPressed ? Self.pressedFill : Self.fill
         return configuration.label
             .font(.system(size: 13, weight: .medium))
             .frame(minWidth: circular ? 28 : 42)
@@ -366,8 +365,8 @@ private struct ProjectTabButton: View {
     private var active: Bool { workspace.selectedID == tab.id }
     private var inactiveText: Color { EditorToolbarPillStyle.inactiveTabText }
     private var tabFill: Color {
-        if targeted { return Color.accentColor.opacity(0.3) }
-        return active ? EditorToolbarPillStyle.fill : EditorToolbarPillStyle.inactiveTabFill
+        if targeted { return Color.accentColor.opacity(0.23) }
+        return active ? CompositorAppearance.controlSurface : .clear
     }
     var body: some View {
         HStack(spacing: 0) {
@@ -399,15 +398,21 @@ private struct ProjectTabButton: View {
                         .frame(width: 16, height: 28)
                         .padding(.trailing, 5)
                         .contentShape(Rectangle())
-                }.buttonStyle(.plain).help("Close \(tab.title)").disabled(!workspace.canSwitch)
-                    .accessibilityLabel("Close \(tab.title)")
+                }.buttonStyle(.plain).help(String(localized: "Close \(tab.title)")).disabled(!workspace.canSwitch)
+                    .accessibilityLabel(String(localized: "Close \(tab.title)"))
             }
         }
         .frame(height: 28)
         .foregroundStyle(active ? Color.primary : inactiveText)
-        .background(tabFill, in: Capsule())
-        .overlay(Capsule().strokeBorder(targeted ? Color.accentColor : .clear, lineWidth: 2))
-        .help(targeted ? "Add to \(tab.title)" : tab.title)
+        .background(tabFill, in: .rect(cornerRadius: 6))
+        .overlay(alignment: .bottom) {
+            if active || targeted {
+                Capsule().fill(Color.accentColor)
+                    .frame(height: 2).padding(.horizontal, 7)
+                    .allowsHitTesting(false)
+            }
+        }
+        .help(targeted ? String(localized: "Add to \(tab.title)") : tab.title)
         .onDrop(of: [UTType.fileURL.identifier, UTType.image.identifier, ProjectWorkspace.layerType], delegate:
             ProjectTabDropDelegate(workspace: workspace, destination: tab.id, targeted: $targeted))
     }

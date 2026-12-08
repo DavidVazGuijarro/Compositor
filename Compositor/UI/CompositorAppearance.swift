@@ -37,7 +37,9 @@ enum CompositorAppearance: String, CaseIterable {
     static let lightCheckerboard: (base: CGFloat, alternate: CGFloat) = (0.85, 0.92)
 
     static let ink = gray(dark: 1, light: 0)
-    static let editorBackground = gray(dark: 0.14, light: lightEditorWhite)
+    static let editorBackground = gray(dark: 0.15, light: lightEditorWhite)
+    static let controlSurface = gray(dark: 0.19, light: 0.97)
+    static let sidebarSurface = gray(dark: 0.16, light: 0.96)
     static let rulerBackground = gray(dark: 0.2, light: lightRulerWhite)
     /// Under a graph (Levels, Curves, Camera Raw): a dark well in Dark, a faint gray in Light.
     static let graphBackground = Color(nsColor: NSColor(name: nil) { appearance in

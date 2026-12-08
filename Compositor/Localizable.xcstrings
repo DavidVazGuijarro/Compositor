@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    " · Feather %@ px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · Desvanecer %@ px"
+          }
+        }
+      }
+    },
     " · [ ] size · Shift-[ ] hardness · 1–0 opacity · Escape cancel · Space to pan": {
       "localizations": {
         "es": {
@@ -207,6 +217,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Añadir efecto de capa"
+          }
+        }
+      }
+    },
+    "Add to %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir a %@"
           }
         }
       }
@@ -941,6 +961,16 @@
         }
       }
     },
+    "Canvas": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lienzo"
+          }
+        }
+      }
+    },
     "Canvas & Layers": {
       "localizations": {
         "es": {
@@ -1411,6 +1441,16 @@
         }
       }
     },
+    "Close %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar %@"
+          }
+        }
+      }
+    },
     "Close Project": {
       "localizations": {
         "es": {
@@ -1421,12 +1461,32 @@
         }
       }
     },
+    "Close search": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar búsqueda"
+          }
+        }
+      }
+    },
     "Close the filter and add the depth the haze goes by as a new layer: white is near, black is far": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Cierra el filtro y añade como capa el mapa de profundidad de la neblina. Blanco indica cercanía y negro, distancia."
+          }
+        }
+      }
+    },
+    "Close the search": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar la búsqueda"
           }
         }
       }
@@ -1477,6 +1537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prioridad de color"
+          }
+        }
+      }
+    },
+    "Color Range": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gama de colores"
           }
         }
       }
@@ -1681,6 +1751,16 @@
         }
       }
     },
+    "Contract Selection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraer selección"
+          }
+        }
+      }
+    },
     "Contract…": {
       "localizations": {
         "es": {
@@ -1791,6 +1871,16 @@
         }
       }
     },
+    "Couldn’t crop": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo recortar"
+          }
+        }
+      }
+    },
     "Couldn’t erase the object": {
       "localizations": {
         "es": {
@@ -1837,6 +1927,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo abrir el proyecto"
+          }
+        }
+      }
+    },
+    "Couldn’t paint": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo pintar"
           }
         }
       }
@@ -2951,6 +3051,16 @@
         }
       }
     },
+    "Expand Selection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expandir selección"
+          }
+        }
+      }
+    },
     "Expand…": {
       "localizations": {
         "es": {
@@ -3141,6 +3251,16 @@
         }
       }
     },
+    "Feather Selection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desvanecer selección"
+          }
+        }
+      }
+    },
     "Feather…": {
       "localizations": {
         "es": {
@@ -3231,6 +3351,16 @@
         }
       }
     },
+    "Filter the layer list": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtrar la lista de capas"
+          }
+        }
+      }
+    },
     "Finding the subject…": {
       "localizations": {
         "es": {
@@ -3277,6 +3407,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Encajar lienzo en la ventana (⌘0)"
+          }
+        }
+      }
+    },
+    "Fit to Window": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encajar en la ventana"
           }
         }
       }
@@ -3407,6 +3547,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fotogramas"
+          }
+        }
+      }
+    },
+    "Free": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libre"
           }
         }
       }
@@ -4447,6 +4597,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importa un archivo o añade una capa vacía."
+          }
+        }
+      }
+    },
+    "Import couldn’t finish": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo completar la importación"
           }
         }
       }
@@ -6431,6 +6591,16 @@
         }
       }
     },
+    "Option-click where Clone Stamp should copy from first.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primero, mantén pulsada Opción y haz clic en el punto desde el que quieres clonar."
+          }
+        }
+      }
+    },
     "Outer Glow": {
       "localizations": {
         "es": {
@@ -7821,6 +7991,16 @@
         }
       }
     },
+    "Search layers by name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar capas por nombre"
+          }
+        }
+      }
+    },
     "Search shortcuts": {
       "localizations": {
         "es": {
@@ -7937,6 +8117,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seleccionar herramienta"
+          }
+        }
+      }
+    },
+    "Selection %@ × %@ px": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selección %@ × %@ px"
           }
         }
       }
@@ -9727,6 +9917,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Porcentaje de zoom (0,1–3200 %). Pulsa Intro para aplicar."
+          }
+        }
+      }
+    },
+    "Zoom settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes de zoom"
           }
         }
       }

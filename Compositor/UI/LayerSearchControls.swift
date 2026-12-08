@@ -112,16 +112,23 @@ struct LayersHeader: View {
                 LayerSearchField(text: $session.layerSearchText) { searching = false }
                     .padding(.trailing, 6)
             } else {
-                Text("Layers").font(.system(size: 12, weight: .semibold))
-                Spacer()
+                Label("Layers", systemImage: "square.3.layers.3d")
+                    .font(.system(size: 13, weight: .semibold))
+                if let count = session.document?.layers.count, count > 0 {
+                    Text(count, format: .number)
+                        .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                        .padding(.leading, 5)
+                }
+                Spacer(minLength: 4)
             }
             Button {
                 if searching { session.clearLayerSearch() }
                 searching.toggle()
             } label: { headerIcon(searching ? "xmark" : "magnifyingglass") }
                 .buttonStyle(.plain)
-                .help(searching ? "Close the search" : "Search layers by name")
-                .accessibilityLabel(searching ? "Close search" : "Search layers")
+                .help(searching ? String(localized: "Close the search") : String(localized: "Search layers by name"))
+                .accessibilityLabel(searching ? String(localized: "Close search") : String(localized: "Search layers"))
                 .accessibilityIdentifier("layerSearchButton")
             Button { isPresentingFilter.toggle() } label: {
                 headerIcon("line.3.horizontal.decrease", active: !session.layerTypeFilter.isEmpty)

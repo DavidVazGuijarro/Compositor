@@ -91,7 +91,7 @@ struct NewCanvasSheet: View {
         height = unit.text(h, resolution: resolution)
     }
     var body: some View {
-        VStack(alignment: .leading, spacing: 24) {
+        VStack(alignment: .leading, spacing: 18) {
             VStack(spacing: 14) {
                 HStack {
                     Label("New canvas", systemImage: "plus.rectangle")
@@ -156,6 +156,7 @@ struct NewCanvasSheet: View {
                                      : "Enter a size up to \(DocumentLimits.maxSide.formatted()) pixels at this DPI.")
                     .font(.callout).foregroundStyle(.orange)
             }
+            Divider()
             HStack(spacing: 10) {
                 Button("Open project") { onOpen?() }.buttonStyle(.bordered)
                 Button("Import") { session.showsImporter = true }.buttonStyle(.bordered)
@@ -170,8 +171,8 @@ struct NewCanvasSheet: View {
                 .disabled(!valid).accessibilityIdentifier("createCanvas")
             }
         }
-        .padding(28).frame(maxWidth: 500)
-        .editorCard(radius: 24)
+        .padding(24).frame(maxWidth: 510)
+        .editorCard(radius: 14)
         .padding(16)
         .disabled(session.isImporting || session.showsBusy)
         .onAppear {

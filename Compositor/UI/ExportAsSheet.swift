@@ -113,7 +113,7 @@ struct ExportAsSheet: View {
     @ViewBuilder private var sheet: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 8) {
-                Text("Export As").font(.title2.bold()).modifier(PanelTitleColor())
+                Label("Export As", systemImage: "square.and.arrow.up").font(.title2.weight(.semibold))
                 Spacer()
                 Menu("Presets") {
                     ForEach(ExportPresetStore.shared.presets) { preset in
@@ -154,7 +154,6 @@ struct ExportAsSheet: View {
                     .disabled(JPEGPreview.step(from: shownZoom, in: -1) == nil)
                     .help("Zoom out (⌘−), now \(percent)")
             }
-            .padding(.bottom, -8)
             ZStack {
                 Color(white: 0.12)
                 if let result {
@@ -164,7 +163,12 @@ struct ExportAsSheet: View {
                 if !isReady && error == nil {
                     ProgressView().padding().background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
                 }
-            }.frame(width: JPEGPreview.frame.width, height: JPEGPreview.frame.height).clipped()
+            }.frame(width: JPEGPreview.frame.width, height: JPEGPreview.frame.height)
+                .clipShape(RoundedRectangle(cornerRadius: 9))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 9).strokeBorder(CompositorAppearance.ink.opacity(0.16))
+                        .allowsHitTesting(false)
+                }
                 .help("Enabled masks apply here, as on the canvas. Drag or scroll to move around; double-click switches between Fit and 100%.")
             Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 12, verticalSpacing: 12) {
                 GridRow {
@@ -302,6 +306,7 @@ struct ExportAsSheet: View {
                     if format == .channelPack, let snapshot { Self.channelChoices[snapshot.manifest.documentID] = channels }
                     if let result { finish((result.data, result.settings.format)) }
                 }
+                    .buttonStyle(.borderedProminent)
                     .configuredNativeShortcut(.return)
                     .disabled(!isReady)
             }

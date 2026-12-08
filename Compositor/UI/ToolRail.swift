@@ -32,6 +32,7 @@ struct ToolRail: View {
                 .frame(width: ToolRailLayout.width(columns: 2))
         }
         .frame(maxHeight: .infinity, alignment: .top)
+        .background(CompositorAppearance.sidebarSurface)
     }
 }
 
@@ -54,6 +55,7 @@ struct ToolRailStack: View {
                 .frame(width: twoColumns ? ToolRailLayout.buttonSize * 2 + ToolRailLayout.columnSpacing : ToolRailLayout.buttonSize,
                        alignment: .leading)
             }
+            Divider().padding(.horizontal, 12).padding(.top, 2)
             ColorPaletteControls(session: session)
         }
         .padding(.top, 16).padding(.bottom, 12)
