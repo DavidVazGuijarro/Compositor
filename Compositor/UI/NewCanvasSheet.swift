@@ -171,7 +171,7 @@ struct NewCanvasSheet: View {
             }
         }
         .padding(28).frame(maxWidth: 500)
-        .editorGlass(radius: 24)
+        .editorCard(radius: 24)
         .padding(16)
         .disabled(session.isImporting || session.showsBusy)
         .onAppear {

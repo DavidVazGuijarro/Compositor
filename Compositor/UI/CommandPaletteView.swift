@@ -50,7 +50,7 @@ struct CommandPaletteView: View {
         // The whole panel: the list fills it to the bottom edge.
         .padding(6)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .editorGlass(radius: 20)
+        .editorCard(radius: 20)
         // The panel's title bar is transparent and hidden; its height isn't a margin to keep.
         .ignoresSafeArea()
         // Once the panel is the key window, a moment after it appears: asked for sooner, the field didn't take it,

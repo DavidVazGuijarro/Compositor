@@ -170,16 +170,21 @@ private struct PenPressureToggleStyle: ToggleStyle {
 /// A rubber stamp for the tool rail (SF Symbols has none): round handle, neck, body, and pad.
 struct CloneStampToolIcon: View {
     var body: some View {
-        Canvas { context, size in
-            let w = size.width, h = size.height
-            var stamp = Path()
-            stamp.addEllipse(in: CGRect(x: w * 0.33, y: h * 0.02, width: w * 0.34, height: h * 0.30))
-            stamp.addRect(CGRect(x: w * 0.43, y: h * 0.28, width: w * 0.14, height: h * 0.28))
-            stamp.addRoundedRect(in: CGRect(x: w * 0.12, y: h * 0.54, width: w * 0.76, height: h * 0.22),
-                                 cornerSize: CGSize(width: w * 0.08, height: w * 0.08))
-            stamp.addRect(CGRect(x: w * 0.06, y: h * 0.82, width: w * 0.88, height: h * 0.12))
-            context.fill(stamp, with: .foreground)
-        }
-        .accessibilityHidden(true)
+        CloneStampShape().fill(Color.primary).accessibilityHidden(true)
+    }
+}
+
+private struct CloneStampShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let w = rect.width, h = rect.height
+        var stamp = Path()
+        stamp.addEllipse(in: CGRect(x: rect.minX + w * 0.30, y: rect.minY + h * 0.04, width: w * 0.40, height: h * 0.38))
+        stamp.addRoundedRect(in: CGRect(x: rect.minX + w * 0.40, y: rect.minY + h * 0.34, width: w * 0.20, height: h * 0.30),
+                             cornerSize: CGSize(width: 1, height: 1))
+        stamp.addRoundedRect(in: CGRect(x: rect.minX + w * 0.10, y: rect.minY + h * 0.57, width: w * 0.80, height: h * 0.23),
+                             cornerSize: CGSize(width: 1.5, height: 1.5))
+        stamp.addRoundedRect(in: CGRect(x: rect.minX + w * 0.06, y: rect.minY + h * 0.84, width: w * 0.88, height: h * 0.11),
+                             cornerSize: CGSize(width: 0.7, height: 0.7))
+        return stamp
     }
 }

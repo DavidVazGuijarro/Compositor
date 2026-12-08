@@ -36,9 +36,7 @@ struct CompositorSettingsView: View {
                     .accessibilityAddTraits(page == tab ? .isSelected : [])
                 }
             }
-            .padding(6)
-            .editorGlass(radius: 18)
-            .padding(.vertical, 12)
+            .padding(.vertical, 10)
             Divider()
             ZStack {
                 GeneralSettings().opacity(page == .general ? 1 : 0).allowsHitTesting(page == .general)

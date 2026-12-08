@@ -71,8 +71,7 @@ struct ContentView: View {
         VStack(spacing: 0) {
             if !session.canvasOnly {
                 toolHeaders
-                    .editorGlass(radius: 12)
-                    .padding(.horizontal, 8).padding(.vertical, 4)
+                Divider()
             }
             HStack(spacing: 0) {
                 if !session.canvasOnly {
@@ -229,7 +228,7 @@ struct ContentView: View {
             // Without this spacer, the growing tab strip pushes the primary actions left.
             ToolbarSpacer(.flexible, placement: .navigation)
             ToolbarItem(placement: .primaryAction) {
-                HStack(spacing: 6) {
+                HStack(spacing: 0) {
                     Button("Fit") { session.fit() }
                         .help("Fit canvas in window (⌘0)").accessibilityIdentifier("fitCanvas")
                     Button { session.zoom(to: 1) } label: {
@@ -245,9 +244,9 @@ struct ContentView: View {
                     }
                     .help("Zoom out (⌘−)").accessibilityLabel("Zoom out")
                 }
-                .buttonStyle(EditorToolbarPillStyle())
-                .padding(3)
-                .editorGlass(radius: 18)
+                .buttonStyle(EditorToolbarPillStyle(grouped: true))
+                .background(EditorToolbarPillStyle.fill, in: Capsule())
+                .clipShape(Capsule())
                 .disabled(session.document == nil)
             }
             .sharedBackgroundVisibility(.hidden)

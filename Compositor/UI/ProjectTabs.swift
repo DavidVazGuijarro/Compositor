@@ -343,10 +343,11 @@ struct EditorToolbarPillStyle: ButtonStyle {
     private static let pressedFill = CompositorAppearance.gray(dark: 0.25, light: 0.87)
     static let inactiveTabText = Color.secondary.opacity(0.85)
     var circular = false
+    var grouped = false
     @Environment(\.isEnabled) private var enabled
 
     func makeBody(configuration: Configuration) -> some View {
-        let fill = configuration.isPressed ? Self.pressedFill : Self.fill
+        let fill = configuration.isPressed ? Self.pressedFill : grouped ? Color.clear : Self.fill
         return configuration.label
             .font(.system(size: 13, weight: .medium))
             .frame(minWidth: circular ? 28 : 42)

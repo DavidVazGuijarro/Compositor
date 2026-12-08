@@ -18,30 +18,13 @@ enum PanelAppearance {
 extension View {
     func panelSurface() -> some View { modifier(PanelSurface()) }
 
-    func editorGlass(radius: CGFloat = 14, interactive: Bool = false) -> some View {
-        modifier(EditorGlass(radius: radius, interactive: interactive))
-    }
-}
-
-private struct EditorGlass: ViewModifier {
-    let radius: CGFloat
-    let interactive: Bool
-    @Environment(\.accessibilityReduceTransparency) private var reducesTransparency
-    @Environment(\.colorSchemeContrast) private var contrast
-
-    func body(content: Content) -> some View {
+    func editorCard(radius: CGFloat = 14) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-        Group {
-            if reducesTransparency {
-                content.background(Color(nsColor: .windowBackgroundColor), in: shape)
-            } else {
-                content.glassEffect(interactive ? .regular.interactive() : .regular, in: shape)
+        return background(Color(nsColor: .windowBackgroundColor), in: shape)
+            .overlay {
+                shape.strokeBorder(CompositorAppearance.ink.opacity(0.13))
+                    .allowsHitTesting(false)
             }
-        }
-        .overlay {
-            shape.strokeBorder(CompositorAppearance.ink.opacity(contrast == .increased ? 0.30 : 0.13))
-                .allowsHitTesting(false)
-        }
     }
 }
 
