@@ -19,6 +19,17 @@ struct CompositorApp: App {
     @NSApplicationDelegateAdaptor(CompositorApplicationDelegate.self) private var applicationDelegate
     @AppStorage("navigator.visible") private var showsNavigator = false
     private var session: EditorSession { applicationDelegate.session }
+    private var deleteTitle: String {
+        if let effect = session.selectedEffect {
+            let name = NSLocalizedString(effect.kind.rawValue, comment: "Layer effect")
+            return String(localized: "Delete \(name)")
+        }
+        if session.isMaskSelected, session.activeLayer.flatMap({ session.selectedMask(for: $0) }) != nil {
+            return String(localized: "Delete Layer Mask")
+        }
+        return session.selectedLayerIDs.count > 1 ? String(localized: "Delete Layers") : String(localized: "Delete Layer")
+    }
+
     private func filterMenuItem(_ kind: FilterKind) -> some View {
         Button(NSLocalizedString(kind.rawValue, comment: "Filter name") + "…") { session.beginFilter(kind) }
             .disabled(!(kind == .vignette ? session.canVignette : session.canAdjustColors) || session.hueSaturation != nil)
@@ -463,12 +474,20 @@ struct CompositorApp: App {
                             .disabled(!session.canDistributeLayers)
                     }
                     Divider()
-                    Button(session.selectedEffect != nil ? "Delete " + session.selectedEffect!.kind.rawValue : session.isMaskSelected && session.activeLayer.flatMap({ session.selectedMask(for: $0) }) != nil ? "Delete Layer Mask" : session.selectedLayerIDs.count > 1 ? "Delete Layers" : "Delete Layer") {
+                    Button(deleteTitle) {
                         session.deleteLayerOrMask()
                     }
                         .disabled(!session.canEditLayers || session.activeLayer == nil)
                 }
             }
+            .commands { CompositorHelpCommands() }
+
+        Window("Ayuda de Compositor", id: "compositorHelp") {
+            CompositorHelpView()
+        }
+        .defaultSize(width: 720, height: 580)
+        .defaultPosition(.center)
+
         Window("Composition Variants", id: "compositionVariants") {
             CompositionVariantsPanel(project: applicationDelegate.projects)
         }
@@ -494,7 +513,7 @@ struct CompositorApp: App {
     private func loadCMYKProfile() {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [UTType(filenameExtension: "icc") ?? .data, UTType(filenameExtension: "icm") ?? .data]
-        panel.message = "Choose a CMYK ICC profile, such as the one your printer gave you"
+        panel.message = String(localized: "Choose a CMYK ICC profile, such as the one your printer gave you")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do { session.proofProfile = try CMYK.load(url) }
         catch { session.importError = error.localizedDescription }
@@ -674,5 +693,97 @@ private struct CompositionVariantsPanel: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+
+private struct CompositorHelpCommands: Commands {
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some Commands {
+        CommandGroup(replacing: .help) {
+            Button("Ayuda de Compositor") { openWindow(id: "compositorHelp") }
+                .keyboardShortcut("?", modifiers: .command)
+        }
+    }
+}
+
+private struct CompositorHelpView: View {
+    private struct Guide: Identifiable {
+        let title: String
+        let symbol: String
+        let instructions: String
+        var id: String { title }
+    }
+
+    private let guides = [
+        Guide(title: "Crear un lienzo para imprimir", symbol: "doc.badge.plus",
+              instructions: "En Nuevo lienzo, abre Tamaños preestablecidos y elige A3, A4, A5 u otro formato. Usa las flechas entre Anchura y Altura para cambiar la orientación. Comprueba la resolución y el fondo antes de pulsar Crear lienzo."),
+        Guide(title: "Abrir imágenes, PDF y Photoshop", symbol: "folder",
+              instructions: "Usa Abrir imagen para empezar con una foto. Para un PDF, PSD o PSB, elige Abrir archivo. Cada página del PDF se convierte en una capa de imagen. En Photoshop se importan las capas compatibles. Guarda el resultado como proyecto para seguir editándolo."),
+        Guide(title: "Guardar proyectos y exportar imágenes", symbol: "square.and.arrow.up",
+              instructions: "Guardar conserva las capas en un proyecto .dv. Si abres un .comp antiguo, Guardar actualiza ese proyecto. Usa Guardar como para crear una copia .dv. Para compartir una imagen, elige Exportar como en Archivo y selecciona el formato de salida."),
+        Guide(title: "Organizar capas y máscaras", symbol: "square.3.layers.3d",
+              instructions: "Selecciona la capa que quieres editar. Pulsa el ojo para ocultarla y arrastra la fila para cambiar el orden. Para ocultar solo una parte, añade una máscara, selecciona su miniatura y pinta en negro. Pinta en blanco para recuperar la zona."),
+        Guide(title: "Seleccionar y mover", symbol: "rectangle.dashed",
+              instructions: "Arrastra con el marco de selección o dibuja un contorno con el lazo. Mantén Mayúsculas para añadir zonas u Opción para restarlas. Usa Transformar para mover el contenido y los tiradores para cambiar su tamaño."),
+        Guide(title: "Borrado inteligente", symbol: "eraser",
+              instructions: "Pinta sobre el objeto y suelta para revisar el área marcada. Si la detección abarca demasiado, pulsa Esc y repite con Opción para limitarte al trazo. Elige una zona de muestra con Opción y clic, genera la vista previa y compara con el original antes de aplicar."),
+        Guide(title: "Tampón de clonar", symbol: "paintbrush",
+              instructions: "Selecciona una capa con píxeles. Mantén Opción y haz clic en la zona que quieras copiar. Suelta Opción y pinta en el destino. Vuelve a tomar muestras cerca del retoque para seguir los cambios de luz y textura."),
+        Guide(title: "Zoom y paneles", symbol: "magnifyingglass",
+              instructions: "Pulsa el porcentaje de la barra superior para ajustar el zoom o encajar el lienzo. Mantén la barra espaciadora y arrastra para desplazarte. Los botones a ambos lados del zoom muestran u ocultan las herramientas y las capas."),
+        Guide(title: "Historial y atajos de teclado", symbol: "keyboard",
+              instructions: "Abre Edición → Mostrar historial para revisar los pasos del documento. En Compositor → Ajustes → Atajos, pulsa una combinación, teclea la nueva y guarda. La lista inferior muestra las combinaciones actuales.")
+    ]
+    @State private var query = ""
+
+    private func matches(_ text: String) -> Bool {
+        query.split(whereSeparator: { $0.isWhitespace }).allSatisfy {
+            text.range(of: String($0), options: [.caseInsensitive, .diacriticInsensitive]) != nil
+        }
+    }
+
+    var body: some View {
+        let topics = guides.filter { matches($0.title + " " + $0.instructions) }
+        let shortcuts = ShortcutDefinition.all.filter {
+            matches($0.localizedTitle + " " + ShortcutSettings.shared.chord($0).label)
+        }
+        List {
+            if !topics.isEmpty {
+                Section("Guías de uso") {
+                    ForEach(topics) { guide in
+                        VStack(alignment: .leading, spacing: 7) {
+                            Label(guide.title, systemImage: guide.symbol).font(.headline)
+                                .foregroundStyle(.indigo)
+                            Text(guide.instructions).lineSpacing(3).textSelection(.enabled)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(.vertical, 8)
+                    }
+                }
+            }
+            if !shortcuts.isEmpty {
+                Section("Atajos de teclado") {
+                    ForEach(shortcuts) { shortcut in
+                        HStack {
+                            Text(shortcut.localizedTitle)
+                            Spacer()
+                            Text(ShortcutSettings.shared.chord(shortcut).label)
+                                .font(.body.monospaced()).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+        }
+        .listStyle(.inset)
+        .overlay {
+            if topics.isEmpty && shortcuts.isEmpty {
+                ContentUnavailableView("Sin resultados", systemImage: "magnifyingglass",
+                                       description: Text("Prueba con «capas», «borrado» o «PDF»."))
+            }
+        }
+        .searchable(text: $query, placement: .toolbar, prompt: "Buscar guías y atajos")
+        .frame(minWidth: 480, minHeight: 360)
     }
 }

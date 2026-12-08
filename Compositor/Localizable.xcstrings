@@ -1,6 +1,356 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "This layer supplies a live mask": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta capa sirve de máscara dinámica"
+          }
+        }
+      }
+    },
+    "These layers supply live masks": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estas capas sirven de máscaras dinámicas"
+          }
+        }
+      }
+    },
+    "Bake keeps the current masked appearance in the dependent layers’ pixels. Remove Links reveals their pixels. You can undo either choice.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicar las máscaras conserva el aspecto actual de las capas vinculadas. Desvincularlas revela los píxeles ocultos. Puedes deshacer ambas acciones."
+          }
+        }
+      }
+    },
+    "Bake and Delete": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicar máscaras y eliminar"
+          }
+        }
+      }
+    },
+    "Remove Links and Delete": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desvincular y eliminar"
+          }
+        }
+      }
+    },
+    "The copied GIFs exceed this project’s animation memory limit.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los GIF copiados superan el límite de memoria para animaciones de este proyecto."
+          }
+        }
+      }
+    },
+    "The copied layers exceed this project’s %@-megapixel limit.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las capas copiadas superan el límite de %@ megapíxeles de este proyecto."
+          }
+        }
+      }
+    },
+    "Couldn’t read GIF frame %@: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido leer el fotograma %@ del GIF. %@"
+          }
+        }
+      }
+    },
+    "Fill color": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color de relleno"
+          }
+        }
+      }
+    },
+    "Stroke color": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color del trazo"
+          }
+        }
+      }
+    },
+    "Navigator": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navegador"
+          }
+        }
+      }
+    },
+    "White Balance Selector": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selector de balance de blancos"
+          }
+        }
+      }
+    },
+    "Swap colors": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambiar colores"
+          }
+        }
+      }
+    },
+    "Curve": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curva"
+          }
+        }
+      }
+    },
+    "Mixer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mezclador"
+          }
+        }
+      }
+    },
+    "Component": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Componente"
+          }
+        }
+      }
+    },
+    "Add layer mask": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir máscara de capa"
+          }
+        }
+      }
+    },
+    "Project tabs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pestañas de proyectos"
+          }
+        }
+      }
+    },
+    "Drop into new canvas": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suelta aquí para crear un lienzo"
+          }
+        }
+      }
+    },
+    "Unsaved changes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambios sin guardar"
+          }
+        }
+      }
+    },
+    "Targeted adjustment": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuste selectivo"
+          }
+        }
+      }
+    },
+    "Zoom percentage": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porcentaje de zoom"
+          }
+        }
+      }
+    },
+    "Movie playhead": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabezal de reproducción del vídeo"
+          }
+        }
+      }
+    },
+    "Frame delay": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duración del fotograma"
+          }
+        }
+      }
+    },
+    "GIF frame": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotograma del GIF"
+          }
+        }
+      }
+    },
+    "Pressure for size": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar la presión para el tamaño"
+          }
+        }
+      }
+    },
+    "Pressure for opacity": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar la presión para la opacidad"
+          }
+        }
+      }
+    },
+    "Font": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo de letra"
+          }
+        }
+      }
+    },
+    "Saturation and brightness": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saturación y brillo"
+          }
+        }
+      }
+    },
+    "New color": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color nuevo"
+          }
+        }
+      }
+    },
+    "Current color": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color actual"
+          }
+        }
+      }
+    },
+    "Hex color": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color hexadecimal"
+          }
+        }
+      }
+    },
+    "Canvas text": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto del lienzo"
+          }
+        }
+      }
+    },
+    "Delete %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar %@"
+          }
+        }
+      }
+    },
+    "Choose a CMYK ICC profile, such as the one your printer gave you": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un perfil ICC CMYK, por ejemplo, el que te haya facilitado la imprenta."
+          }
+        }
+      }
+    },
     " · Feather %@ px": {
       "localizations": {
         "es": {
@@ -6596,7 +6946,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir proyecto"
+            "value": "Abrir archivo"
           }
         }
       }

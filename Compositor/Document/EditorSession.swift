@@ -1357,7 +1357,7 @@ final class EditorSession {
             refreshCanvasPreview?()
         } catch {
             guard gifFrameSelectionRequestID == requestID else { return }
-            importError = "Couldn’t read GIF frame \(index + 1): \(error.localizedDescription)"
+            importError = String(localized: "Couldn’t read GIF frame \(String(index + 1)): \(error.localizedDescription)")
         }
     }
 
