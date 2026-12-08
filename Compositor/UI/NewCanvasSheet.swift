@@ -171,12 +171,7 @@ struct NewCanvasSheet: View {
             }
         }
         .padding(28).frame(maxWidth: 500)
-        .glassEffect(.regular, in: .rect(cornerRadius: 24))
-        .overlay {
-            RoundedRectangle(cornerRadius: 24)
-                .strokeBorder(CompositorAppearance.ink.opacity(0.16), lineWidth: 1)
-                .allowsHitTesting(false)
-        }
+        .editorGlass(radius: 24)
         .padding(16)
         .disabled(session.isImporting || session.showsBusy)
         .onAppear {

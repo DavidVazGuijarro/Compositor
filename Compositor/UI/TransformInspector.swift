@@ -60,19 +60,16 @@ struct TransformInspector: View {
             AlignButton(session: session)
             }
                 .padding(.horizontal, 18)
-          }.scrollIndicators(.never)
-          // Only an edit that waits for them — typed values, ⌘T, a distortion — has anything to cancel or apply. A
-          // handle drag applies itself on release, and ghosted buttons after it read as the pixels being resampled,
-          // which they never are. Left in place unseen, so Escape and Return still reach a drag in progress.
-          let pending = session.transformEdit?.persistent == true
-          HStack(spacing: 12) {
-              Button("Cancel") { session.cancelTransform() }.configuredNativeShortcut(.escape)
-                  .disabled(session.transformEdit == nil)
-              Button("Apply") { session.commitTransform(); releaseFocus() }.configuredNativeShortcut(.return)
-                  .disabled(session.transformEdit == nil).accessibilityIdentifier("applyTransform")
+          }.scrollIndicators(.automatic)
+          // Commit controls only take horizontal space during an explicit transform.
+          if session.transformEdit?.persistent == true {
+              HStack(spacing: 10) {
+                  Button("Cancel") { session.cancelTransform() }.configuredNativeShortcut(.escape)
+                  Button("Apply") { session.commitTransform(); releaseFocus() }.configuredNativeShortcut(.return)
+                      .buttonStyle(.borderedProminent).accessibilityIdentifier("applyTransform")
+              }
+              .padding(.horizontal, 4)
           }
-          .opacity(pending ? 1 : 0).allowsHitTesting(pending).accessibilityHidden(!pending)
-          .animation(.easeOut(duration: 0.12), value: pending)
         }.padding(.trailing, 18).toolHeaderBar().releasesFocusOnCommit(session)
     }
 

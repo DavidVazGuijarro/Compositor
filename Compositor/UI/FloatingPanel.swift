@@ -78,7 +78,9 @@ final class FloatingPanelController: NSObject, NSWindowDelegate {
                 panel.setContentSize(NSSize(width: size.width, height: size.height + PanelTitleBar.standardHeight))
             }
             if wasVisible {
-                panel.setFrameTopLeftPoint(topLeft) // Content changes must not shift the panel.
+                let frame = NSRect(x: topLeft.x, y: topLeft.y - panel.frame.height,
+                                   width: panel.frame.width, height: panel.frame.height)
+                panel.setFrameOrigin(Self.onScreen(frame))
             } else if let saved = Self.positions[positionKey] {
                 let size = panel.frame.size
                 panel.setFrameOrigin(Self.onScreen(NSRect(x: saved.right ? saved.corner.x - size.width : saved.corner.x,
@@ -133,8 +135,12 @@ final class FloatingPanelController: NSObject, NSWindowDelegate {
     private static func onScreen(_ frame: NSRect) -> NSPoint {
         let screen = NSScreen.screens.max { $0.visibleFrame.intersection(frame).area < $1.visibleFrame.intersection(frame).area }
         guard let visible = screen?.visibleFrame ?? NSScreen.main?.visibleFrame else { return frame.origin }
-        return NSPoint(x: min(max(frame.minX, visible.minX), visible.maxX - frame.width),
-                       y: min(max(frame.minY, visible.minY), visible.maxY - frame.height))
+        let rightLimit = max(visible.minX, visible.maxX - frame.width)
+        // A tall panel must keep its title bar reachable on a smaller display.
+        let topLimit = visible.maxY - frame.height
+        let bottomLimit = min(visible.minY, topLimit)
+        return NSPoint(x: min(max(frame.minX, visible.minX), rightLimit),
+                       y: min(max(frame.minY, bottomLimit), topLimit))
     }
 
     /// Screen-space frame of the editor's canvas area, falling back to the window's.

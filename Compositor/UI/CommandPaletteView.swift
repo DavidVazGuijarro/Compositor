@@ -18,7 +18,7 @@ struct CommandPaletteView: View {
                 .onKeyPress(.downArrow) { model.move(by: 1); return .handled }
                 .onSubmit { if let entry = model.selected { run(entry) } }
                 .onExitCommand(perform: close)
-            Divider()
+            Divider().padding(.horizontal, 14)
             ScrollViewReader { scroller in
                 ScrollView {
                     LazyVStack(spacing: 0) {
@@ -48,7 +48,9 @@ struct CommandPaletteView: View {
             }
         }
         // The whole panel: the list fills it to the bottom edge.
+        .padding(6)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .editorGlass(radius: 20)
         // The panel's title bar is transparent and hidden; its height isn't a margin to keep.
         .ignoresSafeArea()
         // Once the panel is the key window, a moment after it appears: asked for sooner, the field didn't take it,
@@ -76,8 +78,9 @@ struct CommandPaletteView: View {
             }
         }
         .padding(.horizontal, 10).padding(.vertical, 6)
-        .background(chosen ? Color.accentColor.opacity(0.35) : .clear, in: RoundedRectangle(cornerRadius: 6))
-        .foregroundStyle(entry.isEnabled ? .primary : .tertiary)
+        .background(chosen ? Color.accentColor.opacity(entry.isEnabled ? 0.28 : 0.12) : .clear,
+                    in: RoundedRectangle(cornerRadius: 8))
+        .foregroundStyle(entry.isEnabled ? .primary : .secondary)
         .contentShape(Rectangle())
     }
 }
@@ -142,6 +145,9 @@ final class CommandPaletteController {
         let panel = PalettePanel(contentRect: .zero, styleMask: [.titled, .fullSizeContentView], backing: .buffered, defer: false)
         panel.titleVisibility = .hidden
         panel.titlebarAppearsTransparent = true
+        panel.isOpaque = false
+        panel.backgroundColor = .clear
+        panel.hasShadow = true
         // A launcher, not a window: no close, minimise or zoom buttons.
         for button in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
             panel.standardWindowButton(button)?.isHidden = true

@@ -11,7 +11,9 @@ struct LayersPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             LayersHeader(session: session)
-            Divider()
+                .editorGlass(radius: 12)
+                .padding(.horizontal, 8).padding(.top, 6)
+            Divider().padding(.top, 6)
             LayerAppearanceControls(session: session, layerID: session.activeLayerID).id(session.activeLayerID)
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { session.layerControlsFrame = $0 }
                 // A layer drag that left the list and comes back over the controls is the list's again.
@@ -39,7 +41,8 @@ struct LayersPanel: View {
             }
             Divider()
             LayersFooter(session: session)
-
+                .editorGlass(radius: 12)
+                .padding(.horizontal, 8).padding(.vertical, 6)
         }
         .frame(width: width)
         .task(id: session.adjustmentEditingID) {
@@ -110,7 +113,7 @@ struct LayersFooter: View {
                 .disabled(!session.layersLookEditable || session.activeLayer == nil)
         }
         .buttonStyle(.plain).foregroundStyle(.secondary)
-        .padding(.horizontal, 8).padding(.vertical, 4) // Plus the hit areas' 8 and 12: the original 16.
+        .padding(.vertical, 4)
         .frame(height: Self.height)
     }
 }

@@ -37,7 +37,7 @@ struct CompositorSettingsView: View {
                 }
             }
             .padding(6)
-            .glassEffect(.regular, in: .rect(cornerRadius: 18))
+            .editorGlass(radius: 18)
             .padding(.vertical, 12)
             Divider()
             ZStack {

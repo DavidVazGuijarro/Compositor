@@ -56,7 +56,10 @@ struct ToolRailStack: View {
             }
             ColorPaletteControls(session: session)
         }
-        .padding(.top, 16).padding(.bottom, 12)
+        .padding(.vertical, 10)
+        .padding(.horizontal, 5)
+        .editorGlass(radius: 16)
+        .padding(.vertical, 8)
         .frame(width: width)
     }
 
@@ -77,11 +80,12 @@ struct ToolRailStack: View {
                 }
             }
             .frame(width: ToolRailLayout.buttonSize, height: ToolRailLayout.buttonSize)
-            .background(session.tool == tool ? CompositorAppearance.ink.opacity(0.12) : .clear,
-                        in: RoundedRectangle(cornerRadius: 7))
+            .background(session.tool == tool ? Color.accentColor.opacity(0.23) : .clear,
+                        in: RoundedRectangle(cornerRadius: 9))
             .overlay {
-                RoundedRectangle(cornerRadius: 7)
-                    .strokeBorder(session.tool == tool ? CompositorAppearance.ink.opacity(0.14) : .clear)
+                RoundedRectangle(cornerRadius: 9)
+                    .strokeBorder(session.tool == tool ? Color.accentColor.opacity(0.68) : .clear)
+                    .allowsHitTesting(false)
             }
             .contentShape(Rectangle())
         }
