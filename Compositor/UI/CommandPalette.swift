@@ -258,8 +258,19 @@ extension CommandPaletteEntry {
             ("Hand", "H", .hand, nil),
             ("Zoom", "Z", .zoom, nil),
         ]
+        let synonyms = [
+            "Rectangular Marquee": ["selección rectangular"],
+            "Elliptical Marquee": ["selección elíptica"],
+            "Magic Wand": ["varita de selección"],
+            "Spot Healing Brush": ["corrector", "quitar imperfecciones"],
+            "Clone Stamp": ["clonar", "tampón", "sello"],
+            "Crop": ["cortar imagen", "recorte"],
+            "Smudge": ["emborronar", "difuminar"],
+            "Type": ["escribir", "tipografía"],
+        ]
         return tools.map { name, key, tool, setup in
             localizedEntry(section: "Tool", name: name, shortcut: key, isEnabled: session.document != nil,
+                           synonyms: synonyms[name, default: []],
                                 perform: { [weak session] in
                                     guard let session else { return }
                                     session.selectTool(tool)
@@ -270,10 +281,11 @@ extension CommandPaletteEntry {
     }
 
     private static func localizedEntry(section: String, name: String, shortcut: String?, isEnabled: Bool,
+                                       synonyms: [String] = [],
                                        perform: @escaping @MainActor () -> Void) -> CommandPaletteEntry {
         let id = "\(section) › \(name)"
         let title = [section, name].map(CommandPaletteLocalization.localize).joined(separator: " › ")
-        return CommandPaletteEntry(id: id, title: title, searchAliases: title == id ? [] : [id],
+        return CommandPaletteEntry(id: id, title: title, searchAliases: synonyms + (title == id ? [] : [id]),
                                    shortcut: shortcut, isEnabled: isEnabled, perform: perform)
     }
 }

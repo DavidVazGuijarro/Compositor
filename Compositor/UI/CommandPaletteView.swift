@@ -50,14 +50,19 @@ struct CommandPaletteView: View {
     }
 
     private func row(_ entry: CommandPaletteEntry, chosen: Bool) -> some View {
-        HStack(spacing: 6) {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
             // A checkmark where the menu shows one; other rows start at the edge rather than keeping room for it.
             if entry.isOn {
                 Image(systemName: "checkmark").font(.caption.weight(.semibold)).frame(width: 12)
             }
-            Text(entry.title).lineLimit(1)
+            Text(entry.title)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+                .help(entry.title)
             Spacer()
-            if let shortcut = entry.shortcut { Text(shortcut).font(.callout.monospaced()).foregroundStyle(.secondary) }
+            if let shortcut = entry.shortcut {
+                Text(shortcut).font(.callout.monospaced()).foregroundStyle(.secondary).fixedSize()
+            }
         }
         .padding(.horizontal, 10).padding(.vertical, 6)
         .background(chosen ? Color.accentColor.opacity(0.35) : .clear, in: RoundedRectangle(cornerRadius: 6))
@@ -95,11 +100,13 @@ final class CommandPaletteController {
                                                              close: { [weak self] in self?.close() }))
         // The panel keeps the size given below rather than growing to what SwiftUI would like.
         host.sizingOptions = []
-        host.frame = NSRect(x: 0, y: 0, width: 460, height: 290)
+        let width = min(CGFloat(460), window?.frame.width ?? 460)
+        let height: CGFloat = 290
+        host.frame = NSRect(x: 0, y: 0, width: width, height: height)
         panel.contentView = host
-        panel.setContentSize(NSSize(width: 460, height: 290))
+        panel.setContentSize(NSSize(width: width, height: height))
         if let frame = window?.frame {
-            panel.setFrameOrigin(NSPoint(x: frame.midX - 230, y: frame.midY - 145))
+            panel.setFrameOrigin(NSPoint(x: frame.midX - width / 2, y: frame.midY - height / 2))
         } else {
             panel.center()
         }

@@ -32,6 +32,14 @@ struct CommandPaletteTests {
         #expect(CommandPaletteSearch.rank(entries, query: "desenfoque gaussiano").first?.id == blur.id)
     }
 
+    @Test func cloneStampMatchesSpanishEditingSynonyms() {
+        let session = EditorSession()
+        let tools = CommandPaletteEntry.tools(for: session)
+        for query in ["clonar", "tampon", "sello"] {
+            #expect(CommandPaletteSearch.rank(tools, query: query).first?.id == "Tool › Clone Stamp")
+        }
+    }
+
     @Test func rankingPutsTheBestAndEnabledFirst() {
         let entries = [entry("Edit › Paste"), entry("Layer › Flip Layer Horizontal"),
                        entry("Filter › Gaussian Blur…"), entry("Filter › Motion Blur…"),

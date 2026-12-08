@@ -1,12 +1,42 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ layers have nothing to export": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ capas no tienen contenido para exportar"
+          }
+        }
+      }
+    },
+    "%@ of these files already exist in “%@”. Replace them?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de estos archivos ya existen en «%@». ¿Quieres sustituirlos?"
+          }
+        }
+      }
+    },
     "16 bits per channel": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "16 bits por canal"
+          }
+        }
+      }
+    },
+    "A layer with no visible pixels, such as an adjustment layer, isn’t saved as a PNG.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las capas sin píxeles visibles, como las capas de ajuste, se omiten al exportar a PNG."
           }
         }
       }
@@ -191,6 +221,26 @@
         }
       }
     },
+    "An image could not be saved. The previous project has not been replaced.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo guardar una imagen. Se conserva el proyecto anterior."
+          }
+        }
+      }
+    },
+    "An image inside the project is missing or damaged. The current document has not been replaced.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta una imagen del proyecto o está dañada. Se mantiene abierto el documento actual."
+          }
+        }
+      }
+    },
     "Analyze the active layer only, or every visible layer as shown": {
       "localizations": {
         "es": {
@@ -217,6 +267,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ángulo"
+          }
+        }
+      }
+    },
+    "Animation export supports up to %@ frames, %@ megapixels across all exported frames, and 512 MiB of encoded data. Reduce the export size or frame count.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La exportación admite hasta %@ fotogramas, %@ megapíxeles entre todos los fotogramas y 512 MiB de datos codificados. Reduce el tamaño o el número de fotogramas."
           }
         }
       }
@@ -601,12 +661,32 @@
         }
       }
     },
+    "Choose a JPEG, PNG, GIF, HEIC, HEIF, TIFF, WebP, PDF, or Photoshop (PSD) file.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un archivo JPEG, PNG, GIF, HEIC, HEIF, TIFF, WebP, PDF o Photoshop (PSD)."
+          }
+        }
+      }
+    },
     "Choose a custom grid color": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Elige un color personalizado para la cuadrícula"
+          }
+        }
+      }
+    },
+    "Choose a folder for the layers’ PNGs.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una carpeta para los PNG de las capas."
           }
         }
       }
@@ -1071,6 +1151,86 @@
         }
       }
     },
+    "Couldn’t change canvas size": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo cambiar el tamaño del lienzo"
+          }
+        }
+      }
+    },
+    "Couldn’t export": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo exportar"
+          }
+        }
+      }
+    },
+    "Couldn’t export PNG": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo exportar el PNG"
+          }
+        }
+      }
+    },
+    "Couldn’t export layers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron exportar las capas"
+          }
+        }
+      }
+    },
+    "Couldn’t open the project": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo abrir el proyecto"
+          }
+        }
+      }
+    },
+    "Couldn’t resize the image": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo cambiar el tamaño de la imagen"
+          }
+        }
+      }
+    },
+    "Couldn’t save the project": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo guardar el proyecto"
+          }
+        }
+      }
+    },
+    "Couldn’t trim image": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron cortar los bordes de la imagen"
+          }
+        }
+      }
+    },
     "Create canvas": {
       "localizations": {
         "es": {
@@ -1337,6 +1497,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listo"
+          }
+        }
+      }
+    },
+    "Don’t Save": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No guardar"
           }
         }
       }
@@ -1611,6 +1781,36 @@
         }
       }
     },
+    "Export": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar"
+          }
+        }
+      }
+    },
+    "Export %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar en %@"
+          }
+        }
+      }
+    },
+    "Export %@ Layers as PNGs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar %@ capas como PNG"
+          }
+        }
+      }
+    },
     "Export As": {
       "localizations": {
         "es": {
@@ -1627,6 +1827,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exportar como…"
+          }
+        }
+      }
+    },
+    "Export Layer as PNG": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar capa como PNG"
           }
         }
       }
@@ -2721,6 +2931,16 @@
         }
       }
     },
+    "Image export supports canvases up to %@ megapixels and %@ pixels per side.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La exportación admite lienzos de hasta %@ megapíxeles y %@ píxeles por lado."
+          }
+        }
+      }
+    },
     "Import": {
       "localizations": {
         "es": {
@@ -3751,6 +3971,16 @@
         }
       }
     },
+    "Open Project": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir proyecto"
+          }
+        }
+      }
+    },
     "Open Project…": {
       "localizations": {
         "es": {
@@ -3767,6 +3997,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abrir recientes"
+          }
+        }
+      }
+    },
+    "Open one project at a time": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre un proyecto cada vez"
           }
         }
       }
@@ -4431,6 +4671,16 @@
         }
       }
     },
+    "Replace": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sustituir"
+          }
+        }
+      }
+    },
     "Replaces this curve with a straight line or a contrast curve.": {
       "localizations": {
         "es": {
@@ -4647,6 +4897,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guardar como…"
+          }
+        }
+      }
+    },
+    "Save Project": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar proyecto"
+          }
+        }
+      }
+    },
+    "Save Project As": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar proyecto como"
+          }
+        }
+      }
+    },
+    "Save changes to %@?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Guardar los cambios en %@?"
           }
         }
       }
@@ -5311,6 +5591,16 @@
         }
       }
     },
+    "The canvas could not be rendered. Try a smaller canvas.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo renderizar el lienzo. Prueba con un tamaño más pequeño."
+          }
+        }
+      }
+    },
     "The characters to draw with, in any order: each spot gets the one whose ink best matches its tone": {
       "localizations": {
         "es": {
@@ -5341,12 +5631,102 @@
         }
       }
     },
+    "The image could not be encoded.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo codificar la imagen."
+          }
+        }
+      }
+    },
+    "The image could not be read. It may be damaged or unavailable.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo leer la imagen. Puede que esté dañada o que no esté disponible."
+          }
+        }
+      }
+    },
+    "The selected animation timeline is missing or invalid.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La línea de tiempo de la animación seleccionada falta o no es válida."
+          }
+        }
+      }
+    },
     "This Layer": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Esta capa"
+          }
+        }
+      }
+    },
+    "This PDF is password-protected. Save an unlocked copy, then import that.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este PDF está protegido con contraseña. Guarda una copia desbloqueada e importa esa copia."
+          }
+        }
+      }
+    },
+    "This animation has more than %@ frames, which exceeds the current timeline limit.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La animación supera el límite de %@ fotogramas de la línea de tiempo."
+          }
+        }
+      }
+    },
+    "This import exceeds the current %@-megapixel document budget or %@-pixel side limit.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La importación supera el límite de %@ megapíxeles por documento o de %@ píxeles por lado."
+          }
+        }
+      }
+    },
+    "This is not a valid Compositor project, or its metadata is damaged.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El proyecto de Compositor no es válido o sus metadatos están dañados."
+          }
+        }
+      }
+    },
+    "This project exceeds the supported canvas, layer, file-size, or %@-megapixel document limit.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El proyecto supera algún límite de tamaño del lienzo, de las capas o del archivo, o el límite total de %@ megapíxeles."
+          }
+        }
+      }
+    },
+    "This project uses format version %@. This app supports versions 1–%@ and 27.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este proyecto usa la versión %@ del formato. La aplicación admite las versiones 1–%@ y la 27."
           }
         }
       }
@@ -5661,6 +6041,16 @@
         }
       }
     },
+    "WebP images can be up to 16,383 pixels on a side. Export a smaller size.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las imágenes WebP admiten hasta 16.383 píxeles por lado. Reduce el tamaño de exportación."
+          }
+        }
+      }
+    },
     "Where the light comes from, behind the subject: 0° from the right, 90° from above": {
       "localizations": {
         "es": {
@@ -5771,6 +6161,16 @@
         }
       }
     },
+    "Your changes will be lost if you don’t save them.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si cierras sin guardar, se perderán los cambios."
+          }
+        }
+      }
+    },
     "Zoom In": {
       "localizations": {
         "es": {
@@ -5847,6 +6247,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "sRGB · Transparente"
+          }
+        }
+      }
+    },
+    "“%@” already exists. Replace it?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» ya existe. ¿Quieres sustituirlo?"
+          }
+        }
+      }
+    },
+    "“%@” has nothing to export": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» no tiene contenido para exportar"
           }
         }
       }
