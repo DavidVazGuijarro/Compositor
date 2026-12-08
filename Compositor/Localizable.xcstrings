@@ -21,12 +21,32 @@
         }
       }
     },
+    "Actual pixels (⌘1)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Píxeles reales (⌘1)"
+          }
+        }
+      }
+    },
     "Add Compositor to your AI app": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Añade Compositor a tu aplicación de IA"
+          }
+        }
+      }
+    },
+    "Add Light": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir luz"
           }
         }
       }
@@ -41,12 +61,52 @@
         }
       }
     },
+    "Add Noise": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir ruido"
+          }
+        }
+      }
+    },
+    "Add layer effect": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir efecto de capa"
+          }
+        }
+      }
+    },
     "Align": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Alinear"
+          }
+        }
+      }
+    },
+    "Align ": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alinear "
+          }
+        }
+      }
+    },
+    "Aligned": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alineado"
           }
         }
       }
@@ -61,12 +121,52 @@
         }
       }
     },
+    "All Layers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las capas"
+          }
+        }
+      }
+    },
     "Allow MCP control": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Permitir control mediante MCP"
+          }
+        }
+      }
+    },
+    "Amount": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cantidad"
+          }
+        }
+      }
+    },
+    "Analyze the active layer only, or every visible layer as shown": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analiza solo la capa activa o todas las capas visibles tal como se muestran"
+          }
+        }
+      }
+    },
+    "Anchor": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anclaje"
           }
         }
       }
@@ -81,12 +181,32 @@
         }
       }
     },
+    "Anti-alias": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suavizado de bordes"
+          }
+        }
+      }
+    },
     "Appearance": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Apariencia"
+          }
+        }
+      }
+    },
+    "Applies generic profile strength when camera metadata is not available.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplica una intensidad de corrección genérica cuando faltan los metadatos de la cámara."
           }
         }
       }
@@ -101,12 +221,82 @@
         }
       }
     },
+    "Apply Crop": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicar recorte"
+          }
+        }
+      }
+    },
+    "Apply outside this range instead": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicar fuera de este rango"
+          }
+        }
+      }
+    },
+    "Auto": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automático"
+          }
+        }
+      }
+    },
+    "Auto Select": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selección automática"
+          }
+        }
+      }
+    },
+    "Auto balances the average color. Custom follows Temperature and Tint.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automático equilibra el color medio. Personalizado usa los valores de Temperatura y Matiz."
+          }
+        }
+      }
+    },
     "Background": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Fondo"
+          }
+        }
+      }
+    },
+    "Based On": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basado en"
+          }
+        }
+      }
+    },
+    "Basic is quick; Advanced refines the mask against the layer's own detail, for hair and fur": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Básico es rápido. Avanzado afina la máscara según el detalle de la capa para conservar pelo y pelaje."
           }
         }
       }
@@ -121,12 +311,162 @@
         }
       }
     },
+    "Black & White": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blanco y negro"
+          }
+        }
+      }
+    },
+    "Black · Hide": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Negro · Ocultar"
+          }
+        }
+      }
+    },
+    "Blend": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fusionar"
+          }
+        }
+      }
+    },
+    "Blend the chosen color into the edges while keeping the center unchanged": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mezcla el color elegido en los bordes y conserva el centro"
+          }
+        }
+      }
+    },
+    "Bloom / Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resplandor"
+          }
+        }
+      }
+    },
+    "Blue Primary": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primario azul"
+          }
+        }
+      }
+    },
+    "Blur only the colors, keeping the layer's outline and transparency as they are": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desenfoca los colores y conserva el contorno y la transparencia de la capa"
+          }
+        }
+      }
+    },
+    "Both Ways": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En ambos sentidos"
+          }
+        }
+      }
+    },
+    "Bottom": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abajo"
+          }
+        }
+      }
+    },
+    "Break the lines into beads where the picture is darker than this, blending into solid lines where it's brighter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convierte las líneas en puntos en las zonas más oscuras y las funde en líneas continuas en las más claras"
+          }
+        }
+      }
+    },
+    "Brush": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pincel"
+          }
+        }
+      }
+    },
+    "Brush (B) · Eraser (E)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pincel (B) · Borrador (E)"
+          }
+        }
+      }
+    },
+    "CMYK writes a printer's inks through the profile in View › CMYK › Profile": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CMYK usa las tintas de impresión según el perfil de Visualización › CMYK › Perfil"
+          }
+        }
+      }
+    },
+    "Camera Raw Filter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtro Camera Raw"
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Canvas Size": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño del lienzo"
           }
         }
       }
@@ -141,12 +481,52 @@
         }
       }
     },
+    "Canvas extension": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ampliación del lienzo"
+          }
+        }
+      }
+    },
+    "Cap": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extremo"
+          }
+        }
+      }
+    },
     "Changes": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Cambios"
+          }
+        }
+      }
+    },
+    "Channel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canal"
+          }
+        }
+      }
+    },
+    "Characters": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caracteres"
           }
         }
       }
@@ -167,6 +547,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar actualizaciones automáticamente"
+          }
+        }
+      }
+    },
+    "Choose a custom grid color": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un color personalizado para la cuadrícula"
+          }
+        }
+      }
+    },
+    "Choose the light's color": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige el color de la luz"
+          }
+        }
+      }
+    },
+    "Choose the vignette color": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige el color de la viñeta"
+          }
+        }
+      }
+    },
+    "Choose this light's color": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige el color de esta luz"
+          }
+        }
+      }
+    },
+    "Chooses how strongly the calibration sliders below are applied. Version 6 is the current default.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controla la intensidad de los ajustes de calibración de abajo. La versión 6 es la predeterminada."
           }
         }
       }
@@ -211,6 +641,136 @@
         }
       }
     },
+    "Clear the haze that leaves background showing through thin areas": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina el velo que deja ver el fondo en las zonas finas"
+          }
+        }
+      }
+    },
+    "Click a pixel that should be neutral.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en un píxel que deba ser neutro."
+          }
+        }
+      }
+    },
+    "Click a purple or green fringe to set its hue range.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en un halo morado o verde para fijar su rango de tono."
+          }
+        }
+      }
+    },
+    "Click a shortcut, then press its new key combination, or ⊗ to remove it. Changes apply when you save.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en un atajo y pulsa su nueva combinación de teclas, o pulsa ⊗ para eliminarlo. Los cambios se aplican al guardar."
+          }
+        }
+      }
+    },
+    "Click and drag two points on canvas": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic y arrastra dos puntos en el lienzo"
+          }
+        }
+      }
+    },
+    "Click or drag on the canvas to move the center": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic o arrastra en el lienzo para mover el centro"
+          }
+        }
+      }
+    },
+    "Click or drag on the canvas to move the light": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic o arrastra en el lienzo para mover la luz"
+          }
+        }
+      }
+    },
+    "Click the canvas to sample": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en el lienzo para tomar una muestra"
+          }
+        }
+      }
+    },
+    "Click the fringe on the layer. Click the eyedropper again to stop.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en el halo de la capa. Vuelve a pulsar el cuentagotas para salir."
+          }
+        }
+      }
+    },
+    "Click the original layer. Click the eyedropper again to stop.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en la capa original. Vuelve a pulsar el cuentagotas para salir."
+          }
+        }
+      }
+    },
+    "Click the picture to save a color. Up to eight colors.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en la imagen para guardar un color. Puedes guardar hasta ocho."
+          }
+        }
+      }
+    },
+    "Click to add a point. Drag to adjust.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic para añadir un punto y arrástralo para ajustarlo."
+          }
+        }
+      }
+    },
+    "Clone Stamp (S) · Option-click sets the source": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampón de clonar (S) · Opción + clic fija el origen"
+          }
+        }
+      }
+    },
     "Close Project": {
       "localizations": {
         "es": {
@@ -221,12 +781,92 @@
         }
       }
     },
+    "Close the filter and add the depth the haze goes by as a new layer: white is near, black is far": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cierra el filtro y añade como capa el mapa de profundidad de la neblina. Blanco indica cercanía y negro, distancia."
+          }
+        }
+      }
+    },
+    "Color Balance": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Equilibrio de color"
+          }
+        }
+      }
+    },
+    "Color Overlay": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Superposición de color"
+          }
+        }
+      }
+    },
     "Color Range…": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Gama de colores…"
+          }
+        }
+      }
+    },
+    "Color for the added canvas": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color de la ampliación del lienzo"
+          }
+        }
+      }
+    },
+    "Color that fills transparent areas": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color de relleno de las zonas transparentes"
+          }
+        }
+      }
+    },
+    "Color the result while keeping its tones, for a sepia or a cyanotype": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplica color conservando los tonos para crear un sepia o un cianotipo"
+          }
+        }
+      }
+    },
+    "Colorize": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colorear"
+          }
+        }
+      }
+    },
+    "Colors": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colores"
           }
         }
       }
@@ -251,12 +891,52 @@
         }
       }
     },
+    "Constrain Crop": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restringir recorte"
+          }
+        }
+      }
+    },
+    "Content-Aware Fill": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rellenar según el contenido"
+          }
+        }
+      }
+    },
     "Content-Aware Fill…": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Rellenar según el contenido…"
+          }
+        }
+      }
+    },
+    "Contextual keys & mouse gestures": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teclas contextuales y gestos del ratón"
+          }
+        }
+      }
+    },
+    "Contiguous": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contiguo"
           }
         }
       }
@@ -291,6 +971,16 @@
         }
       }
     },
+    "Copies to one side of the picture, or out to both": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coloca las copias a un lado de la imagen o a ambos"
+          }
+        }
+      }
+    },
     "Copy": {
       "localizations": {
         "es": {
@@ -311,12 +1001,62 @@
         }
       }
     },
+    "Copy from the active layer only, or from every visible layer as shown": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia de la capa activa o de todas las capas visibles tal como se muestran"
+          }
+        }
+      }
+    },
     "Create canvas": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Crear lienzo"
+          }
+        }
+      }
+    },
+    "Crop": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recortar"
+          }
+        }
+      }
+    },
+    "Crop (C)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recortar (C)"
+          }
+        }
+      }
+    },
+    "Crops empty edges after the transform and fits the result back into the frame.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorta los bordes vacíos tras transformar y encaja el resultado en el marco."
+          }
+        }
+      }
+    },
+    "Curves": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curvas"
           }
         }
       }
@@ -341,12 +1081,72 @@
         }
       }
     },
+    "Custom ratio": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proporción personalizada"
+          }
+        }
+      }
+    },
+    "Custom…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalizado…"
+          }
+        }
+      }
+    },
     "Cut": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Cortar"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oscuro"
+          }
+        }
+      }
+    },
+    "Darker or lighter before the lines are drawn": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aclara u oscurece la imagen antes de dibujar las líneas"
+          }
+        }
+      }
+    },
+    "Defringe": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar halos"
+          }
+        }
+      }
+    },
+    "Delete Frame": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar fotograma"
           }
         }
       }
@@ -381,6 +1181,36 @@
         }
       }
     },
+    "Diffusion is soft and wide, Bloom is tighter, and Halation is a red fringe.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Difusión es suave y amplia. Resplandor es más concentrado y Halación añade un halo rojo."
+          }
+        }
+      }
+    },
+    "Dims the picture outside this color's range. It is not kept when you press OK.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atenúa la imagen fuera del rango de este color. La atenuación desaparece al pulsar Aceptar."
+          }
+        }
+      }
+    },
+    "Direction": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dirección"
+          }
+        }
+      }
+    },
     "Disconnect": {
       "localizations": {
         "es": {
@@ -411,6 +1241,26 @@
         }
       }
     },
+    "Distribution": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribución"
+          }
+        }
+      }
+    },
+    "Dither": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tramado"
+          }
+        }
+      }
+    },
     "Document Bounds": {
       "localizations": {
         "es": {
@@ -431,6 +1281,136 @@
         }
       }
     },
+    "Drag a color in the picture. Nearby color families move together.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrastra un color de la imagen. Las familias de colores cercanas se desplazan juntas."
+          }
+        }
+      }
+    },
+    "Drag inside the wheel. Angle sets hue, distance sets saturation.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrastra dentro de la rueda. El ángulo fija el tono y la distancia, la saturación."
+          }
+        }
+      }
+    },
+    "Drag on the layer to place a guide. Draw at least two lines.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrastra sobre la capa para colocar una guía. Dibuja al menos dos líneas."
+          }
+        }
+      }
+    },
+    "Drag to resize the panel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrastra para cambiar el tamaño del panel"
+          }
+        }
+      }
+    },
+    "Drag to set hue and saturation. Double-click to reset this wheel.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrastra para ajustar el tono y la saturación. Haz doble clic para restablecer la rueda."
+          }
+        }
+      }
+    },
+    "Draw Guides": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibujar guías"
+          }
+        }
+      }
+    },
+    "Draw each chunky pixel as a solid square, or as a round dot like a dot-matrix screen": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibuja cada píxel ampliado como un cuadrado sólido o un punto redondo, como en una pantalla de matriz de puntos"
+          }
+        }
+      }
+    },
+    "Draw no line where the picture is darker than this, leaving the screen dark": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja la pantalla oscura donde la imagen esté por debajo de este nivel de brillo"
+          }
+        }
+      }
+    },
+    "Draw the marks for the light tones on the dark color, like a glowing screen": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibuja los tonos claros sobre el color oscuro, como en una pantalla luminosa"
+          }
+        }
+      }
+    },
+    "Draw two or more lines on the preview that should be level or vertical.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibuja en la vista previa al menos dos líneas que deban quedar horizontales o verticales."
+          }
+        }
+      }
+    },
+    "Drop Shadow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sombra paralela"
+          }
+        }
+      }
+    },
+    "Drop to open in a new canvas": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suelta para abrir en un lienzo nuevo"
+          }
+        }
+      }
+    },
+    "Duplicate Frame": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicar fotograma"
+          }
+        }
+      }
+    },
     "Duplicate Layer": {
       "localizations": {
         "es": {
@@ -441,12 +1421,92 @@
         }
       }
     },
+    "Edge": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borde"
+          }
+        }
+      }
+    },
     "Edit Adjustment…": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Editar ajuste…"
+          }
+        }
+      }
+    },
+    "Edit Text": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar texto"
+          }
+        }
+      }
+    },
+    "Effect": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efecto"
+          }
+        }
+      }
+    },
+    "Empty selection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selección vacía"
+          }
+        }
+      }
+    },
+    "Enable Lens Profile Corrections": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar correcciones del perfil de lente"
+          }
+        }
+      }
+    },
+    "Enabled masks apply here, as on the canvas. Drag or scroll to move around; double-click switches between Fit and 100%.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las máscaras activas se aplican aquí como en el lienzo. Arrastra o desplázate para moverte. Haz doble clic para alternar entre Encajar y 100 %."
+          }
+        }
+      }
+    },
+    "End of the hue range, in degrees.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin del rango de tono, en grados."
+          }
+        }
+      }
+    },
+    "Enter a positive ratio within the document size limits.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce una proporción positiva dentro de los límites de tamaño del documento."
           }
         }
       }
@@ -501,12 +1561,82 @@
         }
       }
     },
+    "Exposure": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exposición"
+          }
+        }
+      }
+    },
+    "Extension color": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color de ampliación"
+          }
+        }
+      }
+    },
+    "Extract Depth": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extraer profundidad"
+          }
+        }
+      }
+    },
+    "Eyedropper": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuentagotas"
+          }
+        }
+      }
+    },
+    "Eyedropper (I)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuentagotas (I)"
+          }
+        }
+      }
+    },
     "Feather…": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Desvanecer…"
+          }
+        }
+      }
+    },
+    "Fill": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relleno"
+          }
+        }
+      }
+    },
+    "Fill the selection using surrounding pixels from this layer.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rellena la selección con píxeles cercanos de esta capa."
           }
         }
       }
@@ -541,6 +1671,16 @@
         }
       }
     },
+    "Finding the subject…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando el sujeto…"
+          }
+        }
+      }
+    },
     "Fit": {
       "localizations": {
         "es": {
@@ -557,6 +1697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Encajar el lienzo"
+          }
+        }
+      }
+    },
+    "Fit canvas in window (⌘0)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encajar lienzo en la ventana (⌘0)"
           }
         }
       }
@@ -581,6 +1731,16 @@
         }
       }
     },
+    "Flip Horizontal": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voltear horizontalmente"
+          }
+        }
+      }
+    },
     "Flip Layer Horizontal": {
       "localizations": {
         "es": {
@@ -597,6 +1757,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voltear capa verticalmente"
+          }
+        }
+      }
+    },
+    "Flip Vertical": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voltear verticalmente"
+          }
+        }
+      }
+    },
+    "Font face, including bold and italic variants": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variante de la fuente, como negrita o cursiva"
           }
         }
       }
@@ -641,6 +1821,26 @@
         }
       }
     },
+    "Fuzziness": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tolerancia de color"
+          }
+        }
+      }
+    },
+    "GIF keeps fully transparent or opaque pixels; soft edges use a 50% threshold.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El GIF conserva píxeles totalmente transparentes u opacos. Los bordes suaves usan un umbral del 50 %."
+          }
+        }
+      }
+    },
     "Gamut Warning": {
       "localizations": {
         "es": {
@@ -651,12 +1851,122 @@
         }
       }
     },
+    "Gaussian": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaussiano"
+          }
+        }
+      }
+    },
+    "Gaussian Blur": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desenfoque gaussiano"
+          }
+        }
+      }
+    },
     "General": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "General"
+          }
+        }
+      }
+    },
+    "Getting depth…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculando profundidad…"
+          }
+        }
+      }
+    },
+    "Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resplandor"
+          }
+        }
+      }
+    },
+    "Grab Frame": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturar fotograma"
+          }
+        }
+      }
+    },
+    "Gradient": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Degradado"
+          }
+        }
+      }
+    },
+    "Gradient (G)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Degradado (G)"
+          }
+        }
+      }
+    },
+    "Gradient Map": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapa de degradado"
+          }
+        }
+      }
+    },
+    "Grading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gradación"
+          }
+        }
+      }
+    },
+    "Grain": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grano"
+          }
+        }
+      }
+    },
+    "Green Primary": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primario verde"
           }
         }
       }
@@ -681,6 +1991,16 @@
         }
       }
     },
+    "Gridline every": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Línea de cuadrícula cada"
+          }
+        }
+      }
+    },
     "Group Selected Layers": {
       "localizations": {
         "es": {
@@ -691,12 +2011,42 @@
         }
       }
     },
+    "Group selected layers (⌘G)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrupar capas seleccionadas (⌘G)"
+          }
+        }
+      }
+    },
     "Guides": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Guías"
+          }
+        }
+      }
+    },
+    "HSL lists every color. Color edits one family. Point Color adjusts a color you pick.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HSL muestra todos los colores. Color edita una familia. Color puntual ajusta el color que elijas."
+          }
+        }
+      }
+    },
+    "Hand (H)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mano (H)"
           }
         }
       }
@@ -717,6 +2067,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Altura"
+          }
+        }
+      }
+    },
+    "Height in pixels; the width follows, keeping the proportions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altura en píxeles. La anchura se ajusta para conservar la proporción."
+          }
+        }
+      }
+    },
+    "Hex": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hexadecimal"
           }
         }
       }
@@ -751,6 +2121,466 @@
         }
       }
     },
+    "Hide the background behind a layer mask, keeping the foreground subjects. The pixels stay, so the background can be painted back at any time.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oculta el fondo con una máscara de capa y conserva los sujetos del primer plano. Puedes volver a mostrar el fondo pintando sobre la máscara."
+          }
+        }
+      }
+    },
+    "High": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alto"
+          }
+        }
+      }
+    },
+    "Highlight Priority protects bright edges. Color Priority also reduces color. Paint Overlay covers the edges evenly.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prioridad de iluminaciones protege los bordes claros. Prioridad de color también reduce el color. Superposición de pintura cubre los bordes uniformemente."
+          }
+        }
+      }
+    },
+    "Highlight Recovery": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar iluminaciones"
+          }
+        }
+      }
+    },
+    "Highlights": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iluminaciones"
+          }
+        }
+      }
+    },
+    "Histogram": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Histograma"
+          }
+        }
+      }
+    },
+    "Hold Shift to add or Option to subtract for one outline": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén Mayús para sumar u Opción para restar al dibujar un contorno"
+          }
+        }
+      }
+    },
+    "How big the light is": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño de la luz"
+          }
+        }
+      }
+    },
+    "How bright a light has to be to flare; near 100, only the biggest, brightest spots": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brillo mínimo para producir un destello. Cerca de 100 solo destacan los puntos más grandes y luminosos."
+          }
+        }
+      }
+    },
+    "How bright a light has to be to sparkle; near 100, only the biggest, brightest spots": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brillo mínimo para producir una estrella. Cerca de 100 solo destacan los puntos más grandes y luminosos."
+          }
+        }
+      }
+    },
+    "How bright the beams are": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brillo de los haces"
+          }
+        }
+      }
+    },
+    "How bright the lines are where the picture is black, so they show even over black": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brillo de las líneas en las zonas negras, para que se vean incluso sobre negro"
+          }
+        }
+      }
+    },
+    "How brightly lights open into discs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brillo de las luces al convertirse en discos"
+          }
+        }
+      }
+    },
+    "How far a color may be from the picked ones and still be selected": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánto puede diferir un color de las muestras y seguir seleccionado"
+          }
+        }
+      }
+    },
+    "How far apart the copies are": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Separación entre las copias"
+          }
+        }
+      }
+    },
+    "How far apart the screen's lines are": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Separación entre las líneas de la pantalla"
+          }
+        }
+      }
+    },
+    "How far each color channel (0–255) can differ from the clicked color and still be selected": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánto puede diferir cada canal (0–255) del color pulsado y seguir seleccionado"
+          }
+        }
+      }
+    },
+    "How far from the light the beams reach": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcance de los haces desde la fuente de luz"
+          }
+        }
+      }
+    },
+    "How far into the scene the haze begins: low reaches up to the camera, high leaves all but the farthest parts clear": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distancia a la que comienza la neblina. Un valor bajo la acerca a la cámara y uno alto la limita al fondo."
+          }
+        }
+      }
+    },
+    "How far out of focus: the size of each disc": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grado de desenfoque, expresado como tamaño de cada disco"
+          }
+        }
+      }
+    },
+    "How far the blur softens, in pixels": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcance del desenfoque, en píxeles"
+          }
+        }
+      }
+    },
+    "How far the brightness is smoothed before it displaces the lines, from sharp ridges to rounded hills": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánto se suaviza el brillo antes de desplazar las líneas, desde crestas marcadas hasta formas redondeadas"
+          }
+        }
+      }
+    },
+    "How far the colors spread apart, red one way and blue the other": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Separación de los colores, con el rojo hacia un lado y el azul hacia el otro"
+          }
+        }
+      }
+    },
+    "How far the lens's coatings turn each streak blue along its length; none keeps the light's own color": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánto azulea cada estela por el revestimiento de la lente. A cero conserva el color de la luz."
+          }
+        }
+      }
+    },
+    "How far the light spreads": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcance de la luz"
+          }
+        }
+      }
+    },
+    "How far the light wraps around the subject's edges": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánto envuelve la luz los bordes del sujeto"
+          }
+        }
+      }
+    },
+    "How far the spikes reach": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcance de las puntas"
+          }
+        }
+      }
+    },
+    "How far the streaks reach across the picture": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcance de las estelas en la imagen"
+          }
+        }
+      }
+    },
+    "How fine the detail it sharpens: small for crisp texture, larger for a punchier look": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño del detalle enfocado. Un valor bajo realza la textura fina y uno alto da más presencia."
+          }
+        }
+      }
+    },
+    "How long each frame shows": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duración de cada fotograma"
+          }
+        }
+      }
+    },
+    "How many pixels to expand, contract or feather the selection by": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cantidad de píxeles para expandir, contraer o desvanecer la selección"
+          }
+        }
+      }
+    },
+    "How many spikes each light has, as the lens's aperture blades make them": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cantidad de puntas de cada luz, como las que producen las láminas del diafragma"
+          }
+        }
+      }
+    },
+    "How many times the picture echoes, each fainter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cantidad de ecos de la imagen, cada vez más tenues"
+          }
+        }
+      }
+    },
+    "How much colored speckle is smoothed into the colors around it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánto se mezclan las motas de color con los colores vecinos"
+          }
+        }
+      }
+    },
+    "How much fine texture and edges are kept while the grain is smoothed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánta textura fina y cuántos bordes se conservan al reducir el grano"
+          }
+        }
+      }
+    },
+    "How much grain is smoothed from the picture's brightness": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánto grano se reduce en la luminosidad de la imagen"
+          }
+        }
+      }
+    },
+    "How much light scatters: a soft halo around bright areas, and gently lifted shadows": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispersión de la luz, que crea un halo suave alrededor de las zonas claras y levanta ligeramente las sombras"
+          }
+        }
+      }
+    },
+    "How much of each pixel's error spreads to its neighbors. Less gives flatter areas": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánto se propaga el error de cada píxel a sus vecinos. Un valor menor genera zonas más uniformes."
+          }
+        }
+      }
+    },
+    "How much of the gap a bright line fills; dimmer parts draw it thinner": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parte del espacio que ocupa cada línea brillante. Las zonas más oscuras se dibujan con líneas más finas."
+          }
+        }
+      }
+    },
+    "How much the beams break up into separate shafts": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánto se dividen los haces en rayos separados"
+          }
+        }
+      }
+    },
+    "How strongly edges and fine detail are brought out": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intensidad con la que se realzan los bordes y los detalles finos"
+          }
+        }
+      }
+    },
+    "How the light ends on the inside: low feathers it off softly from the edge, high holds it bright and ends it crisply": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caída de la luz hacia el interior. Un valor bajo la desvanece desde el borde y uno alto mantiene el brillo hasta un corte nítido."
+          }
+        }
+      }
+    },
+    "How thick the air is: haze lit by the light, thinner in front of the subject": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Densidad de la neblina iluminada, más tenue delante del sujeto"
+          }
+        }
+      }
+    },
+    "Hue and saturation of this wheel.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tono y saturación de esta rueda."
+          }
+        }
+      }
+    },
+    "Hue shifts the color, Saturation its strength, and Luminance its brightness.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tono cambia el color, Saturación su intensidad y Luminancia su brillo."
+          }
+        }
+      }
+    },
+    "Hue/Saturation": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tono/Saturación"
+          }
+        }
+      }
+    },
     "Hue/Saturation…": {
       "localizations": {
         "es": {
@@ -767,6 +2597,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Imagen"
+          }
+        }
+      }
+    },
+    "Image Size": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño de imagen"
           }
         }
       }
@@ -791,12 +2631,82 @@
         }
       }
     },
+    "Import, then open the Camera Raw Filter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar y abrir el filtro Camera Raw"
+          }
+        }
+      }
+    },
+    "Importing images…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importando imágenes…"
+          }
+        }
+      }
+    },
+    "Importing…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importando…"
+          }
+        }
+      }
+    },
     "Import…": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Importar…"
+          }
+        }
+      }
+    },
+    "Inner Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resplandor interior"
+          }
+        }
+      }
+    },
+    "Inner Shadow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sombra interior"
+          }
+        }
+      }
+    },
+    "Input and output of the selected curve point.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrada y salida del punto seleccionado de la curva."
+          }
+        }
+      }
+    },
+    "Inside": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dentro"
           }
         }
       }
@@ -831,6 +2741,46 @@
         }
       }
     },
+    "Keep Subject Clear": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantener el sujeto despejado"
+          }
+        }
+      }
+    },
+    "Keep the 16-bit layers' full precision, in a file about twice the size": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conserva toda la precisión de las capas de 16 bits en un archivo aproximadamente el doble de grande"
+          }
+        }
+      }
+    },
+    "Keep the source moving with the brush between strokes; off starts every stroke at the source point": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplaza el origen con el pincel entre trazos. Al desactivarlo, cada trazo empieza en el punto de origen."
+          }
+        }
+      }
+    },
+    "Keep the subject clear of the haze; off, it's hazed by its own distance, so a figure far off is misted": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantiene al sujeto fuera de la neblina. Al desactivarlo, la neblina lo cubre según su distancia."
+          }
+        }
+      }
+    },
     "Keep transparent areas": {
       "localizations": {
         "es": {
@@ -841,12 +2791,52 @@
         }
       }
     },
+    "Keeps this point fixed. Artwork is not scaled; cropped content remains outside the canvas.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantiene fijo este punto y conserva la escala. El contenido recortado queda fuera del lienzo."
+          }
+        }
+      }
+    },
     "Keyboard Shortcuts": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Atajos de teclado"
+          }
+        }
+      }
+    },
+    "Lasso (L)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lazo (L)"
+          }
+        }
+      }
+    },
+    "Last Filter": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último filtro"
+          }
+        }
+      }
+    },
+    "Last Filter: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último filtro: %@"
           }
         }
       }
@@ -901,12 +2891,222 @@
         }
       }
     },
+    "Leading": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interlineado"
+          }
+        }
+      }
+    },
+    "Left": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izquierda"
+          }
+        }
+      }
+    },
+    "Lens Correction": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrección de lente"
+          }
+        }
+      }
+    },
+    "Lens Effects": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efectos de lente"
+          }
+        }
+      }
+    },
+    "Let the lights glow in the air around the subject, blending them into the background": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja que las luces brillen en el aire alrededor del sujeto y se fundan con el fondo"
+          }
+        }
+      }
+    },
+    "Levels": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveles"
+          }
+        }
+      }
+    },
     "Levels…": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Niveles…"
+          }
+        }
+      }
+    },
+    "Lift the lines where the picture is bright, or lower them when negative, so they swell into its shapes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eleva las líneas en las zonas claras. Un valor negativo las baja para que sigan las formas de la imagen."
+          }
+        }
+      }
+    },
+    "Light": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luz"
+          }
+        }
+      }
+    },
+    "Light blooming around the lines, like a CRT's phosphors": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resplandor alrededor de las líneas, como el fósforo de una pantalla CRT"
+          }
+        }
+      }
+    },
+    "Light gathered at each disc's rim, as some lenses draw it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luz concentrada en el borde de cada disco, como en algunas lentes"
+          }
+        }
+      }
+    },
+    "Light on Dark": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claro sobre oscuro"
+          }
+        }
+      }
+    },
+    "Light the subject from another side as well": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilumina también al sujeto desde otro lado"
+          }
+        }
+      }
+    },
+    "Limited to the selection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limitado a la selección"
+          }
+        }
+      }
+    },
+    "Line height, baseline to baseline. Empty or 0 is Auto: 120% of the font size.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altura de línea medida entre líneas base. Si está vacío o vale 0, se usa el 120 % del tamaño de letra."
+          }
+        }
+      }
+    },
+    "Line layers up with each other, the selection, or the canvas when one is selected": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alinea las capas entre sí, con la selección o con el lienzo si se ha elegido"
+          }
+        }
+      }
+    },
+    "Linear": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lineal"
+          }
+        }
+      }
+    },
+    "Linear blurs along the line; Radial keeps the start sharp and blurs outwards": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lineal desenfoca a lo largo de la línea. Radial mantiene nítido el origen y desenfoca hacia fuera."
+          }
+        }
+      }
+    },
+    "Linear histogram with automatic vertical scaling. Tall spikes may extend beyond the graph; all tones from 0 to 255 remain included.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Histograma lineal con escala vertical automática. Los picos pueden sobresalir del gráfico, que incluye todos los tonos del 0 al 255."
+          }
+        }
+      }
+    },
+    "Linear runs along the line; Radial spreads out from the start point": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lineal sigue la línea. Radial se extiende desde el punto de inicio."
+          }
+        }
+      }
+    },
+    "Linear splits along one direction; Radial splits outwards from a center, sharp there": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lineal separa en una dirección. Radial separa desde un centro que permanece nítido."
+          }
+        }
+      }
+    },
+    "Liquify pushes pixels · Blur softens · Smudge drags color along": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licuar desplaza píxeles · Desenfocar suaviza · Dedo arrastra el color"
           }
         }
       }
@@ -921,12 +3121,52 @@
         }
       }
     },
+    "Loading histogram…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando histograma…"
+          }
+        }
+      }
+    },
     "Lock Guides": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Bloquear guías"
+          }
+        }
+      }
+    },
+    "Lock aspect ratio": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquear proporción"
+          }
+        }
+      }
+    },
+    "Lock aspect ratio. Hold Shift while dragging a handle to turn it the other way.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquea la proporción. Mantén Mayús al arrastrar un tirador para invertir el ajuste."
+          }
+        }
+      }
+    },
+    "Lock original aspect ratio": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquear proporción original"
           }
         }
       }
@@ -941,6 +3181,66 @@
         }
       }
     },
+    "Low": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bajo"
+          }
+        }
+      }
+    },
+    "Magic (W) · Tab switches Wand and Object": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selección mágica (W) · Tab alterna entre Varita y Objeto"
+          }
+        }
+      }
+    },
+    "Make each dithered pixel this many pixels across, for a chunky old-screen look": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da este tamaño en píxeles a cada punto de tramado para imitar una pantalla antigua"
+          }
+        }
+      }
+    },
+    "Make the lines waver sideways down the screen, like a CRT losing sync": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ondula las líneas en horizontal, como una pantalla CRT que pierde la sincronización"
+          }
+        }
+      }
+    },
+    "Marquee (M)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marco de selección (M)"
+          }
+        }
+      }
+    },
+    "Mask": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máscara"
+          }
+        }
+      }
+    },
     "Mask's Black Areas": {
       "localizations": {
         "es": {
@@ -951,12 +3251,82 @@
         }
       }
     },
+    "Match the clicked pixel, or the average of the pixels around it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa el píxel pulsado o el promedio de los píxeles de alrededor"
+          }
+        }
+      }
+    },
+    "Medium Contrast": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraste medio"
+          }
+        }
+      }
+    },
+    "Midtones": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonos medios"
+          }
+        }
+      }
+    },
+    "Monochromatic": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monocromático"
+          }
+        }
+      }
+    },
     "More formats": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Más formatos"
+          }
+        }
+      }
+    },
+    "More ink (darker) or less before dithering": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumenta o reduce la cantidad de tinta antes de tramar. Más tinta oscurece el resultado."
+          }
+        }
+      }
+    },
+    "Motion Blur": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desenfoque de movimiento"
+          }
+        }
+      }
+    },
+    "Move / Transform (V)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover / Transformar (V)"
           }
         }
       }
@@ -991,12 +3361,32 @@
         }
       }
     },
+    "Move the red and blue apart, for colored fringes on the lines": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Separa el rojo y el azul para crear halos de color en las líneas"
+          }
+        }
+      }
+    },
     "Navigator (300% and above)": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Navegador (a partir del 300 %)"
+          }
+        }
+      }
+    },
+    "New": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo"
           }
         }
       }
@@ -1051,12 +3441,32 @@
         }
       }
     },
+    "New blank layer (⇧⌘N)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueva capa vacía (⇧⌘N)"
+          }
+        }
+      }
+    },
     "New canvas": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Nuevo lienzo"
+          }
+        }
+      }
+    },
+    "New canvas (⌘N)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo lienzo (⌘N)"
           }
         }
       }
@@ -1081,6 +3491,56 @@
         }
       }
     },
+    "No commands match": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay comandos coincidentes"
+          }
+        }
+      }
+    },
+    "No lens metadata on this layer. Profile sliders set generic correction strength.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta capa carece de metadatos de lente. Los controles del perfil ajustan la intensidad de la corrección genérica."
+          }
+        }
+      }
+    },
+    "Noise Reduction": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reducción de ruido"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceptar"
+          }
+        }
+      }
+    },
+    "Off leaves the picture as it is. Guided straightens from lines you draw on the picture.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivado conserva la imagen. Guiado endereza según las líneas que dibujes sobre ella."
+          }
+        }
+      }
+    },
     "Once": {
       "localizations": {
         "es": {
@@ -1091,12 +3551,42 @@
         }
       }
     },
+    "One Way": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En un sentido"
+          }
+        }
+      }
+    },
+    "Only print dimensions and resolution change. Pixels stay unchanged.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambia solo el tamaño de impresión y la resolución. Se conservan los píxeles."
+          }
+        }
+      }
+    },
     "Opacity": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Opacidad"
+          }
+        }
+      }
+    },
+    "Opacity percent": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porcentaje de opacidad"
           }
         }
       }
@@ -1131,12 +3621,82 @@
         }
       }
     },
+    "Option temporarily selects the eyedropper in painting tools. Shift constrains shapes/movement or adds to a selection; Option subtracts from selections or draws from center. Command-drag moves selected pixels; Command-Option-drag copies them. Option-drag duplicates layers/folders/effects; Option-click at a layer boundary toggles clipping. Command-click a thumbnail loads its selection. Control bypasses snapping. Right-drag adjusts brush size. Modifier-and-mouse gestures are fixed.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opción activa temporalmente el cuentagotas al pintar. Mayús restringe formas y movimientos o suma a una selección. Opción resta de la selección o dibuja desde el centro. Arrastra con Comando para mover píxeles seleccionados o con Comando y Opción para copiarlos. Arrastra con Opción para duplicar capas, carpetas o efectos. Haz clic con Opción entre capas para alternar la máscara de recorte, o con Comando en una miniatura para cargar su selección. Control omite el ajuste. Arrastra con el botón derecho para ajustar el tamaño del pincel. Los gestos con teclas modificadoras son fijos."
+          }
+        }
+      }
+    },
+    "Option-click to set the source": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic con Opción para fijar el origen"
+          }
+        }
+      }
+    },
+    "Outer Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resplandor exterior"
+          }
+        }
+      }
+    },
+    "Outside": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuera"
+          }
+        }
+      }
+    },
     "Page": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Página"
+          }
+        }
+      }
+    },
+    "Paint": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pintar"
+          }
+        }
+      }
+    },
+    "Paint with the foreground color (B), or erase pixels away (E)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinta con el color frontal (B) o borra píxeles (E)"
+          }
+        }
+      }
+    },
+    "Parametric lifts tonal regions. Point places anchors on the curve.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paramétrica realza regiones tonales. Por puntos coloca anclajes en la curva."
           }
         }
       }
@@ -1151,12 +3711,122 @@
         }
       }
     },
+    "Pen pressure sets the opacity: a light touch paints fainter, up to the brush’s Opacity": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La presión del lápiz controla la opacidad. Un trazo suave pinta más tenue, hasta el máximo fijado por Opacidad."
+          }
+        }
+      }
+    },
+    "Pen pressure sets the size: a light touch paints a thinner line": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La presión del lápiz controla el tamaño. Un trazo suave dibuja una línea más fina."
+          }
+        }
+      }
+    },
+    "Perspective allows stronger keystone. Rectilinear keeps the warp gentler.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perspectiva permite una corrección trapezoidal más intensa. Rectilínea deforma con más suavidad."
+          }
+        }
+      }
+    },
     "Pixel Grid (800% and above)": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Cuadrícula de píxeles (a partir del 800 %)"
+          }
+        }
+      }
+    },
+    "Pixel Shape": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forma del píxel"
+          }
+        }
+      }
+    },
+    "Points": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntos"
+          }
+        }
+      }
+    },
+    "Position": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posición"
+          }
+        }
+      }
+    },
+    "Positive straightens lines that bow outward (barrel); negative, lines that bow inward (pincushion).": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los valores positivos corrigen líneas curvadas hacia fuera (barril) y los negativos, hacia dentro (cojín)."
+          }
+        }
+      }
+    },
+    "Positive values tighten the detected mask inward; negative values expand it outward": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los valores positivos contraen la máscara detectada y los negativos la expanden"
+          }
+        }
+      }
+    },
+    "Preserve Luminosity": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservar luminosidad"
+          }
+        }
+      }
+    },
+    "Preserve Transparency": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservar transparencia"
+          }
+        }
+      }
+    },
+    "Preset": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuste preestablecido"
           }
         }
       }
@@ -1171,12 +3841,72 @@
         }
       }
     },
+    "Preset sizes for screens and common formats": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaños preestablecidos para pantallas y formatos comunes"
+          }
+        }
+      }
+    },
+    "Press 1–9 for 10–90%, 0 for 100%": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa del 1 al 9 para elegir del 10 al 90 %, o 0 para el 100 %"
+          }
+        }
+      }
+    },
+    "Press L to switch between Freehand and Polygonal": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa L para alternar entre Mano alzada y Poligonal"
+          }
+        }
+      }
+    },
+    "Press M to switch between Rectangle and Ellipse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa M para alternar entre Rectángulo y Elipse"
+          }
+        }
+      }
+    },
+    "Press Tab to switch between Wand and Object": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa Tab para alternar entre Varita y Objeto"
+          }
+        }
+      }
+    },
     "Preview": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Vista previa"
+          }
+        }
+      }
+    },
+    "Process": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proceso"
           }
         }
       }
@@ -1191,12 +3921,72 @@
         }
       }
     },
+    "Progressive Blur": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desenfoque progresivo"
+          }
+        }
+      }
+    },
+    "Projection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proyección"
+          }
+        }
+      }
+    },
     "Proof Colors": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Colores de prueba"
+          }
+        }
+      }
+    },
+    "Protect bright areas near the edge": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protege las zonas iluminadas cerca del borde"
+          }
+        }
+      }
+    },
+    "Pull the mask onto the image's own edges, which recovers hair and fur": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajusta la máscara a los bordes de la imagen para recuperar el pelo y el pelaje"
+          }
+        }
+      }
+    },
+    "Pulls red and blue fringes apart toward the center to reduce color edging.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplaza los halos rojos y azules hacia el centro para reducir los bordes de color."
+          }
+        }
+      }
+    },
+    "Put each pixel's brightness back afterwards, so only the color moves": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaura el brillo de cada píxel para que solo cambie el color"
           }
         }
       }
@@ -1211,12 +4001,112 @@
         }
       }
     },
+    "RGB Split": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Separación RGB"
+          }
+        }
+      }
+    },
+    "RGB changes brightness. Red, green, and blue also shift the color.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RGB modifica el brillo. Rojo, verde y azul también cambian el color."
+          }
+        }
+      }
+    },
+    "Radius": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio"
+          }
+        }
+      }
+    },
+    "Range": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rango"
+          }
+        }
+      }
+    },
+    "Ratio": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proporción"
+          }
+        }
+      }
+    },
+    "Read colors from the active layer only, or from every visible layer as shown": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toma colores de la capa activa o de todas las capas visibles tal como se muestran"
+          }
+        }
+      }
+    },
     "Read what changed in each version on GitHub.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Consulta en GitHub los cambios de cada versión."
+          }
+        }
+      }
+    },
+    "Reading the Photoshop file…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leyendo el archivo de Photoshop…"
+          }
+        }
+      }
+    },
+    "Ready when you are": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo listo"
+          }
+        }
+      }
+    },
+    "Red Primary": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primario rojo"
+          }
+        }
+      }
+    },
+    "Red, green, and blue of the pixel under the pointer.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rojo, verde y azul del píxel bajo el puntero."
           }
         }
       }
@@ -1231,12 +4121,102 @@
         }
       }
     },
+    "Reduce Noise": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reducir ruido"
+          }
+        }
+      }
+    },
+    "Relative to current dimensions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respecto a las dimensiones actuales"
+          }
+        }
+      }
+    },
     "Release Notes": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Notas de la versión"
+          }
+        }
+      }
+    },
+    "Relink…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a enlazar…"
+          }
+        }
+      }
+    },
+    "Remove Background": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar fondo"
+          }
+        }
+      }
+    },
+    "Remove Chromatic Aberration": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar aberración cromática"
+          }
+        }
+      }
+    },
+    "Remove every guide line.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina todas las líneas guía."
+          }
+        }
+      }
+    },
+    "Remove point": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar punto"
+          }
+        }
+      }
+    },
+    "Remove this light": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar esta luz"
+          }
+        }
+      }
+    },
+    "Remove this shortcut": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar este atajo"
           }
         }
       }
@@ -1261,12 +4241,62 @@
         }
       }
     },
+    "Replaces this curve with a straight line or a contrast curve.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sustituye la curva por una recta o una curva de contraste."
+          }
+        }
+      }
+    },
+    "Resample": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remuestrear"
+          }
+        }
+      }
+    },
     "Reset": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Restablecer"
+          }
+        }
+      }
+    },
+    "Reset colors to black and white (D)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restablecer colores a blanco y negro (D)"
+          }
+        }
+      }
+    },
+    "Resize": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redimensionar"
+          }
+        }
+      }
+    },
+    "Resizes layer pixels and applies existing transforms. Undo restores the originals.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambia el tamaño de los píxeles de las capas y aplica las transformaciones existentes. Deshacer restaura los originales."
           }
         }
       }
@@ -1281,12 +4311,62 @@
         }
       }
     },
+    "Restore Defaults": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar valores predeterminados"
+          }
+        }
+      }
+    },
     "Reveal All (White)": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar todo (blanco)"
+          }
+        }
+      }
+    },
+    "Reverse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invertir"
+          }
+        }
+      }
+    },
+    "Revert Changes": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revertir cambios"
+          }
+        }
+      }
+    },
+    "Right": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derecha"
+          }
+        }
+      }
+    },
+    "Rim Light": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luz de contorno"
           }
         }
       }
@@ -1321,6 +4401,46 @@
         }
       }
     },
+    "Sample": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra"
+          }
+        }
+      }
+    },
+    "Sample Ring": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anillo de muestra"
+          }
+        }
+      }
+    },
+    "Sample Size": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño de muestra"
+          }
+        }
+      }
+    },
+    "Sampling": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestreo"
+          }
+        }
+      }
+    },
     "Save": {
       "localizations": {
         "es": {
@@ -1351,6 +4471,36 @@
         }
       }
     },
+    "Scale the export: the document stays as it is": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambia la escala del archivo exportado y conserva el documento tal como está"
+          }
+        }
+      }
+    },
+    "Scale width and height together, about the center": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escala la anchura y la altura a la vez desde el centro"
+          }
+        }
+      }
+    },
+    "Scanlines": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Líneas de barrido"
+          }
+        }
+      }
+    },
     "Search Commands…": {
       "localizations": {
         "es": {
@@ -1371,12 +4521,32 @@
         }
       }
     },
+    "Search commands and tools": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar comandos y herramientas"
+          }
+        }
+      }
+    },
     "Search layers": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Buscar capas"
+          }
+        }
+      }
+    },
+    "Search shortcuts": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar atajos"
           }
         }
       }
@@ -1391,12 +4561,122 @@
         }
       }
     },
+    "Select a tool": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona una herramienta"
+          }
+        }
+      }
+    },
+    "Select everything except those colors, such as all but a green screen": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona todo salvo los colores indicados, por ejemplo, todo excepto el fondo verde"
+          }
+        }
+      }
+    },
+    "Select layers by clicking the canvas. Hold Command to turn it the other way while you click.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona capas al hacer clic en el lienzo. Mantén Comando al hacer clic para invertir temporalmente el ajuste."
+          }
+        }
+      }
+    },
+    "Select only similar pixels connected to the one you click; off selects them everywhere": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona solo píxeles similares conectados al punto pulsado. Al desactivarlo se seleccionan en toda la imagen."
+          }
+        }
+      }
+    },
+    "Select this picked color.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona este color."
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Ajustes"
+          }
+        }
+      }
+    },
+    "Shadows": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sombras"
+          }
+        }
+      }
+    },
+    "Shape": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forma"
+          }
+        }
+      }
+    },
+    "Shape (U) · Shift-U switches Rectangle/Ellipse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forma (U) · Mayús+U alterna entre Rectángulo y Elipse"
+          }
+        }
+      }
+    },
+    "Sharpen": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enfocar"
+          }
+        }
+      }
+    },
+    "Sharpening": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enfoque"
+          }
+        }
+      }
+    },
+    "Shift-U (or Tab) steps through Rectangle, Ellipse and Line": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mayús+U o Tab alterna entre Rectángulo, Elipse y Línea"
           }
         }
       }
@@ -1421,6 +4701,16 @@
         }
       }
     },
+    "Show Controls": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar controles"
+          }
+        }
+      }
+    },
     "Show Extras": {
       "localizations": {
         "es": {
@@ -1441,12 +4731,92 @@
         }
       }
     },
+    "Show only some kinds of layer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar solo algunos tipos de capa"
+          }
+        }
+      }
+    },
+    "Show the transform box and handles (⌘H). When hidden, drag anywhere to move the layer.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra el cuadro y los tiradores de transformación (⌘H). Si están ocultos, arrastra desde cualquier punto para mover la capa."
+          }
+        }
+      }
+    },
+    "Show the whole image (⌘0)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar toda la imagen (⌘0)"
+          }
+        }
+      }
+    },
+    "Shrink the mask to drop the rim of background color around the subject, or grow it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrae la máscara para eliminar el halo del fondo alrededor del sujeto o expándela"
+          }
+        }
+      }
+    },
     "Size": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Tamaño"
+          }
+        }
+      }
+    },
+    "Smear (R)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Difuminar (R)"
+          }
+        }
+      }
+    },
+    "Smear the split into streaks along its direction": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Difumina la separación en forma de estelas en su misma dirección"
+          }
+        }
+      }
+    },
+    "Smooth Corners": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suavizar esquinas"
+          }
+        }
+      }
+    },
+    "Smooth edges; turn off for hard pixel edges, like a pencil": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suaviza los bordes. Desactiva para obtener bordes de píxel duros, como los de un lápiz."
           }
         }
       }
@@ -1481,12 +4851,132 @@
         }
       }
     },
+    "Soften the copies, more the farther they're pushed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suaviza las copias más alejadas con mayor intensidad"
+          }
+        }
+      }
+    },
     "Software Update": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Actualización de software"
+          }
+        }
+      }
+    },
+    "Split each copy's red and blue apart, as glass does; 0 keeps the copies crisp": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Separa el rojo y el azul de cada copia como lo haría el cristal. A 0 las copias conservan la nitidez."
+          }
+        }
+      }
+    },
+    "Split the layer's original channels into four grayscale layers, Red, Green, Blue and Alpha, for Export As › Channel Pack. Color under fully transparent pixels can't be recovered": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Divide los canales de origen en cuatro capas en escala de grises (rojo, verde, azul y alfa) para Exportar como › Empaquetar canales. Los píxeles totalmente transparentes pierden la información de color."
+          }
+        }
+      }
+    },
+    "Split to Layers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Separar en capas"
+          }
+        }
+      }
+    },
+    "Spot Healing Brush (J)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pincel corrector puntual (J)"
+          }
+        }
+      }
+    },
+    "Spread out depths bunched together, such as a distant city, so the haze builds through them in steps; 0 keeps the depth as the model sees it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Separa profundidades agrupadas, como las de una ciudad lejana, para que la neblina se acumule por etapas. A 0 conserva la profundidad estimada por el modelo."
+          }
+        }
+      }
+    },
+    "Start of the hue range, in degrees.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicio del rango de tono, en grados."
+          }
+        }
+      }
+    },
+    "Stroke": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trazo"
+          }
+        }
+      }
+    },
+    "Stroke drawn inside the shape, in pixels. 0 draws none": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trazo interior de la forma, en píxeles. Con 0 se omite."
+          }
+        }
+      }
+    },
+    "Strong Contrast": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraste alto"
+          }
+        }
+      }
+    },
+    "Style": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estilo"
+          }
+        }
+      }
+    },
+    "Subdivisions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subdivisiones"
           }
         }
       }
@@ -1501,12 +4991,232 @@
         }
       }
     },
+    "Swap From and To: blur the start and sharpen toward the end": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambia Desde y Hasta para desenfocar el inicio y enfocar hacia el final"
+          }
+        }
+      }
+    },
+    "Swap foreground and background (X)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intercambiar colores de frente y fondo (X)"
+          }
+        }
+      }
+    },
+    "Targeted Adjustment": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuste dirigido"
+          }
+        }
+      }
+    },
+    "Targeted adjustment: drag on the image to change that color's saturation, or its hue with Command held": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrastra sobre la imagen para modificar la saturación del color o mantén Comando para modificar su tono"
+          }
+        }
+      }
+    },
+    "Text color": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color del texto"
+          }
+        }
+      }
+    },
+    "Text fields keep standard macOS editing keys. Dialogs share the Apply/Cancel assignments above. Numeric fields use Up/Down, with Shift for larger steps. Standard macOS commands include ⌘Q to quit and ⌃⌘F for full screen.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los campos de texto usan los atajos de edición de macOS. Los diálogos comparten las asignaciones de Aplicar y Cancelar. Usa las flechas arriba y abajo en campos numéricos y mantén Mayús para pasos mayores. En macOS, ⌘Q cierra la app y ⌃⌘F alterna la pantalla completa."
+          }
+        }
+      }
+    },
+    "The Airbrush is soft, with Hardness to firm it up. The Pen lays smooth ink that tapers; the Pencil lays graphite that builds up on the paper’s grain": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El aerógrafo es suave y se endurece con Dureza. La pluma deja un trazo de tinta que se afina. El lápiz acumula grafito en la textura del papel."
+          }
+        }
+      }
+    },
+    "The aperture's shape: round wide open, a hexagon of blades, an anamorphic oval, or a cat's eye toward the edges": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forma de la apertura, que puede ser redonda, hexagonal, ovalada anamórfica o de ojo de gato hacia los bordes"
+          }
+        }
+      }
+    },
+    "The blur where the line ends, and past it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desenfoque al final de la línea y más allá"
+          }
+        }
+      }
+    },
+    "The blur where the line starts": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desenfoque al inicio de la línea"
+          }
+        }
+      }
+    },
+    "The brush trails the pointer on a string this long, so a shaky hand still draws a smooth line": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longitud del retraso del pincel respecto al puntero para suavizar el trazo aunque tiemble la mano"
+          }
+        }
+      }
+    },
+    "The characters to draw with, in any order: each spot gets the one whose ink best matches its tone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caracteres para dibujar, en cualquier orden. En cada posición se usa el que mejor reproduce su tono."
+          }
+        }
+      }
+    },
+    "The color before: click to go back to it": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color anterior. Haz clic para recuperarlo."
+          }
+        }
+      }
+    },
+    "The height of each line of characters": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altura de cada línea de caracteres"
+          }
+        }
+      }
+    },
+    "This Layer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta capa"
+          }
+        }
+      }
+    },
+    "Three-Way shows shadows, midtones, and highlights. The other choices show one wheel.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tres vías muestra sombras, tonos medios e iluminaciones. Las otras opciones muestran una sola rueda."
+          }
+        }
+      }
+    },
+    "Tint": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matiz"
+          }
+        }
+      }
+    },
     "Toggle Fullscreen": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Alternar pantalla completa"
+          }
+        }
+      }
+    },
+    "Tolerance": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tolerancia"
+          }
+        }
+      }
+    },
+    "Tonal Contrast": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraste tonal"
+          }
+        }
+      }
+    },
+    "Tones per channel: 2 is pure black and white": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonos por canal. Con 2 se usan blanco y negro puros."
+          }
+        }
+      }
+    },
+    "Top": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arriba"
+          }
+        }
+      }
+    },
+    "Tracking": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espaciado entre caracteres"
           }
         }
       }
@@ -1551,6 +5261,26 @@
         }
       }
     },
+    "Trim": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cortar bordes"
+          }
+        }
+      }
+    },
+    "Trim Away": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recortar"
+          }
+        }
+      }
+    },
     "Trim…": {
       "localizations": {
         "es": {
@@ -1567,6 +5297,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activa «Permitir control mediante MCP» para conectar aplicaciones de IA."
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto"
+          }
+        }
+      }
+    },
+    "Type (T)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto (T)"
           }
         }
       }
@@ -1591,12 +5341,62 @@
         }
       }
     },
+    "Uniform": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uniforme"
+          }
+        }
+      }
+    },
+    "Units": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unidades"
+          }
+        }
+      }
+    },
     "Updates": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Actualizaciones"
+          }
+        }
+      }
+    },
+    "Upright": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enderezar"
+          }
+        }
+      }
+    },
+    "Use a CMYK ICC profile, such as the one your printer gave you": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa un perfil ICC CMYK, como el que te haya dado tu imprenta"
+          }
+        }
+      }
+    },
+    "Vectorscope": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vectorscopio"
           }
         }
       }
@@ -1611,6 +5411,66 @@
         }
       }
     },
+    "Vignette": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viñeta"
+          }
+        }
+      }
+    },
+    "Visualize Range": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visualizar rango"
+          }
+        }
+      }
+    },
+    "Volumetric Light": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luz volumétrica"
+          }
+        }
+      }
+    },
+    "Where the light comes from, behind the subject: 0° from the right, 90° from above": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dirección de la luz detrás del sujeto. 0° desde la derecha y 90° desde arriba."
+          }
+        }
+      }
+    },
+    "Which way the colors spread": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dirección en la que se separan los colores"
+          }
+        }
+      }
+    },
+    "Which way the copies step": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dirección en la que se desplazan las copias"
+          }
+        }
+      }
+    },
     "White": {
       "localizations": {
         "es": {
@@ -1621,12 +5481,72 @@
         }
       }
     },
+    "White Balance": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balance de blancos"
+          }
+        }
+      }
+    },
+    "White · Reveal": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blanco · Mostrar"
+          }
+        }
+      }
+    },
     "Width": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Anchura"
+          }
+        }
+      }
+    },
+    "Width in pixels; the height follows, keeping the proportions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anchura en píxeles. La altura se ajusta para conservar la proporción."
+          }
+        }
+      }
+    },
+    "Width:Height": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anchura:altura"
+          }
+        }
+      }
+    },
+    "Width:height, such as 4:5 or 3:2": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anchura:altura, por ejemplo, 4:5 o 3:2"
+          }
+        }
+      }
+    },
+    "Working…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procesando…"
           }
         }
       }
@@ -1647,6 +5567,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alejar"
+          }
+        }
+      }
+    },
+    "Zoom in (⌘+)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acercar (⌘+)"
+          }
+        }
+      }
+    },
+    "Zoom out (⌘−)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alejar (⌘−)"
+          }
+        }
+      }
+    },
+    "Zoom percentage (0.1–3200%). Press Return to apply.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porcentaje de zoom (0,1–3200 %). Pulsa Intro para aplicar."
+          }
+        }
+      }
+    },
+    "pixels": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "píxeles"
+          }
+        }
+      }
+    },
+    "pixels/inch": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "píxeles/pulgada"
+          }
+        }
+      }
+    },
+    "sRGB · Transparent": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sRGB · Transparente"
           }
         }
       }

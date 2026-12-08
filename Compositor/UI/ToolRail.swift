@@ -61,7 +61,8 @@ struct ToolRailStack: View {
     }
 
     private func toolButton(_ tool: NavigationTool) -> some View {
-        Button { session.selectTool(tool) } label: {
+        let title = NSLocalizedString(tool.label, comment: "Tool label and keyboard shortcut")
+        return Button { session.selectTool(tool) } label: {
             Group {
                 if tool == .gradient { GradientToolIcon().frame(width: 18, height: 18) }
                 else if tool == .cloneStamp { CloneStampToolIcon().frame(width: 18, height: 18) }
@@ -84,7 +85,7 @@ struct ToolRailStack: View {
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain).help(tool.label).accessibilityLabel(tool.label)
+        .buttonStyle(.plain).help(title).accessibilityLabel(title)
         .foregroundStyle(.primary)
         .accessibilityAddTraits(session.tool == tool ? .isSelected : [])
     }
