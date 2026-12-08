@@ -37,7 +37,8 @@ DISPLAYED = re.compile(
     r'(?:\b(?:Text|Button|Toggle|Label|Section|Picker|Menu|ContentUnavailableView|Window)\(\s*'
     r'|\.(?:help|accessibilityLabel|navigationTitle)\(\s*'
     r'|\b(?:help|title|label|prompt|message):\s*'
-    r'|\b(?:slider|control|geometrySlider|calibrationSlider|colorSlider|pointSlider|amount|swatch|field|icon)\(\s*)'
+    r'|\b(?:slider|control|geometrySlider|calibrationSlider|colorSlider|pointSlider|amount|swatch|field|icon)\(\s*'
+    r'|\bString\(localized:\s*|\bNSLocalizedString\(\s*|\.addButton\(withTitle:\s*|\bNSMenuItem\(title:\s*)'
     r'"((?:[^"\\\n]|\\.)*)"')
 
 
@@ -69,8 +70,27 @@ def catalog_problems(strings):
     return problems
 
 
+def placeholders_to_marks(text):
+    """The text with each interpolation, `\\(…)` in Swift or a specifier in the catalog, as one mark, to match a
+    literal to its key without knowing the interpolated values' types."""
+    out, i = "", 0
+    while i < len(text):
+        if text.startswith("\\(", i):
+            depth, j = 0, i + 1
+            while j < len(text):
+                depth += {"(": 1, ")": -1}.get(text[j], 0)
+                if depth == 0:
+                    break
+                j += 1
+            out, i = out + "\u00a7", j + 1
+        else:
+            out, i = out + text[i], i + 1
+    return SPECIFIER.sub("\u00a7", out.replace("%%", "%"))
+
+
 def source_problems(keys):
     problems = []
+    shapes = {placeholders_to_marks(key) for key in keys}
     for path in sorted(SOURCES.rglob("*.swift")):
         relative = path.relative_to(ROOT).as_posix()
         if relative.startswith(SKIPPED_DIRECTORIES):
@@ -87,7 +107,14 @@ def source_problems(keys):
             for literal in DISPLAYED.findall(code):
                 # Interpolated text becomes a key with specifiers, and one-letter or symbol labels need no
                 # translation.
-                if ("\\(" in literal or not re.search(r"[A-Za-z]{2,}", literal) or literal in keys
+                if "\\(" in literal:
+                    if literal.count("(") != literal.count(")"):
+                        continue  # cut short by a quote inside an interpolation, as in `\\(x ?? String(localized: "…"))`
+                    words = re.sub(r"\\\(.*?\)", "", literal)
+                    if re.search(r"[A-Za-z]{3,}", words) and placeholders_to_marks(literal) not in shapes:
+                        problems.append(f"{relative}:{number}: {literal!r} is shown but has no entry in the catalog")
+                    continue
+                if (not re.search(r"[A-Za-z]{2,}", literal) or literal in keys
                         or literal in VERBATIM or re.fullmatch(r"[a-z]+(\.[a-z0-9-]+)+", literal)):
                     continue
                 problems.append(f"{relative}:{number}: {literal!r} is shown but has no entry in the catalog")

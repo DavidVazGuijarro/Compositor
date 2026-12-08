@@ -15860,6 +15860,1096 @@
           }
         }
       }
+    },
+    "Edit Fill": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar relleno"
+          }
+        }
+      }
+    },
+    "Add Fill": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir relleno"
+          }
+        }
+      }
+    },
+    "Copy Fill": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar relleno"
+          }
+        }
+      }
+    },
+    "Hide Fill": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar relleno"
+          }
+        }
+      }
+    },
+    "Show Fill": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar relleno"
+          }
+        }
+      }
+    },
+    "Remove Fill": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar relleno"
+          }
+        }
+      }
+    },
+    "Edit Stroke": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar trazo"
+          }
+        }
+      }
+    },
+    "Add Stroke": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir trazo"
+          }
+        }
+      }
+    },
+    "Copy Stroke": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar trazo"
+          }
+        }
+      }
+    },
+    "Hide Stroke": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar trazo"
+          }
+        }
+      }
+    },
+    "Show Stroke": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar trazo"
+          }
+        }
+      }
+    },
+    "Remove Stroke": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar trazo"
+          }
+        }
+      }
+    },
+    "Edit Drop Shadow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar sombra paralela"
+          }
+        }
+      }
+    },
+    "Add Drop Shadow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir sombra paralela"
+          }
+        }
+      }
+    },
+    "Copy Drop Shadow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar sombra paralela"
+          }
+        }
+      }
+    },
+    "Hide Drop Shadow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar sombra paralela"
+          }
+        }
+      }
+    },
+    "Show Drop Shadow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar sombra paralela"
+          }
+        }
+      }
+    },
+    "Remove Drop Shadow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar sombra paralela"
+          }
+        }
+      }
+    },
+    "Edit Color Overlay": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar superposición de color"
+          }
+        }
+      }
+    },
+    "Add Color Overlay": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir superposición de color"
+          }
+        }
+      }
+    },
+    "Copy Color Overlay": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar superposición de color"
+          }
+        }
+      }
+    },
+    "Hide Color Overlay": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar superposición de color"
+          }
+        }
+      }
+    },
+    "Show Color Overlay": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar superposición de color"
+          }
+        }
+      }
+    },
+    "Remove Color Overlay": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar superposición de color"
+          }
+        }
+      }
+    },
+    "Edit Inner Shadow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar sombra interior"
+          }
+        }
+      }
+    },
+    "Add Inner Shadow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir sombra interior"
+          }
+        }
+      }
+    },
+    "Copy Inner Shadow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar sombra interior"
+          }
+        }
+      }
+    },
+    "Hide Inner Shadow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar sombra interior"
+          }
+        }
+      }
+    },
+    "Show Inner Shadow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar sombra interior"
+          }
+        }
+      }
+    },
+    "Remove Inner Shadow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar sombra interior"
+          }
+        }
+      }
+    },
+    "Edit Outer Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar resplandor exterior"
+          }
+        }
+      }
+    },
+    "Add Outer Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir resplandor exterior"
+          }
+        }
+      }
+    },
+    "Copy Outer Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar resplandor exterior"
+          }
+        }
+      }
+    },
+    "Hide Outer Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar resplandor exterior"
+          }
+        }
+      }
+    },
+    "Show Outer Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar resplandor exterior"
+          }
+        }
+      }
+    },
+    "Remove Outer Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar resplandor exterior"
+          }
+        }
+      }
+    },
+    "Edit Inner Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar resplandor interior"
+          }
+        }
+      }
+    },
+    "Add Inner Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir resplandor interior"
+          }
+        }
+      }
+    },
+    "Copy Inner Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar resplandor interior"
+          }
+        }
+      }
+    },
+    "Hide Inner Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar resplandor interior"
+          }
+        }
+      }
+    },
+    "Show Inner Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar resplandor interior"
+          }
+        }
+      }
+    },
+    "Remove Inner Glow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar resplandor interior"
+          }
+        }
+      }
+    },
+    "Align Left Edges": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alinear bordes izquierdos"
+          }
+        }
+      }
+    },
+    "Align Horizontal Centers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alinear centros horizontales"
+          }
+        }
+      }
+    },
+    "Align Right Edges": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alinear bordes derechos"
+          }
+        }
+      }
+    },
+    "Align Top Edges": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alinear bordes superiores"
+          }
+        }
+      }
+    },
+    "Align Vertical Centers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alinear centros verticales"
+          }
+        }
+      }
+    },
+    "Align Bottom Edges": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alinear bordes inferiores"
+          }
+        }
+      }
+    },
+    "Distribute Horizontal Centers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribuir centros horizontales"
+          }
+        }
+      }
+    },
+    "Distribute Horizontal Centers (three or more layers)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribuir centros horizontales (tres capas o más)"
+          }
+        }
+      }
+    },
+    "Distribute Vertical Centers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribuir centros verticales"
+          }
+        }
+      }
+    },
+    "Distribute Vertical Centers (three or more layers)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribuir centros verticales (tres capas o más)"
+          }
+        }
+      }
+    },
+    "Distribute Horizontal Spacing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribuir espaciado horizontal"
+          }
+        }
+      }
+    },
+    "Distribute Horizontal Spacing (three or more layers)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribuir espaciado horizontal (tres capas o más)"
+          }
+        }
+      }
+    },
+    "Distribute Vertical Spacing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribuir espaciado vertical"
+          }
+        }
+      }
+    },
+    "Distribute Vertical Spacing (three or more layers)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribuir espaciado vertical (tres capas o más)"
+          }
+        }
+      }
+    },
+    "Hide Layers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar capas"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edición"
+          }
+        }
+      }
+    },
+    "Current: %lld × %lld pixels": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actual: %1$lld × %2$lld píxeles"
+          }
+        }
+      }
+    },
+    "%@ uncompressed RGBA canvas": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lienzo RGBA de %@ sin comprimir"
+          }
+        }
+      }
+    },
+    "New: %lld × %lld pixels · %@ uncompressed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo: %1$lld × %2$lld píxeles · %3$@ sin comprimir"
+          }
+        }
+      }
+    },
+    "Final dimensions must be 1–%@ pixels per side.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las dimensiones finales deben ser de 1 a %@ píxeles por lado."
+          }
+        }
+      }
+    },
+    "Click the original layer to set %@. Click the eyedropper again to stop.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en la capa original para fijar el %@. Vuelve a pulsar el cuentagotas para terminar."
+          }
+        }
+      }
+    },
+    "Original %@ histogram": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Histograma %@ original"
+          }
+        }
+      }
+    },
+    "Input %lld · Output %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrada %1$lld · Salida %2$lld"
+          }
+        }
+      }
+    },
+    "In %lld   Out %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrada %1$lld   Salida %2$lld"
+          }
+        }
+      }
+    },
+    "Edit %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar %@."
+          }
+        }
+      }
+    },
+    "Zoom in (⌘+), now %@. At 100%% each pixel of the export is one pixel of the screen": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acercar (⌘+), ahora al %@. Al 100%% cada píxel de la exportación es un píxel de la pantalla"
+          }
+        }
+      }
+    },
+    "Zoom out (⌘−), now %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alejar (⌘−), ahora al %@"
+          }
+        }
+      }
+    },
+    "What fills the %@ channel: a layer or group read as grayscale, or solid black or white": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué rellena el canal %@: una capa o grupo leído en escala de grises, o negro o blanco sólido"
+          }
+        }
+      }
+    },
+    "%@ the selection by this many pixels": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ la selección este número de píxeles"
+          }
+        }
+      }
+    },
+    "Enter a whole number from 1 to %lld px.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe un número entero de 1 a %lld px."
+          }
+        }
+      }
+    },
+    "Light %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luz %lld"
+          }
+        }
+      }
+    },
+    "Frame %lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotograma %1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "Frame %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotograma %lld"
+          }
+        }
+      }
+    },
+    "Reset %@ to its defaults": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restablecer los valores predeterminados de %@"
+          }
+        }
+      }
+    },
+    "Reset %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restablecer %@"
+          }
+        }
+      }
+    },
+    "1 more tab": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 pestaña más"
+          }
+        }
+      }
+    },
+    "%lld more tabs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pestañas más"
+          }
+        }
+      }
+    },
+    "1 frame · Still canvas": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 fotograma · Lienzo estático"
+          }
+        }
+      }
+    },
+    "1 frame": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 fotograma"
+          }
+        }
+      }
+    },
+    "%lld frames": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fotogramas"
+          }
+        }
+      }
+    },
+    "%@ effect": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efecto %@"
+          }
+        }
+      }
+    },
+    " copy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " copia"
+          }
+        }
+      }
+    },
+    "Floating Selection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selección flotante"
+          }
+        }
+      }
+    },
+    "Canvas Extension": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ampliación del lienzo"
+          }
+        }
+      }
+    },
+    "New Text Layer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueva capa de texto"
+          }
+        }
+      }
+    },
+    "Applying…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicando…"
+          }
+        }
+      }
+    },
+    "(Multiple)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(Varios)"
+          }
+        }
+      }
+    },
+    "Esc": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esc"
+          }
+        }
+      }
+    },
+    "Tab": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tab"
+          }
+        }
+      }
+    },
+    "Oval": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Óvalo"
+          }
+        }
+      }
+    },
+    "Gray": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gris"
+          }
+        }
+      }
+    },
+    "Cyan": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cian"
+          }
+        }
+      }
+    },
+    "Floyd–Steinberg": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floyd–Steinberg"
+          }
+        }
+      }
+    },
+    "ASCII": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ASCII"
+          }
+        }
+      }
+    },
+    "A new version of %@ is available!": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Hay una nueva versión de %@!"
+          }
+        }
+      }
+    },
+    "%@ %@ is ready to install — you have %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ está lista para instalar; tienes la %3$@."
+          }
+        }
+      }
+    },
+    "%@ %@ is now available — you have %@. Would you like to download it now?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@ ya está disponible; tienes la %3$@. ¿Quieres descargarla ahora?"
+          }
+        }
+      }
+    },
+    "What’s new": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades"
+          }
+        }
+      }
+    },
+    "Open “%@”?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Abrir «%@»?"
+          }
+        }
+      }
+    },
+    "%@. Double-click to reset.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. Haz doble clic para restablecer."
+          }
+        }
+      }
+    },
+    "%@ · Original": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Original"
+          }
+        }
+      }
+    },
+    "%lld ms · %@ fps": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld ms · %2$@ fps"
+          }
+        }
+      }
+    },
+    "Open ChatGPT once first, so it makes its settings, then connect.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre ChatGPT una vez antes para que cree sus ajustes y luego conecta."
+          }
+        }
+      }
+    },
+    "Couldn't add Compositor to ChatGPT's settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido añadir Compositor a los ajustes de ChatGPT."
+          }
+        }
+      }
+    },
+    "Couldn't take Compositor out of ChatGPT's settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido quitar Compositor de los ajustes de ChatGPT."
+          }
+        }
+      }
+    },
+    "Couldn't make the Claude extension.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido crear la extensión de Claude."
+          }
+        }
+      }
+    },
+    "%@ × %@ in at %lld DPI": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ × %2$@ in a %3$lld DPI"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

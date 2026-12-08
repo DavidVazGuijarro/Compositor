@@ -97,7 +97,7 @@ struct CameraRawCalibrationControls: View {
                 ForEach(CameraRawProcessVersion.allCases, id: \.self) { Text(LocalizedStringKey($0.rawValue)).tag($0) }
             }
             .help("Chooses how strongly the calibration sliders below are applied. Version 6 is the current default.")
-            Text(raw.calibration.process.summary)
+            Text(raw.calibration.process.summary.localizedUI)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
