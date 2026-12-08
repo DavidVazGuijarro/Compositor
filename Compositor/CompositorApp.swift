@@ -1,6 +1,5 @@
 import SwiftUI
 import UniformTypeIdentifiers
-import Sparkle
 
 @main
 struct CompositorApp: App {
@@ -111,9 +110,7 @@ struct CompositorApp: App {
                 }
                 // Grouped: a commands builder takes at most ten items.
                 Group {
-                    CommandGroup(after: .appInfo) {
-                        Button("Check for Updates…") { applicationDelegate.updater.checkForUpdates() }
-                    }
+                    AboutCompositorCommands()
                     CommandGroup(after: .toolbar) {
                         Button("Search Commands…") {
                             CommandPaletteController.shared.toggle(session: session, over: applicationDelegate.projects.window)
@@ -440,8 +437,14 @@ struct CompositorApp: App {
                         .disabled(!session.canEditLayers || session.activeLayer == nil)
                 }
             }
+        Window("About Compositor", id: "aboutCompositor") {
+            AboutCompositorView()
+        }
+        .windowResizability(.contentSize)
+        .defaultPosition(.center)
+
         Settings {
-            CompositorSettingsView(updater: applicationDelegate.updater).roundedControls()
+            CompositorSettingsView().roundedControls()
         }
     }
 

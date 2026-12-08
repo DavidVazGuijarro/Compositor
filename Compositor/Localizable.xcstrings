@@ -41,6 +41,16 @@
         }
       }
     },
+    "About Compositor": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acerca de Compositor"
+          }
+        }
+      }
+    },
     "Actual Pixels": {
       "localizations": {
         "es": {
@@ -147,6 +157,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Añadir efecto de capa"
+          }
+        }
+      }
+    },
+    "Adds Compositor to ChatGPT.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade Compositor a ChatGPT."
+          }
+        }
+      }
+    },
+    "Adds Compositor to Claude as an extension.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade Compositor a Claude como extensión."
           }
         }
       }
@@ -661,6 +691,16 @@
         }
       }
     },
+    "ChatGPT isn't on this Mac.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT no está instalado en este Mac."
+          }
+        }
+      }
+    },
     "Check for Updates…": {
       "localizations": {
         "es": {
@@ -751,6 +791,16 @@
         }
       }
     },
+    "Claude isn't on this Mac.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude no está instalado en este Mac."
+          }
+        }
+      }
+    },
     "Clear All": {
       "localizations": {
         "es": {
@@ -797,6 +847,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elimina el velo que deja ver el fondo en las zonas finas"
+          }
+        }
+      }
+    },
+    "Click Install in Claude to finish.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa Instalar en Claude para terminar."
           }
         }
       }
@@ -1051,6 +1111,36 @@
         }
       }
     },
+    "Connected. Ask ChatGPT in a new chat.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado. Abre un chat nuevo en ChatGPT."
+          }
+        }
+      }
+    },
+    "Connected. Ask Claude in a new chat.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado. Abre un chat nuevo en Claude."
+          }
+        }
+      }
+    },
+    "Connected. Restart ChatGPT to start using it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado. Reinicia ChatGPT para empezar a usarlo."
+          }
+        }
+      }
+    },
     "Constrain Crop": {
       "localizations": {
         "es": {
@@ -1131,6 +1221,16 @@
         }
       }
     },
+    "Copied": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiado"
+          }
+        }
+      }
+    },
     "Copies to one side of the picture, or out to both": {
       "localizations": {
         "es": {
@@ -1157,6 +1257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copiar combinado"
+          }
+        }
+      }
+    },
+    "Copy Setup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar comando"
           }
         }
       }
@@ -1267,6 +1377,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Crear lienzo"
+          }
+        }
+      }
+    },
+    "Created by Robbie Tilton": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creado por Robbie Tilton"
           }
         }
       }
@@ -1467,6 +1587,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Desconectar"
+          }
+        }
+      }
+    },
+    "Disconnected. To remove it from Claude too, use Claude's Settings › Plugins.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconectado. Para quitar la extensión de Claude, ve a Ajustes › Plugins en Claude."
           }
         }
       }
@@ -3341,6 +3471,16 @@
         }
       }
     },
+    "Lets AI apps view and edit your open projects.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite que las aplicaciones de IA vean y editen tus proyectos abiertos."
+          }
+        }
+      }
+    },
     "Levels": {
       "localizations": {
         "es": {
@@ -4081,6 +4221,16 @@
         }
       }
     },
+    "Open Again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a abrir"
+          }
+        }
+      }
+    },
     "Open Project": {
       "localizations": {
         "es": {
@@ -4217,6 +4367,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pegar"
+          }
+        }
+      }
+    },
+    "Paste into Terminal.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pega el comando en Terminal."
           }
         }
       }
@@ -5271,6 +5431,16 @@
         }
       }
     },
+    "Shortcuts": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atajos"
+          }
+        }
+      }
+    },
     "Show": {
       "localizations": {
         "es": {
@@ -5991,6 +6161,16 @@
         }
       }
     },
+    "Translated by David Vaz": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducido por David Vaz"
+          }
+        }
+      }
+    },
     "Transparency": {
       "localizations": {
         "es": {
@@ -6177,6 +6357,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vectorscopio"
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión %@"
           }
         }
       }

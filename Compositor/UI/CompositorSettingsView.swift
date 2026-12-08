@@ -1,20 +1,17 @@
-import Sparkle
 import SwiftUI
 
 struct CompositorSettingsView: View {
     private enum Page: String, CaseIterable {
-        case general = "General", shortcuts = "Shortcuts", updates = "Updates"
+        case general = "General", shortcuts = "Shortcuts"
 
         var symbol: String {
             switch self {
             case .general: "gearshape"
             case .shortcuts: "keyboard"
-            case .updates: "arrow.down.circle"
             }
         }
     }
 
-    let updater: SPUUpdater
     @State private var page = Page.general
 
     var body: some View {
@@ -26,7 +23,7 @@ struct CompositorSettingsView: View {
                     } label: {
                         VStack(spacing: 4) {
                             Image(systemName: tab.symbol).font(.system(size: 20)).frame(height: 24)
-                            Text(tab.rawValue)
+                            Text(LocalizedStringKey(tab.rawValue))
                         }
                         .frame(width: 78, height: 52)
                         .foregroundStyle(page == tab ? .primary : .secondary)
@@ -35,7 +32,7 @@ struct CompositorSettingsView: View {
                         .contentShape(.rect(cornerRadius: 8))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(tab.rawValue)
+                    .accessibilityLabel(Text(LocalizedStringKey(tab.rawValue)))
                     .accessibilityAddTraits(page == tab ? .isSelected : [])
                 }
             }
@@ -46,13 +43,11 @@ struct CompositorSettingsView: View {
                     .accessibilityHidden(page != .general)
                 KeyboardShortcutsSettings(settings: .shared).opacity(page == .shortcuts ? 1 : 0)
                     .disabled(page != .shortcuts).allowsHitTesting(page == .shortcuts).accessibilityHidden(page != .shortcuts)
-                UpdateSettings(updater: updater).opacity(page == .updates ? 1 : 0).allowsHitTesting(page == .updates)
-                    .accessibilityHidden(page != .updates)
             }
         }
         .frame(width: 560, height: 580)
         .panelSurface()
-        .panelTitle("Settings")
+        .panelTitle(String(localized: "Settings"))
         .toolbar(removing: .title)
         // The toolbar's glass blurred the header drawn under it.
         .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
@@ -72,7 +67,7 @@ struct SettingsWindowMarker: NSViewRepresentable {
             window?.identifier = SettingsWindowMarker.identifier
             DispatchQueue.main.async { [weak self] in
                 guard let window = self?.window else { return }
-                PanelTitleBar.install(in: window, title: "Settings", showsCloseButton: true)
+                PanelTitleBar.install(in: window, title: String(localized: "Settings"), showsCloseButton: true)
             }
         }
     }
@@ -81,7 +76,7 @@ struct SettingsWindowMarker: NSViewRepresentable {
 private struct GeneralSettings: View {
     @AppStorage(CompositorAppearance.defaultsKey) private var appearance = CompositorAppearance.dark
     @AppStorage(MCPAccess.defaultsKey) private var access = MCPAccess.undecided
-    private let mcpDescription = "Lets AI apps view and edit your open projects."
+    private let mcpDescription = String(localized: "Lets AI apps view and edit your open projects.")
 
     var body: some View {
         ScrollView {
@@ -94,7 +89,7 @@ private struct GeneralSettings: View {
                         CompositorSegmentedPicker("Appearance", selection: Binding(get: { appearance }, set: { option in
                             appearance = option
                             option.apply()
-                        }), options: CompositorAppearance.allCases) { Text($0.rawValue) }
+                        }), options: CompositorAppearance.allCases) { Text(LocalizedStringKey($0.rawValue)) }
                         .fixedSize()
                     }
                 }
@@ -133,67 +128,42 @@ private struct GeneralSettings: View {
     }
 }
 
-private struct UpdateSettings: View {
-    let updater: SPUUpdater
-    @Environment(\.openURL) private var openURL
-    @State private var canCheck = false
-    @State private var checksAutomatically = false
-    @State private var lastChecked: Date?
+struct AboutCompositorCommands: Commands {
+    @Environment(\.openWindow) private var openWindow
 
-    private var installedVersion: String {
-        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "Development"
+    var body: some Commands {
+        CommandGroup(replacing: .appInfo) {
+            Button("About Compositor") { openWindow(id: "aboutCompositor") }
+        }
+    }
+}
+
+struct AboutCompositorView: View {
+    private var version: String {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
         guard let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String else { return version }
         return "\(version) (\(build))"
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Updates").font(.title2.weight(.semibold))
-
-                SettingsCard {
-                    Text("Software Update").font(.headline)
-                    detail("Installed version", value: installedVersion)
-                    detail("Last checked", value: lastChecked?.formatted(date: .abbreviated, time: .shortened) ?? "Never")
-                    Divider()
-                    Toggle("Check for updates automatically", isOn: Binding(get: { checksAutomatically }, set: {
-                        checksAutomatically = $0
-                        updater.automaticallyChecksForUpdates = $0
-                    }))
-                    .toggleStyle(.checkbox)
-                    Button {
-                        updater.checkForUpdates()
-                    } label: {
-                        Text("Check for Updates…").padding(.horizontal, 14)
-                    }
-                    .buttonStyle(EditorToolbarPillStyle())
-                    .disabled(!canCheck)
-                }
-
-                SettingsCard {
-                    Text("Release Notes").font(.headline)
-                    Text("Read what changed in each version on GitHub.")
-                        .foregroundStyle(.secondary)
-                    Button {
-                        openURL(URL(string: "https://github.com/robbietilton/Compositor/releases")!)
-                    } label: {
-                        Text("View GitHub Releases").padding(.horizontal, 14)
-                    }
-                    .buttonStyle(EditorToolbarPillStyle())
-                }
+        VStack(spacing: 10) {
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable()
+                .frame(width: 72, height: 72)
+                .accessibilityHidden(true)
+            Text("Compositor").font(.title2.bold())
+            Text("Version \(version)").foregroundStyle(.secondary)
+            Text("Created by Robbie Tilton").foregroundStyle(.secondary)
+            Divider()
+            Text("Translated by David Vaz").font(.headline)
+            HStack(spacing: 16) {
+                Link("GitHub", destination: URL(string: "https://github.com/DavidVazGuijarro")!)
+                Link("X · @davidvaz1999", destination: URL(string: "https://x.com/davidvaz1999")!)
             }
-            .padding(24)
         }
-        .onReceive(updater.publisher(for: \.canCheckForUpdates)) { canCheck = $0 }
-        .onReceive(updater.publisher(for: \.automaticallyChecksForUpdates)) { checksAutomatically = $0 }
-        .onReceive(updater.publisher(for: \.lastUpdateCheckDate)) { lastChecked = $0 }
-    }
-
-    private func detail(_ label: String, value: String) -> some View {
-        HStack(spacing: 8) {
-            Text(label).foregroundStyle(.secondary)
-            Text(value)
-        }
+        .multilineTextAlignment(.center)
+        .padding(28)
+        .frame(width: 340)
     }
 }
 
@@ -217,23 +187,23 @@ private struct MCPClientRow: View {
     private var note: String {
         if !allowed {
             switch client {
-            case .chatGPT: return "Adds Compositor to ChatGPT."
-            case .claude: return "Adds Compositor to Claude as an extension."
-            case .claudeCode: return "Paste into Terminal."
+            case .chatGPT: return String(localized: "Adds Compositor to ChatGPT.")
+            case .claude: return String(localized: "Adds Compositor to Claude as an extension.")
+            case .claudeCode: return String(localized: "Paste into Terminal.")
             }
         }
         switch client {
         case .chatGPT:
-            if MCPConnect.installed(MCPConnect.chatGPTBundleIDs) == nil { return "ChatGPT isn't on this Mac." }
-            if !connect.chatGPTConnected { return "Adds Compositor to ChatGPT." }
-            return connect.chatGPTNeedsRestart ? "Connected. Restart ChatGPT to start using it." : "Connected. Ask ChatGPT in a new chat."
+            if MCPConnect.installed(MCPConnect.chatGPTBundleIDs) == nil { return String(localized: "ChatGPT isn't on this Mac.") }
+            if !connect.chatGPTConnected { return String(localized: "Adds Compositor to ChatGPT.") }
+            return connect.chatGPTNeedsRestart ? String(localized: "Connected. Restart ChatGPT to start using it.") : String(localized: "Connected. Ask ChatGPT in a new chat.")
         case .claude:
-            if MCPConnect.installed([MCPConnect.claudeBundleID]) == nil { return "Claude isn't on this Mac." }
-            if connect.claudeConnected { return "Connected. Ask Claude in a new chat." }
-            if connect.claudeInstalled { return "Disconnected. To remove it from Claude too, use Claude's Settings › Plugins." }
-            return connect.claudeWaiting ? "Click Install in Claude to finish." : "Adds Compositor to Claude as an extension."
+            if MCPConnect.installed([MCPConnect.claudeBundleID]) == nil { return String(localized: "Claude isn't on this Mac.") }
+            if connect.claudeConnected { return String(localized: "Connected. Ask Claude in a new chat.") }
+            if connect.claudeInstalled { return String(localized: "Disconnected. To remove it from Claude too, use Claude's Settings › Plugins.") }
+            return connect.claudeWaiting ? String(localized: "Click Install in Claude to finish.") : String(localized: "Adds Compositor to Claude as an extension.")
         case .claudeCode:
-            return "Paste into Terminal."
+            return String(localized: "Paste into Terminal.")
         }
     }
 
@@ -262,11 +232,11 @@ private struct MCPClientRow: View {
                 if connect.claudeConnected {
                     Button("Disconnect") { connect.disconnectClaude() }
                 } else {
-                    Button(connect.claudeWaiting ? "Open Again" : "Connect") { connect.connectClaude() }
+                    Button(connect.claudeWaiting ? String(localized: "Open Again") : "Connect") { connect.connectClaude() }
                         .disabled(MCPConnect.installed([MCPConnect.claudeBundleID]) == nil)
                 }
             case .claudeCode:
-                Button(copied ? "Copied" : "Copy Setup") {
+                Button(copied ? String(localized: "Copied") : String(localized: "Copy Setup")) {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(claudeCodeSetup, forType: .string)
                     copied = true
