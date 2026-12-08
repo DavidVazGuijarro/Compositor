@@ -7,6 +7,7 @@ struct CommandPaletteEntry: Identifiable {
     let id: String
     /// Its full path, as the palette shows it and searches it: "Filter › Gaussian Blur…".
     let title: String
+    let searchAliases: [String]
     /// Its current key, "⌥⌘P", or nil.
     let shortcut: String?
     /// False when its menu item is disabled right now: listed, greyed, and never run.
@@ -16,10 +17,11 @@ struct CommandPaletteEntry: Identifiable {
     let isOn: Bool
     let perform: @MainActor () -> Void
 
-    init(id: String, title: String? = nil, shortcut: String?, isEnabled: Bool, isOn: Bool = false,
+    init(id: String, title: String? = nil, searchAliases: [String] = [], shortcut: String?, isEnabled: Bool, isOn: Bool = false,
          perform: @escaping @MainActor () -> Void) {
         self.id = id
         self.title = title ?? id
+        self.searchAliases = searchAliases
         self.shortcut = shortcut
         self.isEnabled = isEnabled
         self.isOn = isOn
@@ -31,9 +33,10 @@ struct CommandPaletteEntry: Identifiable {
 /// of a word and more again right after the previous match, so "gb" finds Gaussian Blur before Debug.
 enum CommandPaletteSearch {
     static func score(_ query: String, in text: String) -> Int? {
-        let wanted = Array(query.lowercased().filter { !$0.isWhitespace })
+        let normalizedQuery = normalize(query)
+        let wanted = Array(normalizedQuery.filter { !$0.isWhitespace })
         guard !wanted.isEmpty else { return 0 }
-        let letters = Array(text.lowercased())
+        let letters = Array(normalize(text))
         var total = 0, from = 0, previous = -2
         for character in wanted {
             guard let found = letters[from...].firstIndex(of: character) else { return nil }
@@ -46,7 +49,7 @@ enum CommandPaletteSearch {
         // starting a word, in order ("new layer" in New Blank Layer); whole inside a word; spaces aside; and last the
         // letters scattered, as an abbreviation ("gb" in Gaussian Blur). "lasso" is the Lasso, not "Layer › … Hue/
         // Saturation" with an l, a, s, s and o spread through it.
-        let title = String(letters), phrase = query.lowercased().trimmingCharacters(in: .whitespaces)
+        let title = String(letters), phrase = normalizedQuery.trimmingCharacters(in: .whitespacesAndNewlines)
         let words = phrase.split(separator: " ").map(String.init)
         let tier: Int
         if wordsStartWords([phrase], in: title) {
@@ -64,6 +67,10 @@ enum CommandPaletteSearch {
         // keep their order, so a tool's modes (Rectangular, then Elliptical Marquee) come as its tabs show them.
         // Scattered letters are ranked by how well they fall instead.
         return tier * 1_000_000 + (tier == 1 ? total * 100 : 0) - letters.count / 4
+    }
+
+    private static func normalize(_ text: String) -> String {
+        text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
     }
 
     /// Each word starts a word of `title`, in order.
@@ -87,8 +94,10 @@ enum CommandPaletteSearch {
     /// The entries that match, best first, with enabled ones ahead of disabled; with no query, all of them in menu
     /// order, enabled first.
     static func rank(_ entries: [CommandPaletteEntry], query: String) -> [CommandPaletteEntry] {
-        let scored = entries.enumerated().compactMap { index, entry in
-            score(query, in: entry.title).map { (entry, $0, index) }
+        let scored = entries.enumerated().compactMap { index, entry -> (CommandPaletteEntry, Int, Int)? in
+            let titleScore = score(query, in: entry.title)
+            let aliasScore = entry.searchAliases.compactMap { score(query, in: $0) }.max()
+            return [titleScore, aliasScore].compactMap { $0 }.max().map { (entry, $0, index) }
         }
         return scored.sorted { a, b in
             if a.0.isEnabled != b.0.isEnabled { return a.0.isEnabled }
@@ -133,6 +142,7 @@ enum CommandPaletteMenu {
             seen[title] = count + 1
             result.append(CommandPaletteEntry(
                 id: count == 0 ? title : "\(title) (\(count + 1))", title: title,
+                searchAliases: CommandPaletteLocalization.englishAliases(for: titles),
                 shortcut: shortcut(of: item), isEnabled: item.isEnabled, isOn: item.state == .on,
                 // Found again by its path when run, so a menu SwiftUI has rebuilt since the palette opened still works.
                 perform: { [weak root] in
@@ -168,6 +178,41 @@ enum CommandPaletteMenu {
     }
 }
 
+private enum CommandPaletteLocalization {
+    // Xcode compiles the string catalog into a strings table for each language.
+    private static let englishBySpanish: [String: [String]] = {
+        var aliases = ["Archivo": ["File"], "Edición": ["Edit"], "Visualización": ["View"],
+                       "Ventana": ["Window"], "Ayuda": ["Help"]]
+        guard let url = Bundle.main.url(forResource: "Localizable", withExtension: "strings", subdirectory: nil,
+                                       localization: "es"),
+              let data = try? Data(contentsOf: url),
+              let table = (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: String]
+        else { return aliases }
+
+        for (english, spanish) in table.sorted(by: { $0.key < $1.key }) where english != spanish {
+            aliases[spanish, default: []].append(english)
+        }
+        return aliases
+    }()
+
+    static func localize(_ title: String) -> String {
+        Bundle.main.localizedString(forKey: title, value: nil, table: nil)
+    }
+
+    static func englishAliases(for path: [String]) -> [String] {
+        let options = path.map { title -> [String] in
+            if let aliases = englishBySpanish[title] { return aliases }
+            if title.hasSuffix("…"), let aliases = englishBySpanish[String(title.dropLast())] {
+                return aliases.map { $0 + "…" }
+            }
+            return [title]
+        }
+        let englishPath = options.compactMap { $0.first }.joined(separator: " › ")
+        let alternatives = options.flatMap { $0.dropFirst() }
+        return englishPath == path.joined(separator: " › ") ? alternatives : [englishPath] + alternatives
+    }
+}
+
 extension CommandPaletteEntry {
     /// The tools, run by choosing them. With no document open there is nothing to use them on, so they're disabled.
     /// Commands that live on buttons rather than in the menu bar, so the palette finds them too: adding a layer mask,
@@ -175,14 +220,12 @@ extension CommandPaletteEntry {
     static func layerCommands(for session: EditorSession) -> [CommandPaletteEntry] {
         let canAdd = session.canEditMask && session.activeLayer?.mask == nil
         let selected = session.selection != nil
-        return [
-            CommandPaletteEntry(id: selected ? "Layer › Add Layer Mask from Selection" : "Layer › Add Layer Mask",
-                                shortcut: nil, isEnabled: canAdd,
-                                perform: { [weak session] in session?.addMask(revealing: true) }),
-            CommandPaletteEntry(id: selected ? "Layer › Add Layer Mask Hiding Selection" : "Layer › Add Layer Mask (Hide All)",
-                                shortcut: nil, isEnabled: canAdd,
-                                perform: { [weak session] in session?.addMask(revealing: false) }),
-        ]
+        let reveal = selected ? "Add Layer Mask from Selection" : "Add Layer Mask"
+        let hide = selected ? "Add Layer Mask Hiding Selection" : "Add Layer Mask (Hide All)"
+        return [(reveal, true), (hide, false)].map { name, revealing in
+            localizedEntry(section: "Layer", name: name, shortcut: nil, isEnabled: canAdd,
+                           perform: { [weak session] in session?.addMask(revealing: revealing) })
+        }
     }
 
     /// Every tool, and each of a tool's modes on its own, by the name someone would search for: Liquify is a mode of
@@ -216,7 +259,7 @@ extension CommandPaletteEntry {
             ("Zoom", "Z", .zoom, nil),
         ]
         return tools.map { name, key, tool, setup in
-            CommandPaletteEntry(id: "Tool › \(name)", shortcut: key, isEnabled: session.document != nil,
+            localizedEntry(section: "Tool", name: name, shortcut: key, isEnabled: session.document != nil,
                                 perform: { [weak session] in
                                     guard let session else { return }
                                     session.selectTool(tool)
@@ -224,6 +267,14 @@ extension CommandPaletteEntry {
                                     if session.tool == tool { setup?(session) }
                                 })
         }
+    }
+
+    private static func localizedEntry(section: String, name: String, shortcut: String?, isEnabled: Bool,
+                                       perform: @escaping @MainActor () -> Void) -> CommandPaletteEntry {
+        let id = "\(section) › \(name)"
+        let title = [section, name].map(CommandPaletteLocalization.localize).joined(separator: " › ")
+        return CommandPaletteEntry(id: id, title: title, searchAliases: title == id ? [] : [id],
+                                   shortcut: shortcut, isEnabled: isEnabled, perform: perform)
     }
 }
 

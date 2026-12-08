@@ -41,6 +41,46 @@
         }
       }
     },
+    "Add Layer Mask": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir máscara de capa"
+          }
+        }
+      }
+    },
+    "Add Layer Mask (Hide All)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir máscara de capa (ocultar todo)"
+          }
+        }
+      }
+    },
+    "Add Layer Mask Hiding Selection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir máscara de capa ocultando la selección"
+          }
+        }
+      }
+    },
+    "Add Layer Mask from Selection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir máscara de capa desde la selección"
+          }
+        }
+      }
+    },
     "Add Light": {
       "localizations": {
         "es": {
@@ -367,6 +407,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Primario azul"
+          }
+        }
+      }
+    },
+    "Blur": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desenfocar"
           }
         }
       }
@@ -757,6 +807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Haz clic para añadir un punto y arrástralo para ajustarlo."
+          }
+        }
+      }
+    },
+    "Clone Stamp": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampón de clonar"
           }
         }
       }
@@ -1461,6 +1521,26 @@
         }
       }
     },
+    "Ellipse": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elipse"
+          }
+        }
+      }
+    },
+    "Elliptical Marquee": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marco elíptico"
+          }
+        }
+      }
+    },
     "Empty selection": {
       "localizations": {
         "es": {
@@ -1507,6 +1587,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Introduce una proporción positiva dentro de los límites de tamaño del documento."
+          }
+        }
+      }
+    },
+    "Eraser": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrador"
           }
         }
       }
@@ -2037,6 +2127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "HSL muestra todos los colores. Color edita una familia. Color puntual ajusta el color que elijas."
+          }
+        }
+      }
+    },
+    "Hand": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mano"
           }
         }
       }
@@ -2811,6 +2911,16 @@
         }
       }
     },
+    "Lasso": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lazo"
+          }
+        }
+      }
+    },
     "Lasso (L)": {
       "localizations": {
         "es": {
@@ -3031,6 +3141,16 @@
         }
       }
     },
+    "Line": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Línea"
+          }
+        }
+      }
+    },
     "Line height, baseline to baseline. Empty or 0 is Auto: 120% of the font size.": {
       "localizations": {
         "es": {
@@ -3097,6 +3217,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lineal separa en una dirección. Radial separa desde un centro que permanece nítido."
+          }
+        }
+      }
+    },
+    "Liquify": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licuar"
           }
         }
       }
@@ -3197,6 +3327,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Selección mágica (W) · Tab alterna entre Varita y Objeto"
+          }
+        }
+      }
+    },
+    "Magic Wand": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varita mágica"
           }
         }
       }
@@ -3317,6 +3457,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Desenfoque de movimiento"
+          }
+        }
+      }
+    },
+    "Move / Transform": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover / Transformar"
           }
         }
       }
@@ -3527,6 +3677,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aceptar"
+          }
+        }
+      }
+    },
+    "Object Selection": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selección de objetos"
           }
         }
       }
@@ -3767,6 +3927,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Puntos"
+          }
+        }
+      }
+    },
+    "Polygonal Lasso": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lazo poligonal"
           }
         }
       }
@@ -4087,6 +4257,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todo listo"
+          }
+        }
+      }
+    },
+    "Rectangle": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rectángulo"
+          }
+        }
+      }
+    },
+    "Rectangular Marquee": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marco rectangular"
           }
         }
       }
@@ -4831,6 +5021,16 @@
         }
       }
     },
+    "Smudge": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dedo"
+          }
+        }
+      }
+    },
     "Snap": {
       "localizations": {
         "es": {
@@ -4897,6 +5097,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Separar en capas"
+          }
+        }
+      }
+    },
+    "Spot Healing Brush": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pincel corrector puntual"
           }
         }
       }
@@ -5197,6 +5407,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tonos por canal. Con 2 se usan blanco y negro puros."
+          }
+        }
+      }
+    },
+    "Tool": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herramienta"
           }
         }
       }

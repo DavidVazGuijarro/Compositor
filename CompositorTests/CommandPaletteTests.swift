@@ -18,6 +18,20 @@ struct CommandPaletteTests {
         #expect(wordStarts > midWord)
     }
 
+    @Test func findsLocalizedCommandsWithoutAccentsAndByEnglishName() {
+        let blur = CommandPaletteEntry(id: "blur", title: "Filtro › Desenfoque gaussiano…",
+                                       searchAliases: ["Filter › Gaussian Blur…"], shortcut: nil,
+                                       isEnabled: true, perform: {})
+        let wand = CommandPaletteEntry(id: "wand", title: "Herramienta › Varita mágica",
+                                       searchAliases: ["Tool › Magic Wand"], shortcut: "W",
+                                       isEnabled: true, perform: {})
+        let entries = [blur, wand]
+        #expect(CommandPaletteSearch.rank(entries, query: "varita magica").first?.id == wand.id)
+        #expect(CommandPaletteSearch.rank(entries, query: "magic wand").first?.title == wand.title)
+        #expect(CommandPaletteSearch.rank(entries, query: "gaussian blur").first?.id == blur.id)
+        #expect(CommandPaletteSearch.rank(entries, query: "desenfoque gaussiano").first?.id == blur.id)
+    }
+
     @Test func rankingPutsTheBestAndEnabledFirst() {
         let entries = [entry("Edit › Paste"), entry("Layer › Flip Layer Horizontal"),
                        entry("Filter › Gaussian Blur…"), entry("Filter › Motion Blur…"),

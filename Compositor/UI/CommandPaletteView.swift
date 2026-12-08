@@ -72,7 +72,10 @@ struct CommandPaletteView: View {
 final class CommandPaletteController {
     static let shared = CommandPaletteController()
     /// Left out of the palette: the palette itself and the system menus.
-    static let skipped: Set<String> = ["Search Commands…", "Window", "Help", "Services"]
+    static let skipped: Set<String> = [
+        "Search Commands…", String(localized: "Search Commands…"),
+        "Window", "Help", "Services", "Ventana", "Ayuda", "Servicios",
+    ]
 
     private(set) var panel: PalettePanel?
     private weak var window: NSWindow?
