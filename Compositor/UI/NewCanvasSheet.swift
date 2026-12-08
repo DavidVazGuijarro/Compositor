@@ -90,12 +90,49 @@ struct NewCanvasSheet: View {
         width = unit.text(w, resolution: resolution)
         height = unit.text(h, resolution: resolution)
     }
+    private var formatPreview: some View {
+        VStack(spacing: 22) {
+            if let w = pixelWidth, let h = pixelHeight, w > 0, h > 0 {
+                let scale = min(144 / CGFloat(w), 188 / CGFloat(h))
+                RoundedRectangle(cornerRadius: 3)
+                    .fill(.white)
+                    .frame(width: max(1, CGFloat(w) * scale), height: max(1, CGFloat(h) * scale))
+                    .shadow(color: .black.opacity(0.22), radius: 12, y: 7)
+                    .frame(width: 144, height: 188)
+                Text(verbatim: "\(w) × \(h) px").font(.callout.monospacedDigit())
+            } else {
+                Image(systemName: "rectangle.dashed").font(.largeTitle)
+            }
+        }
+        .foregroundStyle(.white)
+        .frame(width: 210, height: 308)
+        .background(LinearGradient(colors: [Color(red: 0.19, green: 0.24, blue: 0.46),
+                                            Color(red: 0.13, green: 0.39, blue: 0.43)],
+                                   startPoint: .topLeading, endPoint: .bottomTrailing),
+                    in: .rect(cornerRadius: 18))
+        .accessibilityHidden(true)
+    }
+
     var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                formatPreview
+                canvasForm.frame(width: 510)
+            }
+            canvasForm
+        }
+        .padding(12)
+        .editorCard(radius: 26)
+        .shadow(color: .black.opacity(0.13), radius: 24, y: 12)
+        .padding(16)
+    }
+
+    private var canvasForm: some View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(spacing: 14) {
                 HStack {
-                    Label("New canvas", systemImage: "plus.rectangle")
-                        .font(.title2.weight(.semibold))
+                    Text("New canvas")
+                        .font(.system(size: 23, weight: .bold, design: .rounded))
                     Spacer()
                     Menu {
                         ForEach(CanvasPreset.groups.indices, id: \.self) { index in
@@ -177,8 +214,7 @@ struct NewCanvasSheet: View {
             }
         }
         .padding(24).frame(maxWidth: 510)
-        .editorCard(radius: 14)
-        .padding(16)
+        .controlSize(.regular)
         .disabled(session.isImporting || session.showsBusy)
         .onAppear {
             if !initializedSize {

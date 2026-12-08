@@ -41,6 +41,7 @@ struct ToolRailStack: View {
     @Bindable var session: EditorSession
     let columns: Int
 
+    @State private var hovered: NavigationTool?
     private var tools: [NavigationTool] { NavigationTool.allCases.filter { $0 != .idle } }
 
     var body: some View {
@@ -79,11 +80,12 @@ struct ToolRailStack: View {
                 }
             }
             .frame(width: ToolRailLayout.buttonSize, height: ToolRailLayout.buttonSize)
-            .foregroundStyle(session.tool == tool ? Color.accentColor : Color.primary)
-            .background(session.tool == tool ? Color.accentColor.opacity(0.13) : .clear,
-                        in: RoundedRectangle(cornerRadius: 8))
+            .foregroundStyle(session.tool == tool ? Color.white : Color.primary)
+            .background(session.tool == tool ? Color.indigo : (hovered == tool ? Color.primary.opacity(0.09) : .clear),
+                        in: RoundedRectangle(cornerRadius: 11))
             .contentShape(Rectangle())
         }
+        .onHover { inside in hovered = inside ? tool : nil }
         .buttonStyle(.plain).help(title).accessibilityLabel(title)
         .foregroundStyle(.primary)
         .accessibilityAddTraits(session.tool == tool ? .isSelected : [])

@@ -113,10 +113,12 @@ struct LayersHeader: View {
                     .padding(.trailing, 6)
             } else {
                 Label("Layers", systemImage: "square.3.layers.3d")
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.system(size: 15, weight: .bold, design: .rounded))
                 if let count = session.document?.layers.count, count > 0 {
                     Text(count, format: .number)
-                        .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                        .font(.caption.monospacedDigit().weight(.semibold))
+                        .padding(.horizontal, 7).padding(.vertical, 2)
+                        .background(Color.indigo.opacity(0.15), in: Capsule())
                         .accessibilityHidden(true)
                         .padding(.leading, 5)
                 }
@@ -137,6 +139,7 @@ struct LayersHeader: View {
             .help("Show only some kinds of layer").accessibilityLabel("Filter the layer list")
             .popover(isPresented: $isPresentingFilter) { typeFilterPopover }
         }
+        .onAppear { if !session.layerSearchText.isEmpty { searching = true } }
         // As tall as the search field, so the row keeps its height when the title turns into one.
         .frame(height: 30)
         .padding(.leading, 18).padding(.trailing, 10).padding(.vertical, 10)

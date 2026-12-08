@@ -5,6 +5,9 @@ struct ContentView: View {
     /// The Layers panel's width, remembered across launches.
     @AppStorage("layersPanelWidth") private var layersPanelWidth = 261.0
     @AppStorage("navigator.visible") private var showsNavigator = false
+    @AppStorage("workspace.tools") private var showsTools = true
+    @AppStorage("workspace.layers") private var showsLayers = true
+    private var editing: Bool { session.document != nil && !session.canvasOnly }
     @Bindable var session: EditorSession
     var applicationDelegate: CompositorApplicationDelegate? = nil
     @Environment(\.openWindow) private var openWindow
@@ -72,16 +75,18 @@ struct ContentView: View {
 
     @ViewBuilder private var editorStack: some View {
         VStack(spacing: 0) {
-            if !session.canvasOnly {
+            if editing {
                 toolHeaders
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(CompositorAppearance.controlSurface)
-                Divider()
+                    .clipShape(.rect(cornerRadius: 12))
+                    .editorCard(radius: 12)
+                    .padding(.horizontal, 8).padding(.top, 6)
             }
             HStack(spacing: 0) {
-                if !session.canvasOnly {
+                if editing && showsTools {
                     ToolRail(session: session)
-                    Divider()
+                        .clipShape(.rect(cornerRadius: 16))
+                        .padding(.leading, 8).padding(.vertical, 8)
                 }
                 VStack(spacing: 0) {
                     if session.showsRulers, session.document != nil, !session.canvasOnly {
@@ -147,27 +152,28 @@ struct ContentView: View {
                             .releasesFocusOnCommit(session)
                     }
                 }
-                .clipShape(RoundedRectangle(cornerRadius: session.canvasOnly ? 0 : 7))
+                .clipShape(RoundedRectangle(cornerRadius: editing ? 14 : 0))
                 .overlay {
-                    if !session.canvasOnly {
-                        RoundedRectangle(cornerRadius: 7)
+                    if editing {
+                        RoundedRectangle(cornerRadius: 14)
                             .strokeBorder(CompositorAppearance.ink.opacity(0.13))
                             .allowsHitTesting(false)
                     }
                 }
-                .padding(session.canvasOnly ? 0 : 6)
-                if !session.canvasOnly {
+                .padding(editing ? 8 : 0)
+                if editing && showsLayers {
                     PanelResizeEdge(width: $layersPanelWidth, range: LayersPanel.widths)
                     // Clamped: a width saved when the panel could go narrower is brought into range.
                     LayersPanel(session: session, width: min(LayersPanel.widths.upperBound, max(LayersPanel.widths.lowerBound, layersPanelWidth)))
+                        .clipShape(.rect(cornerRadius: 16))
                         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { session.layersPanelFrame = $0 }
+                        .onDisappear { session.layersPanelFrame = .zero }
+                        .padding(.vertical, 8).padding(.trailing, 8)
                 }
             }
-            if !session.canvasOnly {
-                Divider()
+            if editing || session.showsBusy || session.isImporting {
                 // Keeps its own height however short the window gets; the tools scroll instead.
                 statusBar.fixedSize(horizontal: false, vertical: true)
-                    .modifier(WidthReader(width: $windowWidth))
                     .background(CompositorAppearance.controlSurface)
             }
         }
@@ -176,6 +182,7 @@ struct ContentView: View {
     // Split again for 1.1: the chain outgrew the type checker once more.
     @ViewBuilder private var editorChrome: some View {
         editorStack
+        .modifier(WidthReader(width: $windowWidth))
         .background(CompositorAppearance.editorBackground)
         .background {
             if let applicationDelegate, applicationDelegate.projects.workspace == nil {
@@ -235,7 +242,7 @@ struct ContentView: View {
                         // As wide as the toolbar allows: the window less the traffic lights and New button before it
                         // and the zoom controls after it. Bounded, so adding tabs never pushes those aside; the
                         // strip scrolls instead.
-                        .frame(width: max(200, windowWidth - 260), height: 34, alignment: .center)
+                        .frame(width: max(200, windowWidth - 320), height: 34, alignment: .center)
                 }
                 .sharedBackgroundVisibility(.hidden)
             }
@@ -243,7 +250,22 @@ struct ContentView: View {
             // Without this spacer, the growing tab strip pushes the primary actions left.
             ToolbarSpacer(.flexible, placement: .navigation)
             ToolbarItem(placement: .primaryAction) {
-                CanvasZoomControl(session: session)
+                if editing {
+                    HStack(spacing: 12) {
+                        Button { showsTools.toggle() } label: {
+                            Image(systemName: "sidebar.left")
+                        }
+                        .help("Mostrar u ocultar herramientas")
+                        .accessibilityLabel("Mostrar u ocultar herramientas")
+                        CanvasZoomControl(session: session)
+                        Button { showsLayers.toggle() } label: {
+                            Image(systemName: "sidebar.right")
+                        }
+                        .help("Mostrar u ocultar capas")
+                        .accessibilityLabel("Mostrar u ocultar capas")
+                    }
+                    .buttonStyle(.plain)
+                }
             }
             .sharedBackgroundVisibility(.hidden)
         }
@@ -333,8 +355,15 @@ struct ContentView: View {
         else { session.clearProject() }
     }
     private var welcome: some View {
-        NewCanvasSheet(session: session,
-            onOpen: { Task { await applicationDelegate?.projects.open() } })
+        ZStack {
+            CompositorAppearance.editorBackground
+            RadialGradient(colors: [Color.indigo.opacity(0.18), .clear],
+                           center: .topLeading, startRadius: 0, endRadius: 780)
+            RadialGradient(colors: [Color.teal.opacity(0.13), .clear],
+                           center: .bottomTrailing, startRadius: 0, endRadius: 640)
+            NewCanvasSheet(session: session,
+                onOpen: { Task { await applicationDelegate?.projects.open() } })
+        }
     }
     private var statusBar: some View {
         HStack(spacing: 16) {
@@ -348,7 +377,7 @@ struct ContentView: View {
                     let feather = session.selectionFeather.map { String(localized: " · Feather \(String(describing: $0)) px") } ?? ""
                     Text(verbatim: dimensions + feather).accessibilityIdentifier("selectionDimensions")
                 }
-                Text("sRGB · Transparent")
+                Text(verbatim: "sRGB")
             } else { Text("Ready when you are") }
             Spacer()
             if session.showsBusy {
@@ -521,11 +550,7 @@ private struct CanvasZoomControl: View {
             }
             .padding(.horizontal, 10)
             .frame(height: 29)
-            .background(CompositorAppearance.controlSurface, in: .rect(cornerRadius: 7))
-            .overlay {
-                RoundedRectangle(cornerRadius: 7).strokeBorder(CompositorAppearance.ink.opacity(0.16))
-                    .allowsHitTesting(false)
-            }
+            .glassEffect(.regular.interactive(), in: Capsule())
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

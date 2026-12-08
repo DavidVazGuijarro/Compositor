@@ -17,16 +17,17 @@ struct CompositorSettingsView: View {
     var body: some View {
         HStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 5) {
+                Text("Settings").font(.title3.bold()).padding(.leading, 10).padding(.vertical, 12)
                 ForEach(Page.allCases, id: \.self) { tab in
                     Button {
                         page = tab
                     } label: {
                         Label(LocalizedStringKey(tab.rawValue), systemImage: tab.symbol)
                             .font(.system(size: 13, weight: page == tab ? .semibold : .regular))
-                            .foregroundStyle(page == tab ? Color.accentColor : Color.primary)
+                            .foregroundStyle(page == tab ? Color.white : Color.primary)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.horizontal, 10).padding(.vertical, 8)
-                            .background(page == tab ? Color.accentColor.opacity(0.12) : .clear,
+                            .background(page == tab ? Color.indigo : .clear,
                                         in: .rect(cornerRadius: 7))
                             .contentShape(Rectangle())
                     }
@@ -36,7 +37,7 @@ struct CompositorSettingsView: View {
                 Spacer()
             }
             .padding(12)
-            .frame(width: 142)
+            .frame(width: 164)
             .frame(maxHeight: .infinity)
             .background(CompositorAppearance.sidebarSurface)
             Divider()
@@ -48,7 +49,7 @@ struct CompositorSettingsView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .frame(width: 700, height: 565)
+        .frame(width: 744, height: 590)
         .panelSurface()
         .panelTitle(String(localized: "Settings"))
         .toolbar(removing: .title)

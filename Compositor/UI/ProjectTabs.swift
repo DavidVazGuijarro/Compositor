@@ -366,7 +366,7 @@ private struct ProjectTabButton: View {
     private var inactiveText: Color { EditorToolbarPillStyle.inactiveTabText }
     private var tabFill: Color {
         if targeted { return Color.accentColor.opacity(0.23) }
-        return active ? CompositorAppearance.controlSurface : .clear
+        return active ? Color.indigo.opacity(0.17) : .clear
     }
     var body: some View {
         HStack(spacing: 0) {
@@ -404,13 +404,10 @@ private struct ProjectTabButton: View {
         }
         .frame(height: 28)
         .foregroundStyle(active ? Color.primary : inactiveText)
-        .background(tabFill, in: .rect(cornerRadius: 6))
-        .overlay(alignment: .bottom) {
-            if active || targeted {
-                Capsule().fill(Color.accentColor)
-                    .frame(height: 2).padding(.horizontal, 7)
-                    .allowsHitTesting(false)
-            }
+        .background(tabFill, in: Capsule())
+        .overlay {
+            Capsule().strokeBorder(active || targeted ? Color.indigo.opacity(0.42) : .clear)
+                .allowsHitTesting(false)
         }
         .help(targeted ? String(localized: "Add to \(tab.title)") : tab.title)
         .onDrop(of: [UTType.fileURL.identifier, UTType.image.identifier, ProjectWorkspace.layerType], delegate:
