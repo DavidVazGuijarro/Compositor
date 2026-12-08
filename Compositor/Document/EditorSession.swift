@@ -1496,14 +1496,16 @@ final class EditorSession {
     /// A new canvas's layer: empty, or filled with the background color in full-size pixels, so painting on it keeps
     /// every pixel's detail.
     private static func firstLayer(size: CGSize, background: CGColor?) -> ImageLayer {
+        let blankName = String(localized: "Layer \(String(1))")
         guard let background, let context = try? BrushRaster.context(width: Int(size.width), height: Int(size.height), mask: false)
-        else { return ImageLayer(name: "Layer 1", blankSize: size) }
+        else { return ImageLayer(name: blankName, blankSize: size) }
         context.setFillColor(background)
         context.fill(CGRect(origin: .zero, size: size))
         guard let image = context.makeImage(), let thumbnail = try? PixelAdjust.thumbnail(of: image)
-        else { return ImageLayer(name: "Layer 1", blankSize: size) }
-        var layer = ImageLayer(name: "Background", blankSize: size)
-        layer.asset = ImportedImage(image: image, thumbnail: thumbnail, name: "Background")
+        else { return ImageLayer(name: blankName, blankSize: size) }
+        let backgroundName = String(localized: "Background")
+        var layer = ImageLayer(name: backgroundName, blankSize: size)
+        layer.asset = ImportedImage(image: image, thumbnail: thumbnail, name: backgroundName)
         return layer
     }
 
