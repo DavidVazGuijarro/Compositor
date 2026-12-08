@@ -440,7 +440,7 @@ private struct CanvasZoomControl: View {
     @State private var showsZoom = false
 
     private var zoomText: String {
-        session.viewport.zoom.formatted(.percent.precision(.fractionLength(0...1)))
+        Double(session.viewport.zoom).formatted(FloatingPointFormatStyle<Double>.Percent().precision(.fractionLength(0...1)))
     }
 
     private var zoomPosition: Binding<Double> {
@@ -508,7 +508,7 @@ private struct CanvasZoomControl: View {
                         session.zoom(to: CGFloat(percent) / 100)
                         showsZoom = false
                     } label: {
-                        Text((Double(percent) / 100).formatted(.percent))
+                        Text((Double(percent) / 100).formatted(FloatingPointFormatStyle<Double>.Percent()))
                             .monospacedDigit().frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderless)
